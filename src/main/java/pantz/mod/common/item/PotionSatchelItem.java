@@ -1,5 +1,6 @@
 package pantz.mod.common.item;
 
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,6 +11,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.level.Level;
 import pantz.mod.common.inventory.PotionSatchelMenu;
+import pantz.mod.core.registry.PMSoundEvents;
 
 public class PotionSatchelItem extends ContainerItem {
     public PotionSatchelItem(Properties pProperties) {
@@ -30,8 +32,18 @@ public class PotionSatchelItem extends ContainerItem {
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int id, Inventory inv, SimpleContainer container) {
-        return new PotionSatchelMenu(id, inv, container);
+    public AbstractContainerMenu createMenu(int id, Inventory inv, SimpleContainer container, SoundEvent closeSound) {
+        return new PotionSatchelMenu(id, inv, container, this.closeSound());
+    }
+
+    @Override
+    protected SoundEvent openSound() {
+        return PMSoundEvents.POTION_SATCHEL_OPEN.get();
+    }
+
+    @Override
+    protected SoundEvent closeSound() {
+        return PMSoundEvents.POTION_SATCHEL_CLOSE.get();
     }
 
     public static void tryQuickDrink(Player player, ItemStack satchel) {

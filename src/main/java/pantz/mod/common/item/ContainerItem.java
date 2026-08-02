@@ -6,6 +6,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -56,7 +58,12 @@ public abstract class ContainerItem extends Item {
                 loadInventory(stack, container);
             }
 
-            serverPlayer.openMenu(new SimpleMenuProvider((id, inv, pl) -> createMenu(id, inv, container), stack.getHoverName()));
+            serverPlayer.openMenu(new SimpleMenuProvider((id, inv, pl) -> this.createMenu(id, inv, container, this.closeSound()), stack.getHoverName()));
+
+            if (this.openSound() != null) {
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), openSound(), SoundSource.PLAYERS);
+            }
+
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
@@ -66,7 +73,12 @@ public abstract class ContainerItem extends Item {
 
     protected abstract int getContainerSize(ItemStack stack);
 
-    public abstract AbstractContainerMenu createMenu(int containerId, Inventory inv, SimpleContainer container);
+    public abstract AbstractContainerMenu createMenu(int containerId, Inventory inv, SimpleContainer container, SoundEvent closeSound);
+
+
+    protected abstract SoundEvent openSound();
+
+    protected abstract SoundEvent closeSound();
 
     protected boolean trySetLootTable(ItemStack stack, SimpleContainer container, ServerPlayer serverPlayer) {
         SeededContainerLoot containerLoot = stack.get(DataComponents.CONTAINER_LOOT);

@@ -38,6 +38,7 @@ public class PantzMod {
     public PantzMod(IEventBus bus, ModContainer container) {
         PMBlocks.BLOCKS.register(bus);
         PMItems.ITEMS.register(bus);
+        PMTiers.PMArmorMaterials.ARMOR_MATERIALS.register(bus);
         PMBlockEntityTypes.BLOCK_ENTITY_TYPES.register(bus);
         PMEntityTypes.ENTITY_TYPES.register(bus);
         PMAttributes.ATTRIBUTES.register(bus);

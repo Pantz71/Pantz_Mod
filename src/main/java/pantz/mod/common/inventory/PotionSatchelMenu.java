@@ -1,5 +1,6 @@
 package pantz.mod.common.inventory;
 
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,15 +13,15 @@ import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.UseAnim;
 import pantz.mod.core.registry.PMMenuTypes;
 
-public class PotionSatchelMenu extends AbstractContainerMenu {
+public class PotionSatchelMenu extends ItemContainerMenu {
     private final Container container;
 
     public PotionSatchelMenu(int id, Inventory inv) {
-        this(id, inv, new SimpleContainer(23));
+        this(id, inv, new SimpleContainer(23), null);
     }
 
-    public PotionSatchelMenu(int id, Inventory inv, Container container) {
-        super(PMMenuTypes.POTION_SATCHEL.get(), id);
+    public PotionSatchelMenu(int id, Inventory inv, Container container, SoundEvent closeSound) {
+        super(PMMenuTypes.POTION_SATCHEL.get(), id, closeSound);
         this.container = container;
         checkContainerSize(container, 23);
 
@@ -88,6 +89,11 @@ public class PotionSatchelMenu extends AbstractContainerMenu {
         }
 
         return itemstack;
+    }
+
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
     }
 
     @Override

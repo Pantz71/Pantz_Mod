@@ -483,6 +483,33 @@
       "entity/itemframe/remove_item3",
       "entity/itemframe/remove_item4"
     ],
-    "subtitle": "subtitles.pantz_mod.block.item_stand.add_item"
+    "subtitle": "subtitles.pantz_mod.block.item_stand.remove_item"
+  },
+  "item.potion_satchel.open": {
+    "sounds": [
+      "pantz_mod:item/potion_satchel/open1",
+      "pantz_mod:item/potion_satchel/open2",
+      "pantz_mod:item/potion_satchel/open3"
+    ],
+    "subtitle": "subtitles.pantz_mod.item.potion_satchel.open"
+  },
+  "item.potion_satchel.close": {
+    "sounds": [
+      "pantz_mod:item/potion_satchel/close1",
+      "pantz_mod:item/potion_satchel/close2",
+      "pantz_mod:item/potion_satchel/close3"
+    ],
+    "subtitle": "subtitles.pantz_mod.item.potion_satchel.close"
+  },
+  "item.armor.equip_steel": {
+    "sounds": [
+      "pantz_mod:item/armor/equip_steel1",
+      "pantz_mod:item/armor/equip_steel2",
+      "pantz_mod:item/armor/equip_steel3",
+      "pantz_mod:item/armor/equip_steel4",
+      "pantz_mod:item/armor/equip_steel5",
+      "pantz_mod:item/armor/equip_steel6"
+    ],
+    "subtitle": "subtitles.pantz_mod.item.armor.equip_steel"
   }
 }

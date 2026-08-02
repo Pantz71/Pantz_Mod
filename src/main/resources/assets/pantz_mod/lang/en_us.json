@@ -41,7 +41,7 @@
 
   "subtitles.pantz_mod.trash_can.open": "Trash lid opens",
   "subtitles.pantz_mod.trash_can.close": "Trash lid closes",
-  "subtitles.pantz_mod.trash_can.destroy": "Trash can destroys items",
+  "subtitles.pantz_mod.trash_can.destroy": "Trash Can destroys items",
   "subtitles.pantz_mod.enderporter.charge": "Enderporter is charged",
   "subtitles.pantz_mod.enderporter.deplete": "Enderporter depletes",
   "subtitles.pantz_mod.lockable.key_lock": "Key is used",
@@ -59,6 +59,9 @@
   "subtitles.pantz_mod.block.item_stand.add_item": "Item Stand fills",
   "subtitles.pantz_mod.block.item_stand.remove_item": "Item Stand empties",
   "subtitles.pantz_mod.block.item_stand.encase": "Item Stand encases",
+  "subtitles.pantz_mod.item.potion_satchel.open": "Potion Satchel opens",
+  "subtitles.pantz_mod.item.potion_satchel.close": "Potion Satchel closes",
+  "subtitles.pantz_mod.item.armor.equip_steel": "Steel armor clanks",
 
   "_steel": "steel",
   "block.pantz_mod.steel_block": "Block of Steel",

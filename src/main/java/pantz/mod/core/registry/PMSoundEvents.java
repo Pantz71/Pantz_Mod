@@ -65,6 +65,10 @@ public class PMSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_STAND_ADD_ITEM = SOUND_EVENTS.createSoundEvent("block.item_stand.add_item");
     public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_STAND_REMOVE_ITEM = SOUND_EVENTS.createSoundEvent("block.item_stand.remove_item");
     public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_STAND_ENCASE = SOUND_EVENTS.createSoundEvent("block.item_stand.encase");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POTION_SATCHEL_OPEN = SOUND_EVENTS.createSoundEvent("item.potion_satchel.open");
+    public static final DeferredHolder<SoundEvent, SoundEvent> POTION_SATCHEL_CLOSE = SOUND_EVENTS.createSoundEvent("item.potion_satchel.close");
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARMOR_EQUIP_STEEL = SOUND_EVENTS.createSoundEvent("item.armor.equip_steel");
 
     public static class PMSoundTypes {
         public static final DeferredSoundType STEEL = new DeferredSoundType(1.0f, 1.0f, STEEL_BREAK, STEEL_STEP, STEEL_PLACE, STEEL_HIT, STEEL_FALL);
