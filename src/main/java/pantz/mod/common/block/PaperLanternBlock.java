@@ -24,10 +24,11 @@ public class PaperLanternBlock extends LanternBlock {
             Block.box(6, 9, 6, 10, 10, 10)
     );
     public static final BooleanProperty HANGING = BlockStateProperties.HANGING;
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     public PaperLanternBlock(Properties pProperties) {
         super(pProperties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(HANGING, false));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(HANGING, false).setValue(WATERLOGGED, false));
     }
 
     @Override
