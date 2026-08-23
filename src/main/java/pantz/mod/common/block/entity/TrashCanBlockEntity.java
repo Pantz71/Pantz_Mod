@@ -21,8 +21,6 @@ import pantz.mod.common.inventory.TrashCanMenu;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 import pantz.mod.core.registry.PMSoundEvents;
 
-import java.util.Collections;
-
 public class TrashCanBlockEntity extends RandomizableContainerBlockEntity {
     private NonNullList<ItemStack> items = NonNullList.withSize(27, ItemStack.EMPTY);
     private final ContainerOpenersCounter openers = new ContainerOpenersCounter() {
@@ -60,38 +58,19 @@ public class TrashCanBlockEntity extends RandomizableContainerBlockEntity {
     }
 
     private void setOpen(boolean open) {
-        if (this.level != null) {
-            BlockState state = getBlockState();
-            if (state.getValue(TrashCanBlock.OPEN) != open) {
-                level.setBlock(this.worldPosition, state.setValue(TrashCanBlock.OPEN, open), 3);
-            }
-        }
-    }
-
-    public void startOpenContainer(Player player) {
-        if (!player.isSpectator()) {
-            if (this.level != null) {
-                openers.incrementOpeners(player, this.level, worldPosition, getBlockState());
-            }
-        }
-    }
-
-    public void stopOpenContainer(Player player) {
-        if (!player.isSpectator()) {
-            if (this.level != null) {
-                openers.decrementOpeners(player, this.level, worldPosition, getBlockState());
-            }
+        if (this.level != null && getBlockState().getValue(TrashCanBlock.OPEN) != open) {
+            level.setBlock(this.worldPosition, getBlockState().setValue(TrashCanBlock.OPEN, open), 3);
         }
     }
 
     public void clearContentInside() {
-        Collections.fill(items, ItemStack.EMPTY);
+        this.items.clear();
         setChanged();
         if (level != null) {
             level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+
             if (!level.isClientSide()) {
-                BlockPos pos = this.getBlockPos();
-                level.playSound(null, pos, PMSoundEvents.TRASH_CAN_DESTROY.get(), SoundSource.BLOCKS);
+                level.playSound(null, getBlockPos(), PMSoundEvents.TRASH_CAN_DESTROY.get(), SoundSource.BLOCKS);
             }
         }
     }
@@ -155,12 +134,16 @@ public class TrashCanBlockEntity extends RandomizableContainerBlockEntity {
 
     @Override
     public void startOpen(Player player) {
-        startOpenContainer(player);
+        if (!this.remove && !player.isSpectator()) {
+            this.openers.incrementOpeners(player, this.getLevel(), this.getBlockPos(), this.getBlockState());
+        }
     }
 
     @Override
     public void stopOpen(Player player) {
-        stopOpenContainer(player);
+        if (!this.remove && !player.isSpectator()) {
+            this.openers.decrementOpeners(player, this.getLevel(), this.getBlockPos(), this.getBlockState());
+        }
     }
 
     @Override

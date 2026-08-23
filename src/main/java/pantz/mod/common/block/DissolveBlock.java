@@ -36,7 +36,7 @@ public class DissolveBlock extends FallingBlock {
     public void onLand(Level level, BlockPos pos, BlockState state, BlockState replacedState, FallingBlockEntity entity) {
         if (replacedState.getFluidState().is(FluidTags.WATER)) {
             level.setBlockAndUpdate(pos, replacedState.getFluidState().createLegacyBlock());
-            this.dissolveEffectAndDrop(level, pos, state);
+            dissolveEffectAndDrop(level, pos, state);
             entity.disableDrop();
         } else if (shouldDissolve(level, pos)) {
             dissolve(level, pos, state);
@@ -46,11 +46,9 @@ public class DissolveBlock extends FallingBlock {
 
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
-        if (direction == Direction.DOWN && level.getBlockState(currentPos.below()).isAir()) {
-            level.scheduleTick(currentPos, this, this.getDelayAfterPlace());
-        }
-        if (touchesLiquid(level, currentPos)) {
-            level.scheduleTick(currentPos, this, 1);
+        if ((direction == Direction.DOWN && neighborState.isAir()) || touchesLiquid(level, currentPos)) {
+            int delay = (direction == Direction.DOWN && neighborState.isAir()) ? this.getDelayAfterPlace() : 1;
+            level.scheduleTick(currentPos, this, delay);
         }
         return super.updateShape(state, direction, neighborState, level, currentPos, neighborPos);
     }
@@ -65,23 +63,22 @@ public class DissolveBlock extends FallingBlock {
     }
 
     private boolean touchesLiquid(BlockGetter level, BlockPos pos) {
-        boolean touchLiquid = false;
         BlockPos.MutableBlockPos mutableBlockPos = pos.mutable();
         BlockState blockState = level.getBlockState(mutableBlockPos);
-        if (isWater(blockState)) {
-            return true;
-        }
+
+        if (isWater(blockState)) return true;
+
         for (Direction direction : Direction.values()) {
             if (direction == Direction.DOWN) continue;
 
             mutableBlockPos.setWithOffset(pos, direction);
             blockState = level.getBlockState(mutableBlockPos);
-            if (isWater(blockState) && !blockState.isFaceSturdy(level, pos, direction.getOpposite())) {
-                touchLiquid = true;
-                break;
-            }
+
+            if (!isWater(blockState)) continue;
+            if (!blockState.isFaceSturdy(level, pos, direction.getOpposite())) return true;
+
         }
-        return touchLiquid;
+        return false;
     }
 
     private boolean isWater(BlockState state) {
@@ -106,11 +103,7 @@ public class DissolveBlock extends FallingBlock {
 
     public void dissolve(Level level, BlockPos pos, BlockState state) {
         FluidState fluid = level.getFluidState(pos);
-        if (!fluid.isEmpty()) {
-            level.setBlockAndUpdate(pos, fluid.createLegacyBlock());
-        } else {
-            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-        }
+        level.setBlockAndUpdate(pos, !fluid.isEmpty() ? fluid.createLegacyBlock() : Blocks.AIR.defaultBlockState());
         this.dissolveEffectAndDrop(level, pos, state);
     }
 

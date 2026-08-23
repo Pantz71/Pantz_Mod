@@ -77,6 +77,7 @@ public class PMItems {
                 .addItemsBefore(of(Items.GOLDEN_AXE), STEEL_AXE)
                 .addItemsBefore(of(Items.GOLDEN_HELMET), STEEL_HELMET, STEEL_CHESTPLATE, STEEL_LEGGINGS, STEEL_BOOTS)
                 .addItemsBefore(of(Items.GOLDEN_HORSE_ARMOR), STEEL_HORSE_ARMOR)
+                .addItemsBefore(of(Items.BOW), DYNAMITE, COMBAT_DYNAMITE, FIERY_DYNAMITE)
 
                 .tab(TOOLS_AND_UTILITIES)
                 .addItemsBefore(of(Items.GOLDEN_SHOVEL), STEEL_SHOVEL, STEEL_PICKAXE, STEEL_AXE, STEEL_HOE, EXCAVATOR, HAMMER)

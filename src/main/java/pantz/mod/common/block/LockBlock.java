@@ -6,7 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -43,27 +42,18 @@ public class LockBlock extends BaseEntityBlock implements ILockableBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
 
-        if (!(level.getBlockEntity(pos) instanceof LockBlockEntity lock)) {
+        if (!(level.getBlockEntity(pos) instanceof LockBlockEntity lock) || lock.getKeyItem() == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        if (lock.getKeyItem() == null) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-
-        boolean item = stack.is(lock.getKeyItem());
-        boolean key = item && lock.getLockCode().unlocksWith(stack);
-
-        if (!key) {
-            if (!level.isClientSide()) {
+        boolean isCorrectKey = lock.canUnlock(stack);
+        if (!level.isClientSide()) {
+            if (isCorrectKey) {
+                level.setBlockAndUpdate(pos, state.cycle(POWERED));
+                level.playSound(null, pos, PMSoundEvents.KEY_LOCK.get(), SoundSource.BLOCKS);
+            } else {
                 player.displayClientMessage(Component.translatable("container.isLocked", state.getBlock().getName()), true);
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
-        }
-
-        level.playSound(null, pos, PMSoundEvents.KEY_LOCK.get(), SoundSource.BLOCKS);
-        if (!level.isClientSide()) {
-            level.setBlock(pos, state.cycle(POWERED), 3);
         }
 
         return ItemInteractionResult.sidedSuccess(level.isClientSide());

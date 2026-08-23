@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
+import pantz.mod.common.block.PedestalBlock;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 
 public class PedestalBlockEntity extends BlockEntity {
@@ -26,8 +27,6 @@ public class PedestalBlockEntity extends BlockEntity {
         }
     };
 
-    private boolean spinning = false;
-
     public PedestalBlockEntity(BlockPos pos, BlockState state) {
         super(PMBlockEntityTypes.PEDESTAL.get(), pos, state);
     }
@@ -39,35 +38,31 @@ public class PedestalBlockEntity extends BlockEntity {
     public void setItem(ItemStack stack) {
         itemHandler.setStackInSlot(0, stack);
         setChanged();
-        if (this.level != null) {
-            BlockState state = this.getBlockState();
-            this.level.updateNeighborsAt(this.worldPosition, state.getBlock());
-            this.level.updateNeighbourForOutputSignal(this.worldPosition, state.getBlock());
-            this.level.sendBlockUpdated(this.worldPosition, state, state, Block.UPDATE_ALL);
-        }
+        BlockState state = this.getBlockState();
+
+        if (this.level == null) return;
+        this.level.updateNeighborsAt(this.worldPosition, state.getBlock());
+        this.level.updateNeighbourForOutputSignal(this.worldPosition, state.getBlock());
+        this.level.sendBlockUpdated(this.worldPosition, state, state, Block.UPDATE_ALL);
     }
 
     public boolean isSpinning() {
-        return spinning;
+        return getBlockState().getValue(PedestalBlock.SPINNING);
     }
 
-    public void setSpinning(boolean spin) {
-        this.spinning = spin;
+    public void setSpinning(boolean value) {
+        if (getBlockState().getValue(PedestalBlock.SPINNING) == value) return;
+        getBlockState().setValue(PedestalBlock.SPINNING, value);
         setChanged();
     }
 
     public int getPower() {
-        ItemStack stack = getItem();
-        if (!stack.isEmpty()) {
-            return 15;
-        }
-        return 0;
+        return !getItem().isEmpty() ? 15 : 0;
     }
-
 
     public void drops() {
         SimpleContainer inv = new SimpleContainer(itemHandler.getSlots());
-        for(int i = 0; i < itemHandler.getSlots(); i++) {
+        for (int i = 0; i < itemHandler.getSlots(); i++) {
             inv.setItem(i, itemHandler.getStackInSlot(i));
         }
         if (this.level == null) return;
@@ -82,16 +77,13 @@ public class PedestalBlockEntity extends BlockEntity {
     protected void saveAdditional(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider provider) {
         super.saveAdditional(tag, provider);
         tag.put("Item", itemHandler.serializeNBT(provider));
-        tag.putBoolean("Spinning", spinning);
     }
 
     @Override
     protected void loadAdditional(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider provider) {
         super.loadAdditional(tag, provider);
         itemHandler.deserializeNBT(provider, tag.getCompound("Item"));
-        spinning = tag.getBoolean("Spinning");
     }
-
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {

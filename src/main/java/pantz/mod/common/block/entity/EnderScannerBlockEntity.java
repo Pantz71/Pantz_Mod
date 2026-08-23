@@ -1,11 +1,11 @@
 package pantz.mod.common.block.entity;
 
+import com.google.common.collect.Streams;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,6 +19,7 @@ import pantz.mod.core.other.tags.PMItemTags;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 public class EnderScannerBlockEntity extends BlockEntity {
@@ -26,90 +27,55 @@ public class EnderScannerBlockEntity extends BlockEntity {
         super(PMBlockEntityTypes.ENDER_SCANNER.get(), pPos, pBlockState);
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, EnderScannerBlockEntity be) {
-        int currentSignal = be.getPowerFromLooking(level, pos);
-        int oldSignal = state.getValue(BlockStateProperties.POWER);;
+    public static void tick(Level level, BlockPos pos, BlockState state, EnderScannerBlockEntity be) {
+        int currentSignal = be.getPower(level, pos);
+        int oldSignal = state.getValue(BlockStateProperties.POWER);
+        AABB box = new AABB(pos).inflate(PMConfig.Common.COMMON.enderScannerDetectionRadius.get());
 
-        if (currentSignal != state.getValue(BlockStateProperties.POWER)) {
-            level.setBlock(pos, state.setValue(BlockStateProperties.POWER, currentSignal), 3);
-            level.updateNeighborsAt(pos, state.getBlock());
-        }
+        if (currentSignal == oldSignal) return;
+        level.setBlock(pos, state.setValue(BlockStateProperties.POWER, currentSignal), 3);
+        level.updateNeighborsAt(pos, state.getBlock());
 
-        if (currentSignal != oldSignal) {
-            level.updateNeighborsAt(pos, state.getBlock());
-        }
-
-        if (currentSignal == 15 && oldSignal < 15) {
-            List<ServerPlayer> players = level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(8));
-            for (ServerPlayer player : players) {
-                PMCriteriaTriggers.LOOK_AT_SCANNER.get().trigger(player);
-            }
+        if (currentSignal != 15) return;
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, box)) {
+            PMCriteriaTriggers.LOOK_AT_SCANNER.get().trigger(player);
         }
     }
 
-    public int getPowerFromLooking(Level level, BlockPos pos) {
+    public int getPower(Level level, BlockPos pos) {
         AABB box = new AABB(pos).inflate(0.01);
         int distance = PMConfig.Common.COMMON.enderScannerDetectionRadius.get();
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box.inflate(distance));
 
-        double bestPrecision = 0;
+        if (entities.isEmpty()) return 0;
+        double precision = 0.0;
+        Vec3 blockCenter = Vec3.atCenterOf(pos);
 
         for (LivingEntity entity : entities) {
-            boolean isImmune = false;
+            boolean isImmune = Streams.stream(entity.getArmorSlots()).filter(Objects::nonNull).anyMatch(armor -> armor.is(PMItemTags.ENDER_SCANNER_IMMUNITIES));
+
+            if (entity.getType().is(PMEntityTypeTags.ENDER_SCANNER_IMMUNE_TYPES)) continue;
+            if (isImmune) continue;
 
             Vec3 eyePos = entity.getEyePosition(1.0f);
-            Vec3 lookAngle = entity.getLookAngle().normalize();
+            Vec3 lookAngle = entity.getLookAngle();
             Vec3 endPoint = eyePos.add(lookAngle.scale(distance));
-
             Optional<Vec3> hitOptional = box.clip(eyePos, endPoint);
+
             if (hitOptional.isEmpty()) continue;
 
-            Vec3 hit = hitOptional.get();
+            Vec3 hit = hitOptional.get().subtract(blockCenter);
+            Direction hitFace = Direction.getNearest(hit.x, hit.y, hit.z);
+            Vec3 center = blockCenter.add(Vec3.atLowerCornerOf(hitFace.getNormal()).scale(0.5));
 
-            for (ItemStack armor : entity.getArmorSlots()) {
-                if (armor.is(PMItemTags.ENDER_SCANNER_IMMUNITIES)) {
-                    isImmune = true;
-                    break;
-                }
-            }
-
-            if (entity.getType().is(PMEntityTypeTags.ENDER_SCANNER_IMMUNE_TYPES)) {
-                isImmune = true;
-            }
-
-            if (isImmune) {
-                continue;
-            }
-
-            Direction hitFace = null;
-            for (Direction direction : Direction.values()) {
-                Vec3 facePoint = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(direction.getNormal()).scale(0.5));
-                if (Math.abs(facePoint.distanceTo(hit) - 0) < 1e-6) {
-                    hitFace = direction;
-                    break;
-                }
-            }
-
-            if (hitFace == null) {
-                hitFace = Direction.getNearest(hit.x - (pos.getX() + 0.5), hit.y - (pos.getY() + 0.5), hit.z - (pos.getZ() + 0.5));
-            }
-
-            Vec3 faceCenter = Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(hitFace.getNormal()).scale(0.5));
-
-            double faceDistance = faceCenter.distanceTo(hit);
+            double faceDistance = center.distanceTo(hitOptional.get());
             double maxDist = 0.65;
+            double currentPrecision = (faceDistance <= 0.05d) ? 1.0 : Math.pow(Mth.clamp(1.0 - (faceDistance / maxDist), 0.0, 1.0), 1.2);
+            precision = Math.max(precision, Mth.clamp(currentPrecision, 0.0, 1.0));
 
-            double precision;
-            if (faceDistance <= 0.05) {
-                precision = 1.0;
-            } else {
-                double rawPrecision = 1.0 - (faceDistance / maxDist);
-                precision = Math.pow(Mth.clamp(rawPrecision, 0, 1), 1.2);
-            }
-            precision = Mth.clamp(precision, 0, 1);
-            bestPrecision = Math.max(bestPrecision, precision);
+            if (precision >= 1.0) break;
         }
 
-        return bestPrecision > 0.05 ? Mth.clamp(Math.round((float)(bestPrecision * 15)), 0, 15) : 0;
+        return precision > 0.05 ? Mth.clamp(Math.round((float)(precision * 15)), 0, 15) : 0;
     }
 }

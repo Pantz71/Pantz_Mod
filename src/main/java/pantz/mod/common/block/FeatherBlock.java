@@ -44,7 +44,7 @@ public class FeatherBlock extends Block {
     @Override
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
         super.fallOn(level, state, pos, entity, fallDistance);
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             RandomSource random = level.getRandom();
 
             int count = 8 + random.nextInt(5);

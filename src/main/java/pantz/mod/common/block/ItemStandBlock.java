@@ -77,14 +77,14 @@ public class ItemStandBlock extends HorizontalDirectionalBlock implements Entity
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (state.getBlock() != newState.getBlock()) {
-            if (level.getBlockEntity(pos) instanceof ItemStandBlockEntity itemStand) {
-                itemStand.drops();
-            }
-            if (state.getValue(GLASS)) {
-                Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, Blocks.GLASS.asItem().getDefaultInstance());
-            }
-        }
+        if (state.getBlock() == newState.getBlock()) return;
+
+        if (!(level.getBlockEntity(pos) instanceof ItemStandBlockEntity itemStand)) return;
+        itemStand.drops();
+
+        if (!state.getValue(GLASS)) return;
+        Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, Blocks.GLASS.asItem().getDefaultInstance());
+
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
@@ -104,10 +104,9 @@ public class ItemStandBlock extends HorizontalDirectionalBlock implements Entity
         if (!(be instanceof ItemStandBlockEntity stand)) return InteractionResult.PASS;
         ItemStack stackStand = stand.getItem();
 
-        if (!stackStand.isEmpty()) {
-            return takeItemOff(level, pos, state, stand);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        if (!stackStand.isEmpty()) return takeItemOff(level, pos, state, stand);
+
+        return InteractionResult.PASS;
     }
 
     @Override
@@ -116,12 +115,10 @@ public class ItemStandBlock extends HorizontalDirectionalBlock implements Entity
         if (!(be instanceof ItemStandBlockEntity stand)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         ItemStack stackStand = stand.getItem();
 
-        if (!isGlass(stack)) {
-            if (stackStand.isEmpty() && !stack.isEmpty()) {
-                return putItemOn(level, pos, player, stack, state, stand);
-            }
-        }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        if (!isGlass(stack) && stackStand.isEmpty() && !stack.isEmpty()) return putItemOn(level, pos, player, stack, state, stand);
+
+
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     private InteractionResult takeItemOff(Level level, BlockPos pos, BlockState state, ItemStandBlockEntity stand) {
@@ -144,9 +141,7 @@ public class ItemStandBlock extends HorizontalDirectionalBlock implements Entity
             copy.setCount(1);
             stand.setItem(copy);
             level.playSound(null, pos, PMSoundEvents.ITEM_STAND_ADD_ITEM.get(), SoundSource.BLOCKS);
-            if (!player.isCreative()) {
-                stack.shrink(1);
-            }
+            stack.consume(1, player);
             level.sendBlockUpdated(pos, state, state, 3);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide());

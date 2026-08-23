@@ -31,17 +31,7 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
         boolean isWeapon = item.is(PMItemTags.WEAPONS);
         boolean spinning = be.isSpinning();
 
-        float yOffset;
-
-        if (spinning) {
-            yOffset = 1.3125f;
-        } else if (isWeapon) {
-            yOffset = 1.25f;
-        } else if (isTool) {
-            yOffset = 1.125f;
-        } else {
-            yOffset = 1.3125f;
-        }
+        float yOffset = spinning ? 1.3125f : isWeapon ? 1.25f : isTool ? 1.125f : 1.3125f;
 
         stack.pushPose();
 

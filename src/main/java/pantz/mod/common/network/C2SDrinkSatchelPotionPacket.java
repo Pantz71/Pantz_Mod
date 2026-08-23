@@ -11,6 +11,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import pantz.mod.common.item.PotionSatchelItem;
 import pantz.mod.core.PantzMod;
 
+import java.util.stream.Stream;
+
 public class C2SDrinkSatchelPotionPacket implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<C2SDrinkSatchelPotionPacket> TYPE =
             new CustomPacketPayload.Type<>(PantzMod.location("drink_satchel_potion"));
@@ -28,26 +30,14 @@ public class C2SDrinkSatchelPotionPacket implements CustomPacketPayload {
     public static void handle(C2SDrinkSatchelPotionPacket packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             Player player = context.player();
-            if (player instanceof ServerPlayer serverPlayer) {
+            if (!(player instanceof ServerPlayer serverPlayer)) return;
 
-                ItemStack mainHand = serverPlayer.getMainHandItem();
-                ItemStack offHand = serverPlayer.getOffhandItem();
+            Stream.concat(Stream.of(serverPlayer.getMainHandItem(), serverPlayer.getOffhandItem()),
+                    serverPlayer.getInventory().items.stream())
+                    .filter(stack -> stack.getItem() instanceof PotionSatchelItem)
+                    .findFirst()
+                    .ifPresent(stack -> PotionSatchelItem.tryQuickDrink(serverPlayer, stack));
 
-                if (mainHand.getItem() instanceof PotionSatchelItem) {
-                    PotionSatchelItem.tryQuickDrink(serverPlayer, mainHand);
-                } else if (offHand.getItem() instanceof PotionSatchelItem) {
-                    PotionSatchelItem.tryQuickDrink(serverPlayer, offHand);
-                } else {
-                    Inventory inventory = serverPlayer.getInventory();
-                    for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-                        ItemStack stack = inventory.getItem(slot);
-                        if (stack.getItem() instanceof PotionSatchelItem) {
-                            PotionSatchelItem.tryQuickDrink(serverPlayer, stack);
-                            break;
-                        }
-                    }
-                }
-            }
         });
     }
 }

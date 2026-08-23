@@ -12,7 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.LockCode;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -24,14 +23,14 @@ import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import pantz.mod.common.block.SafeBlock;
-import pantz.mod.common.utils.Lockable;
+import pantz.mod.common.block.TrashCanBlock;
+import pantz.mod.common.utils.ILockable;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 import pantz.mod.core.registry.PMSoundEvents;
 
 import java.util.UUID;
 
-public class SafeBlockEntity extends RandomizableContainerBlockEntity implements Lockable {
+public class SafeBlockEntity extends RandomizableContainerBlockEntity implements ILockable {
     private Item keyItem;
     private UUID owner;
     private NonNullList<ItemStack> items = NonNullList.withSize(27, ItemStack.EMPTY);
@@ -70,27 +69,8 @@ public class SafeBlockEntity extends RandomizableContainerBlockEntity implements
     }
 
     private void setOpen(boolean open) {
-        if (this.level != null) {
-            BlockState state = getBlockState();
-            if (state.getValue(SafeBlock.OPEN) != open) {
-                level.setBlock(this.worldPosition, state.setValue(SafeBlock.OPEN, open), 3);
-            }
-        }
-    }
-
-    public void startOpenContainer(Player player) {
-        if (!player.isSpectator()) {
-            if (this.level != null) {
-                openers.incrementOpeners(player, this.level, worldPosition, getBlockState());
-            }
-        }
-    }
-
-    public void stopOpenContainer(Player player) {
-        if (!player.isSpectator()) {
-            if (this.level != null) {
-                openers.decrementOpeners(player, this.level, worldPosition, getBlockState());
-            }
+        if (this.level != null && getBlockState().getValue(TrashCanBlock.OPEN) != open) {
+            level.setBlock(this.worldPosition, getBlockState().setValue(TrashCanBlock.OPEN, open), 3);
         }
     }
 
@@ -104,27 +84,25 @@ public class SafeBlockEntity extends RandomizableContainerBlockEntity implements
     @Override
     public boolean canOpen(Player player) {
         if (player.isSpectator() || this.keyItem == null) return true;
-        ItemStack held = player.getMainHandItem();
 
-        if (!held.is(this.keyItem)) {
-            player.displayClientMessage(Component.translatable("container.isLocked", getDisplayName()), true);
-            if (this.level != null) {
-                this.level.playSound(null, this.worldPosition, PMSoundEvents.SAFE_LOCKED.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-            }
-            return false;
-        }
-        return true;
+        ItemStack held = player.getMainHandItem();
+        if (held.is(this.keyItem)) return true;
+        player.displayClientMessage(Component.translatable("container.isLocked", getDisplayName()), true);
+
+        if (this.level == null) return false;
+        this.level.playSound(null, this.worldPosition, PMSoundEvents.SAFE_LOCKED.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+
+        return false;
     }
 
     @Override
     public ItemStack getItem() {
-        if (keyItem == null) return ItemStack.EMPTY;
-        return new ItemStack(keyItem);
+        return this.keyItem != null ? new ItemStack(this.keyItem) : ItemStack.EMPTY;
     }
 
     @Override
     public UUID getOwner() {
-        return owner;
+        return this.owner;
     }
 
     @Override
@@ -133,24 +111,19 @@ public class SafeBlockEntity extends RandomizableContainerBlockEntity implements
         this.keyItem = stack.getItem();
         Component component = stack.get(DataComponents.CUSTOM_NAME);
 
-        if (component != null) {
-            setLockCode(new LockCode(stack.getHoverName().getString()));
-        } else {
-            setLockCode(LockCode.NO_LOCK);
-        }
-
-        this.owner = owner;
+        setLockCode(component != null ? new LockCode(stack.getHoverName().getString()) : LockCode.NO_LOCK);
+        setOwner(owner);
         setChanged();
     }
 
     @Override
     public void removeItem(UUID owner) {
-        if (this.owner != null && this.owner.equals(owner)) {
-            keyItem = null;
-            setLockCode(LockCode.NO_LOCK);
-            this.owner = null;
-            setChanged();
-        }
+        if (this.owner == null || !this.owner.equals(owner)) return;
+        this.keyItem = null;
+        setLockCode(LockCode.NO_LOCK);
+        setOwner(null);
+        setChanged();
+
     }
 
     @Override
@@ -194,28 +167,33 @@ public class SafeBlockEntity extends RandomizableContainerBlockEntity implements
 
     @Override
     public int getContainerSize() {
-        return items.size();
+        return this.items.size();
     }
 
     @Override
     public void startOpen(Player player) {
-        startOpenContainer(player);
+        if (!this.remove && !player.isSpectator()) {
+            this.openers.incrementOpeners(player, this.getLevel(), this.getBlockPos(), this.getBlockState());
+        }
     }
 
     @Override
     public void stopOpen(Player player) {
-        stopOpenContainer(player);
+        if (!this.remove && !player.isSpectator()) {
+            this.openers.decrementOpeners(player, this.getLevel(), this.getBlockPos(), this.getBlockState());
+        }
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
 
-        if (keyItem != null) {
-            tag.putString("KeyItem", BuiltInRegistries.ITEM.getKey(keyItem).toString());
+        if (this.keyItem != null) {
+            tag.putString("KeyItem", BuiltInRegistries.ITEM.getKey(this.keyItem).toString());
         }
-        if (owner != null) {
-            tag.putUUID("Owner", owner);
+
+        if (this.owner != null) {
+            tag.putUUID("Owner", this.owner);
         }
 
         if (!this.trySaveLootTable(tag)) {
@@ -228,10 +206,10 @@ public class SafeBlockEntity extends RandomizableContainerBlockEntity implements
         super.loadAdditional(tag, registries);
 
         if (tag.contains("KeyItem")) {
-            keyItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse(tag.getString("KeyItem")));
+            this.keyItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse(tag.getString("KeyItem")));
         }
         if (tag.contains("Owner")) {
-            owner = tag.getUUID("Owner");
+            this.owner = tag.getUUID("Owner");
         }
 
         this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);

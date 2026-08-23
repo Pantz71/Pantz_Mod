@@ -32,15 +32,15 @@ public class SulfurBlock extends Block {
         BlockState belowState = level.getBlockState(belowPos);
         BlockState aboveState = level.getBlockState(abovePos);
 
-        boolean fire = belowState.getBlock() instanceof BaseFireBlock || (belowState.getBlock() instanceof CampfireBlock && CampfireBlock.isLitCampfire(belowState));
+        if (!canClusterGrowAtState(aboveState)) return;
 
-        if (canClusterGrowAtState(aboveState)) {
-            if (fire) {
-                level.setBlockAndUpdate(pos, state.setValue(LIT, true));
-                level.setBlockAndUpdate(abovePos, PMBlocks.SMALL_SULFUR_BUD.get().defaultBlockState());
-            } else {
-                level.setBlockAndUpdate(pos, state.setValue(LIT, false));
-            }
+        boolean isFire = belowState.getBlock() instanceof BaseFireBlock;
+        boolean isLitCampfire = belowState.getBlock() instanceof CampfireBlock && CampfireBlock.isLitCampfire(belowState);
+        boolean hasHeatSource = isFire || isLitCampfire;
+
+        level.setBlockAndUpdate(pos, state.setValue(LIT, hasHeatSource));
+        if (hasHeatSource) {
+            level.setBlockAndUpdate(pos, PMBlocks.SMALL_SULFUR_BUD.get().defaultBlockState());
         }
     }
 

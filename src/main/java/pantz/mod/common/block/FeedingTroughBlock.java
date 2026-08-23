@@ -2,7 +2,6 @@ package pantz.mod.common.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -66,12 +65,11 @@ public class FeedingTroughBlock extends BaseEntityBlock {
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!state.is(newState.getBlock())) {
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof FeedingTroughBlockEntity trough) {
-                trough.drops();
-                level.updateNeighbourForOutputSignal(pos, this);
-            }
+        BlockEntity be = level.getBlockEntity(pos);
+
+        if (!state.is(newState.getBlock()) && be instanceof FeedingTroughBlockEntity trough) {
+            trough.drops();
+            level.updateNeighbourForOutputSignal(pos, this);
             super.onRemove(state, level, pos, newState, isMoving);
         }
     }

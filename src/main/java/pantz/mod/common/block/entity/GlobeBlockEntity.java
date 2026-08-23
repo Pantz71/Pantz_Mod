@@ -18,7 +18,6 @@ public class GlobeBlockEntity extends BlockEntity {
     private long spinTime = -1;
     private ResourceLocation texture;
     private ResourceLocation cachedRenderTexture;
-    private boolean glow;
 
     private static final float ROTATE_SPEED = 1f;
     private static final int SPIN_TICKS = 24;
@@ -43,46 +42,39 @@ public class GlobeBlockEntity extends BlockEntity {
     }
 
     public int getPower() {
-        if (isGlow()) {
-            return 7;
-        } else if (this.getSpinTime() != -1) {
-            return 15;
-        }
-        return 0;
+        return isGlow() ? 15 : this.getSpinTime() != -1 ? 15 : 0;
     }
 
     public boolean isGlow() {
-        return this.glow;
+        return getBlockState().getValue(GlobeBlock.GLOWING);
     }
 
     public void setGlow(boolean value) {
-        if (this.glow != value) {
-            this.glow = value;
-            setChanged();
-        }
-        if (this.level != null) {
-            this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
-        }
+        if (getBlockState().getValue(GlobeBlock.GLOWING) == value) return;
+        getBlockState().setValue(GlobeBlock.GLOWING, value);
+        setChanged();
     }
 
     public void spin() {
-        if (this.level != null && !this.level.isClientSide()) {
-            this.spinTime = this.level.getGameTime();
-            setChanged();
-            this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
-        }
+        if (this.level == null || this.level.isClientSide()) return;
+
+        this.spinTime = this.level.getGameTime();
+        setChanged();
+        this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, GlobeBlockEntity be) {
         if (state.getValue(GlobeBlock.POWERED)) {
             be.rotation = (be.getRotation() + ROTATE_SPEED) % 360f;
+            return;
         }
-        else if (!level.isClientSide() && be.getSpinTime() != -1) {
-            if (level.getGameTime() - be.getSpinTime() >= SPIN_TICKS) {
-                be.rotation = (be.getRotation() + 360f) % 360f;
-                be.spinTime = -1;
-                be.setChanged();
-            }
+
+        if (be.getSpinTime() != -1 && level.getGameTime() - be.getSpinTime() >= SPIN_TICKS) {
+            be.rotation = (be.getRotation() + 360f) % 360f;
+            be.spinTime = -1;
+
+            if (level.isClientSide()) return;
+            be.setChanged();
         }
     }
 
@@ -93,24 +85,15 @@ public class GlobeBlockEntity extends BlockEntity {
             return (this.getRotation() + (ROTATE_SPEED * partialTicks)) % 360f;
         }
 
-        if (this.getSpinTime() != -1) {
-            float gameTimeWithPartial = (float)(this.level.getGameTime() - this.getSpinTime()) + partialTicks;
-            float progress = Math.min(1.0f, gameTimeWithPartial / (float) SPIN_TICKS);
+        if (this.getSpinTime() == -1) return this.getRotation();
 
-            float easing = 1.0f - (float) Math.pow(1.0f - progress, 3);
+        float gameTimeWithPartial = (float)(this.level.getGameTime() - this.getSpinTime()) + partialTicks;
+        float progress = Math.min(1.0f, gameTimeWithPartial / (float) SPIN_TICKS);
 
-            if (progress >= 1.0f) {
-                if (this.level.isClientSide()) {
-                    this.rotation = (this.getRotation() + 360f) % 360f;
-                    this.spinTime = -1;
-                }
-                return this.getRotation();
-            }
+        if (progress >= 1.0f) return (this.getRotation() + 360f) % 360f;
 
-            return (this.getRotation() + (easing * 360f)) % 360f;
-        }
-
-        return this.getRotation();
+        float easing = 1.0f - (float) Math.pow(1.0f - progress, 3);
+        return (this.getRotation() + (easing * 360f)) % 360f;
     }
 
     public float getRotation() {
@@ -125,7 +108,6 @@ public class GlobeBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.rotation = tag.getFloat("Rotation");
-        this.glow = tag.getBoolean("Glow");
         if (tag.contains("SpinTime")) {
             this.spinTime = tag.getLong("SpinTime");
         }
@@ -135,7 +117,6 @@ public class GlobeBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putFloat("Rotation", getRotation());
-        tag.putBoolean("Glow", isGlow());
         tag.putLong("SpinTime", getSpinTime());
     }
 

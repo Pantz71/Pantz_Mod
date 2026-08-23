@@ -16,10 +16,8 @@ import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ProblemReporter;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -200,51 +198,54 @@ public class PMLootTableProvider extends LootTableProvider {
 
         @Override
         public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer) {
-            consumer.accept(PMLootTables.POTION_SATCHEL_BENEFICIAL_POTIONS,
-                    LootTable.lootTable()
-                            .withPool(
-                                    LootPool.lootPool()
-                                            .setRolls(UniformGenerator.between(3.0f, 7.0f))
-                                            .add(LootItem.lootTableItem(Items.POTION).setWeight(10).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.REGENERATION, Potions.STRENGTH, Potions.SWIFTNESS, Potions.LEAPING, PMMobEffects.NORMAL_PRECISION)))))
-                                            .add(LootItem.lootTableItem(Items.SPLASH_POTION).setWeight(10).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.REGENERATION, Potions.STRENGTH, Potions.SWIFTNESS, Potions.LEAPING, PMMobEffects.NORMAL_PRECISION)))))
-                                            .add(LootItem.lootTableItem(CCItems.TETHER_POTION.get()).setWeight(4).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.REGENERATION, Potions.STRENGTH, Potions.SWIFTNESS, Potions.LEAPING, PMMobEffects.NORMAL_PRECISION)))))
-                                            .add(LootItem.lootTableItem(CCItems.IMPACT_POTION.get()).setWeight(4).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.REGENERATION, Potions.STRENGTH, Potions.SWIFTNESS, Potions.LEAPING, PMMobEffects.NORMAL_PRECISION)))))
-
-                            )
+            List<Holder<Potion>> beneficial = List.of(
+                    Potions.REGENERATION, Potions.STRENGTH, Potions.SWIFTNESS, Potions.LEAPING, PMMobEffects.NORMAL_PRECISION
             );
 
-            consumer.accept(PMLootTables.POTION_SATCHEL_HARMFUL_POTIONS,
-                    LootTable.lootTable()
-                            .withPool(
-                                    LootPool.lootPool()
-                                            .setRolls(UniformGenerator.between(3.0f, 7.0f))
-                                            .add(LootItem.lootTableItem(Items.SPLASH_POTION).setWeight(2).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.SLOWNESS, Potions.WEAKNESS, Potions.POISON, PMMobEffects.NORMAL_CLUMSINESS)))))
-
-                            )
+            List<Holder<Potion>> harmful = List.of(
+                    Potions.SLOWNESS, Potions.WEAKNESS, Potions.POISON, PMMobEffects.NORMAL_CLUMSINESS
             );
 
-            consumer.accept(PMLootTables.POTION_SATCHEL_STRONGER_BENEFICIAL_POTIONS,
-                    LootTable.lootTable()
-                            .withPool(
-                                    LootPool.lootPool()
-                                            .setRolls(UniformGenerator.between(3.0f, 7.0f))
-                                            .add(LootItem.lootTableItem(Items.POTION).setWeight(10).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.LONG_REGENERATION, Potions.STRONG_REGENERATION, Potions.LONG_STRENGTH, Potions.STRONG_STRENGTH, Potions.LONG_SWIFTNESS, Potions.STRONG_SWIFTNESS, Potions.LONG_LEAPING, Potions.STRONG_LEAPING, PMMobEffects.LONG_PRECISION, PMMobEffects.STRONG_PRECISION)))))
-                                            .add(LootItem.lootTableItem(Items.SPLASH_POTION).setWeight(10).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.LONG_REGENERATION, Potions.STRONG_REGENERATION, Potions.LONG_STRENGTH, Potions.STRONG_STRENGTH, Potions.LONG_SWIFTNESS, Potions.STRONG_SWIFTNESS, Potions.LONG_LEAPING, Potions.STRONG_LEAPING, PMMobEffects.LONG_PRECISION, PMMobEffects.STRONG_PRECISION)))))
-                                            .add(LootItem.lootTableItem(CCItems.TETHER_POTION.get()).setWeight(4).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.LONG_REGENERATION, Potions.STRONG_REGENERATION, Potions.LONG_STRENGTH, Potions.STRONG_STRENGTH, Potions.LONG_SWIFTNESS, Potions.STRONG_SWIFTNESS, Potions.LONG_LEAPING, Potions.STRONG_LEAPING, PMMobEffects.LONG_PRECISION, PMMobEffects.STRONG_PRECISION)))))
-                                            .add(LootItem.lootTableItem(CCItems.IMPACT_POTION.get()).setWeight(4).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.LONG_REGENERATION, Potions.STRONG_REGENERATION, Potions.LONG_STRENGTH, Potions.STRONG_STRENGTH, Potions.LONG_SWIFTNESS, Potions.STRONG_SWIFTNESS, Potions.LONG_LEAPING, Potions.STRONG_LEAPING, PMMobEffects.LONG_PRECISION, PMMobEffects.STRONG_PRECISION)))))
-
-                            )
+            List<Holder<Potion>> strongerBeneficial = List.of(
+                    Potions.LONG_REGENERATION, Potions.STRONG_REGENERATION,
+                    Potions.LONG_STRENGTH, Potions.STRONG_STRENGTH,
+                    Potions.LONG_SWIFTNESS, Potions.STRONG_SWIFTNESS,
+                    Potions.LONG_LEAPING, Potions.STRONG_LEAPING,
+                    PMMobEffects.LONG_PRECISION, PMMobEffects.STRONG_PRECISION
             );
 
-            consumer.accept(PMLootTables.POTION_SATCHEL_STRONGER_HARMFUL_POTIONS,
-                    LootTable.lootTable()
-                            .withPool(
-                                    LootPool.lootPool()
-                                            .setRolls(UniformGenerator.between(3.0f, 7.0f))
-                                            .add(LootItem.lootTableItem(Items.SPLASH_POTION).setWeight(2).apply(SetPotionFunction.setPotion(getRandomPotion(List.of(Potions.LONG_SLOWNESS, Potions.STRONG_SLOWNESS, Potions.LONG_WEAKNESS, Potions.LONG_POISON, Potions.STRONG_POISON, PMMobEffects.LONG_CLUMSINESS, PMMobEffects.STRONG_CLUMSINESS)))))
-
-                            )
+            List<Holder<Potion>> strongerHarmful = List.of(
+                    Potions.LONG_SLOWNESS, Potions.STRONG_SLOWNESS,
+                    Potions.LONG_WEAKNESS, Potions.LONG_POISON,
+                    Potions.STRONG_POISON, PMMobEffects.LONG_CLUMSINESS, PMMobEffects.STRONG_CLUMSINESS
             );
+
+
+            LootPool.Builder beneficialPool = LootPool.lootPool().setRolls(UniformGenerator.between(3.0f, 7.0f));
+            addPotionEntries(beneficialPool, Items.POTION, 10, beneficial);
+            addPotionEntries(beneficialPool, Items.SPLASH_POTION, 10, beneficial);
+            addPotionEntries(beneficialPool, CCItems.TETHER_POTION.get(), 4, beneficial);
+            addPotionEntries(beneficialPool, CCItems.IMPACT_POTION.get(), 4, beneficial);
+            consumer.accept(PMLootTables.POTION_SATCHEL_BENEFICIAL_POTIONS, LootTable.lootTable().withPool(beneficialPool));
+
+
+            LootPool.Builder harmfulPool = LootPool.lootPool().setRolls(UniformGenerator.between(3.0f, 7.0f));
+            addPotionEntries(harmfulPool, Items.SPLASH_POTION, 2, harmful);
+            consumer.accept(PMLootTables.POTION_SATCHEL_HARMFUL_POTIONS, LootTable.lootTable().withPool(harmfulPool));
+
+
+            LootPool.Builder strongerBeneficialPool = LootPool.lootPool().setRolls(UniformGenerator.between(3.0f, 7.0f));
+            addPotionEntries(strongerBeneficialPool, Items.POTION, 10, strongerBeneficial);
+            addPotionEntries(strongerBeneficialPool, Items.SPLASH_POTION, 10, strongerBeneficial);
+            addPotionEntries(strongerBeneficialPool, CCItems.TETHER_POTION.get(), 4, strongerBeneficial);
+            addPotionEntries(strongerBeneficialPool, CCItems.IMPACT_POTION.get(), 4, strongerBeneficial);
+            consumer.accept(PMLootTables.POTION_SATCHEL_STRONGER_BENEFICIAL_POTIONS, LootTable.lootTable().withPool(strongerBeneficialPool));
+
+
+            LootPool.Builder strongerHarmfulPool = LootPool.lootPool().setRolls(UniformGenerator.between(3.0f, 7.0f));
+            addPotionEntries(strongerHarmfulPool, Items.SPLASH_POTION, 2, strongerHarmful);
+            consumer.accept(PMLootTables.POTION_SATCHEL_STRONGER_HARMFUL_POTIONS, LootTable.lootTable().withPool(strongerHarmfulPool));
+
 
             consumer.accept(PMLootTables.POTION_SATCHEL,
                     LootTable.lootTable()
@@ -255,17 +256,17 @@ public class PMLootTableProvider extends LootTableProvider {
                                             .add(NestedLootTable.lootTableReference(PMLootTables.POTION_SATCHEL_STRONGER_BENEFICIAL_POTIONS).when(LootItemRandomChanceCondition.randomChance(0.5f)))
                                             .add(NestedLootTable.lootTableReference(PMLootTables.POTION_SATCHEL_HARMFUL_POTIONS))
                                             .add(NestedLootTable.lootTableReference(PMLootTables.POTION_SATCHEL_STRONGER_HARMFUL_POTIONS).when(LootItemRandomChanceCondition.randomChance(0.5f)))
-                            ));
+                            )
+            );
 
         }
 
-        private static Holder<Potion> getRandomPotion(List<Holder<Potion>> list) {
-            if (list == null || list.isEmpty()) {
-                return null;
+        private static void addPotionEntries(LootPool.Builder pool, ItemLike item, int weight, List<Holder<Potion>> potions) {
+            for (Holder<Potion> potion : potions) {
+                pool.add(LootItem.lootTableItem(item)
+                                .setWeight(weight)
+                                .apply(SetPotionFunction.setPotion(potion)));
             }
-            RandomSource random = RandomSource.create();
-            int index = random.nextInt(list.size());
-            return list.get(index);
         }
     }
 

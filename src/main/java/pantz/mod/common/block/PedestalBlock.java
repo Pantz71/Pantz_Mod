@@ -41,6 +41,8 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<CarpetColor> CARPET = PMBlockStateProperties.CARPET;
+    public static final BooleanProperty SPINNING = PMBlockStateProperties.SPINNING;
+
     public static final VoxelShape SHAPE = Shapes.or(
             Block.box(1, 0, 1, 15, 2, 15),
             Block.box(3, 2, 3, 13, 13, 13),
@@ -52,7 +54,7 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
 
     public PedestalBlock(Properties pProperties) {
         super(pProperties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(SPINNING, false).setValue(CARPET, CarpetColor.NONE));
     }
 
     @Override
@@ -62,7 +64,7 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, WATERLOGGED, CARPET);
+        builder.add(FACING, WATERLOGGED, SPINNING, CARPET);
     }
 
     @Override
@@ -94,35 +96,40 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
         ItemStack onPedestal = pedestal.getItem();
         RandomSource random = level.getRandom();
 
-        if (stack.isEmpty() && !onPedestal.isEmpty()) {
+        if (stack.isEmpty() && onPedestal.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+
+        if (stack.isEmpty()) {
             level.playSound(null, pos, PMSoundEvents.PEDESTAL_INTERACT.get(), SoundSource.BLOCKS, 0.2f, (random.nextFloat() - random.nextFloat()) * 1.4F + 2.0F);
             player.setItemInHand(hand, onPedestal.copy());
             pedestal.setItem(ItemStack.EMPTY);
-        }
-        else if (!stack.isEmpty()) {
-            ItemStack copy = stack.copy();
-            copy.setCount(1);
 
-            if (!onPedestal.isEmpty()) {
-                if (!player.getInventory().add(onPedestal.copy())) {
-                    player.drop(onPedestal.copy(), false);
-                }
-                stack.shrink(1);
-            }
-
-            pedestal.setItem(copy);
-            if (!player.isCreative()) {
-                stack.shrink(1);
-            }
-            level.playSound(null, pos, PMSoundEvents.PEDESTAL_INTERACT.get(), SoundSource.BLOCKS, 0.2f, (random.nextFloat() - random.nextFloat()) * 1.4F + 2.0F);
-        } else {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            updateBlockState(level, pos, state);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
+        if (!onPedestal.isEmpty() && !player.isShiftKeyDown()) {
+            if (!player.getInventory().add(onPedestal.copy())) {
+                player.drop(onPedestal.copy(), false);
+            }
+            stack.shrink(1);
+        }
+
+        ItemStack copy = stack.copy();
+        copy.setCount(1);
+        pedestal.setItem(copy);
+        stack.consume(1, player);
+
+        level.playSound(null, pos, PMSoundEvents.PEDESTAL_INTERACT.get(), SoundSource.BLOCKS, 0.2f, (random.nextFloat() - random.nextFloat()) * 1.4F + 2.0F);
+
+        updateBlockState(level, pos, state);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    private void updateBlockState(Level level, BlockPos pos, BlockState state) {
         if (!level.isClientSide()) {
             level.sendBlockUpdated(pos, state, state, 3);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override

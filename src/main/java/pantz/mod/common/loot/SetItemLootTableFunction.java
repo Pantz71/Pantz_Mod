@@ -33,10 +33,7 @@ public class SetItemLootTableFunction extends LootItemConditionalFunction {
     @Override
     protected ItemStack run(ItemStack pStack, LootContext pContext) {
         if (!pStack.isEmpty()) {
-            pStack.set(DataComponents.CONTAINER_LOOT, new SeededContainerLoot(
-                    this.lootTable,
-                    pContext.getRandom().nextLong()
-            ));
+            pStack.set(DataComponents.CONTAINER_LOOT, new SeededContainerLoot(this.lootTable, pContext.getRandom().nextLong()));
         }
         return pStack;
     }

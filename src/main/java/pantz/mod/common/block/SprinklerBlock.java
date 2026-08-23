@@ -5,10 +5,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -52,24 +52,31 @@ public class SprinklerBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (stack.isEmpty()) return ItemInteractionResult.FAIL;
-        if (stack.is(Items.WATER_BUCKET) || !state.getValue(FILLED)) {
-            if (!level.isClientSide()) {
-                level.setBlockAndUpdate(pos, state.setValue(FILLED, true));
-                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS);
-                if (!player.isCreative()) {
-                    player.setItemInHand(hand, new ItemStack(Items.BUCKET));
-                }
-            }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
-        } else if (stack.is(Items.BUCKET) || state.getValue(FILLED)) {
-            if (!level.isClientSide()) {
-                level.setBlockAndUpdate(pos, state.setValue(FILLED, false));
-                level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS);
-                player.setItemInHand(hand, new ItemStack(Items.WATER_BUCKET));
-            }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+
+        boolean isFilled = state.getValue(FILLED);
+        boolean isWaterBucket = stack.is(Items.WATER_BUCKET);
+        boolean isEmptyBucket = stack.is(Items.BUCKET);
+
+        boolean shouldFill = isWaterBucket && !isFilled;
+        boolean shouldEmpty = isEmptyBucket && isFilled;
+
+        if (!shouldFill && !shouldEmpty) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+
+        if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+
+
+        if (shouldFill) {
+            level.setBlockAndUpdate(pos, state.setValue(FILLED, true));
+            level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS);
+            player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
+        } else {
+            level.setBlockAndUpdate(pos, state.setValue(FILLED, false));
+            level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS);
+            player.setItemInHand(hand, new ItemStack(Items.WATER_BUCKET));
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+        return ItemInteractionResult.CONSUME;
     }
 
     @Override

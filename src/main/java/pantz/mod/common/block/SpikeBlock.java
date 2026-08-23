@@ -2,18 +2,18 @@ package pantz.mod.common.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.PotionItem;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -28,12 +28,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.entity.SpikeBlockEntity;
 import pantz.mod.core.registry.PMBlockEntityTypes;
+import pantz.mod.core.registry.datapack.PMDamageTypes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,48 +56,50 @@ public class SpikeBlock extends BaseEntityBlock {
 
     @Override
     public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        BlockEntity be = level.getBlockEntity(pos);
-        if (!(be instanceof SpikeBlockEntity spike)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-
-        if (stack.getItem() == Items.WET_SPONGE) {
-            if (!level.isClientSide()) {
-                spike.removeLastEffect();
-                level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS);
-            }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        if (!(level.getBlockEntity(pos) instanceof SpikeBlockEntity spike)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        if (stack.getItem() instanceof PotionItem) {
-            PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-            List<MobEffectInstance> effects = new ArrayList<>();
-            if (contents != null) {
-                contents.getAllEffects().forEach(effects::add);
-            }
+        Item item = stack.getItem();
 
-            for (MobEffectInstance effect : effects) {
-                if (spike.addOrUpgradeEffect(effect)) {
-                    if (!level.isClientSide()) {
-                        level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS);
-                        if (!player.isCreative()) {
-                            player.setItemInHand(hand, new ItemStack(Items.GLASS_BOTTLE));
-                        }
-                    }
-                    return ItemInteractionResult.sidedSuccess(level.isClientSide());
-                }
-            }
+        if (item == Items.WET_SPONGE) {
+            if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+            spike.removeLastEffect();
+            level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS);
+            return ItemInteractionResult.CONSUME;
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+        if (!(item instanceof PotionItem)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+
+        if (contents == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+        if (hit.getDirection() == Direction.DOWN) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        boolean appliedAny = false;
+        for (MobEffectInstance effect : contents.getAllEffects()) {
+            if (!spike.addOrUpgradeEffect(effect)) continue;
+            appliedAny = true;
+
+        }
+
+        if (!appliedAny) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+        if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+
+        player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
+        player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
+        level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS);
+
+        return ItemInteractionResult.CONSUME;
     }
 
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!level.isClientSide() && state.getValue(POWERED)) {
-
-            entity.hurt(level.damageSources().cactus(), 1.0F);
+            entity.hurt(PMDamageTypes.spike(level), 1.0F);
 
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof SpikeBlockEntity spike && entity instanceof LivingEntity living) {
-
                 for (MobEffectInstance effect : spike.getEffects()) {
                     living.addEffect(new MobEffectInstance(effect));
                 }
@@ -107,11 +111,11 @@ public class SpikeBlock extends BaseEntityBlock {
 
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean piston) {
-        if (!level.isClientSide()) {
-            boolean isPowered = level.hasNeighborSignal(pos);
-            if (state.getValue(POWERED) != isPowered) {
-                level.setBlockAndUpdate(pos, state.setValue(POWERED, isPowered));
-            }
+        if (level.isClientSide()) return;
+
+        boolean isPowered = level.hasNeighborSignal(pos);
+        if (state.getValue(POWERED) != isPowered) {
+            level.setBlockAndUpdate(pos, state.setValue(POWERED, isPowered));
         }
     }
 
@@ -143,8 +147,7 @@ public class SpikeBlock extends BaseEntityBlock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide()
-                ? createTickerHelper(type, PMBlockEntityTypes.SPIKE.get(), SpikeBlockEntity::tick) : null;
+        return createTickerHelper(type, PMBlockEntityTypes.SPIKE.get(), SpikeBlockEntity::tick);
     }
 
 }

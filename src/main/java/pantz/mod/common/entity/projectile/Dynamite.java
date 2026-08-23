@@ -1,5 +1,8 @@
 package pantz.mod.common.entity.projectile;
 
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
@@ -13,17 +16,45 @@ import pantz.mod.core.registry.PMEntityTypes;
 import pantz.mod.core.registry.PMItems;
 
 public class Dynamite extends ThrowableItemProjectile {
-
-    public Dynamite(Level pLevel, LivingEntity pShooter) {
-        super(PMEntityTypes.DYNAMITE.get(), pShooter, pLevel);
-    }
-
-    public Dynamite(Level level, double x, double y, double z) {
-        super(PMEntityTypes.DYNAMITE.get(), x, y, z, level);
-    }
+    private static final EntityDataAccessor<Integer> DYNAMITE_TYPE = SynchedEntityData.defineId(Dynamite.class, EntityDataSerializers.INT);
 
     public Dynamite(EntityType<? extends ThrowableItemProjectile> entity, Level level) {
         super(entity, level);
+    }
+
+    public Dynamite(Level level, LivingEntity shooter, DynamiteType type) {
+        super(PMEntityTypes.DYNAMITE.get(), shooter, level);
+        setDynamiteType(type);
+    }
+
+    public Dynamite(Level level, double x, double y, double z, DynamiteType type) {
+        super(PMEntityTypes.DYNAMITE.get(), x, y, z, level);
+        setDynamiteType(type);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DYNAMITE_TYPE, DynamiteType.GENERIC.ordinal());
+    }
+
+    public void setDynamiteType(DynamiteType type) {
+        this.entityData.set(DYNAMITE_TYPE, type.ordinal());
+        this.setItem(type.getItem().getDefaultInstance());
+    }
+
+    public DynamiteType getDynamiteType() {
+        int typeId = this.entityData.get(DYNAMITE_TYPE);
+        DynamiteType[] values = DynamiteType.values();
+        if (typeId >= 0 && typeId < values.length) {
+            return values[typeId];
+        }
+        return DynamiteType.GENERIC;
+    }
+
+    @Override
+    protected Item getDefaultItem() {
+        return PMItems.DYNAMITE.get();
     }
 
     @Override
@@ -37,22 +68,5 @@ public class Dynamite extends ThrowableItemProjectile {
             }
             discard();
         }
-    }
-
-    public DynamiteType getDynamiteType() {
-        ItemStack stack = this.getItem();
-        if (stack.getItem() instanceof DynamiteItem dynamiteItem) {
-            return dynamiteItem.getType();
-        }
-        return DynamiteType.GENERIC;
-    }
-
-    @Override
-    protected Item getDefaultItem() {
-        return switch (getDynamiteType()) {
-            case GENERIC -> PMItems.DYNAMITE.get();
-            case COMBAT -> PMItems.COMBAT_DYNAMITE.get();
-            case FIERY -> PMItems.FIERY_DYNAMITE.get();
-        };
     }
 }

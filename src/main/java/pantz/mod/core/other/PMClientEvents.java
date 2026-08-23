@@ -11,9 +11,11 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -84,49 +86,39 @@ public class PMClientEvents {
     @SubscribeEvent
     public static void onBlockHighlight(RenderHighlightEvent.Block event) {
         Player player = Minecraft.getInstance().player;
-        if (player != null) {
-            ItemStack held = player.getMainHandItem();
-            if (held.getItem() instanceof AreaDiggerItem) {
-                BlockPos blockPos = event.getTarget().getBlockPos();
+        if (player == null) return;
+        ItemStack held = player.getMainHandItem();
 
-                event.setCanceled(true);
+        if (held.getItem() instanceof AreaDiggerItem) return;
+        BlockPos blockPos = event.getTarget().getBlockPos();
+        event.setCanceled(true);
 
-                Direction direction = event.getTarget().getDirection();
-                renderHighlight(blockPos, direction, event.getPoseStack(), event.getMultiBufferSource());
-            }
-        }
+        Direction direction = event.getTarget().getDirection();
+        renderHighlight(blockPos, direction, event.getPoseStack(), event.getMultiBufferSource());
+
+
     }
 
     private static void renderHighlight(BlockPos center, Direction face, PoseStack poseStack, MultiBufferSource bufferSource) {
         Minecraft minecraft = Minecraft.getInstance();
         Vec3 camera = minecraft.gameRenderer.getMainCamera().getPosition();
         VertexConsumer buffer = bufferSource.getBuffer(RenderType.lines());
+        Vec3i uVec = face.getAxis() == Direction.Axis.Y ? Direction.EAST.getNormal() : Direction.UP.getNormal();
+        Vec3i vVec = face.getNormal().cross(uVec);
 
         for (int u = -1; u <= 1; u++) {
             for (int v = -1; v <= 1; v++) {
-                BlockPos targetPos;
-
-                switch (face) {
-                    case UP, DOWN ->
-                            targetPos = center.offset(u, 0, v);
-                    case NORTH, SOUTH ->
-                            targetPos = center.offset(u, v, 0);
-                    case WEST, EAST ->
-                            targetPos = center.offset(0, u, v);
-                    default ->
-                            targetPos = center;
-                }
+                BlockPos targetPos = center.offset(uVec.getX() * u, uVec.getY() * u, uVec.getZ() * u)
+                        .offset(vVec.getX() * u, vVec.getY() * u, vVec.getZ() * u);
+                double minX = targetPos.getX() - camera.x;
+                double minY = targetPos.getY() - camera.y;
+                double minZ = targetPos.getZ() - camera.z;
 
                 LevelRenderer.renderLineBox(
-                        poseStack,
-                        buffer,
-                        targetPos.getX() - camera.x,
-                        targetPos.getY() - camera.y,
-                        targetPos.getZ() - camera.z,
-                        targetPos.getX() + 1 - camera.x,
-                        targetPos.getY() + 1 - camera.y,
-                        targetPos.getZ() + 1 - camera.z,
-                        1f, 1f, 1f, 1f
+                        poseStack, buffer,
+                        minX, minY, minZ,
+                        minX + 1.0, minY + 1.0, minZ + 1.0,
+                        1.0F, 1.0F, 1.0F, 1.0F
                 );
             }
         }
@@ -153,22 +145,16 @@ public class PMClientEvents {
         List<BlockPos> priority = new ArrayList<>();
         List<BlockPos> normal = new ArrayList<>();
 
-        for (int dx = -range; dx <= range; dx++) {
-            for (int dy = -range; dy <= range; dy++) {
-                for (int dz = -range; dz <= range; dz++) {
-                    BlockPos pos = center.offset(dx, dy, dz);
+        BlockPos.betweenClosedStream(center.offset(-range, -range, -range), center.offset(range, range, range))
+                .forEach(pos -> {
                     BlockState state = level.getBlockState(pos);
-
-                    if (state.isAir() || state.is(PMBlockTags.NON_WAXED_BLOCKS)) continue;
-
+                    if (state.isAir() || state.is(PMBlockTags.NON_WAXED_BLOCKS)) return;
                     ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
                     String path = id.getPath();
-                    if (!path.startsWith("waxed_")) continue;
 
+                    if (!path.startsWith("waxed_")) return;
                     (containsAny(path) ? priority : normal).add(pos);
-                }
-            }
-        }
+                });
 
         List<BlockPos> targets = priority.isEmpty() ? normal : concat(priority, normal);
         deserializerStack.set(PMDataComponents.WAX_LEVEL.get(), calculateWaxLevel(targets.size(), range));
@@ -179,76 +165,52 @@ public class PMClientEvents {
         if (blockCount == 0) return 0.0F;
         double totalBlocks = (2 * range + 1) * (2 * range + 1) * (2 * range + 1);
         float blocksForMaxLevel = (float) Math.round(totalBlocks - 0.6 * totalBlocks);
-        float percentage = (float) blockCount / blocksForMaxLevel;
-        if (percentage <= 0.2F && percentage > 0.0F) return 0.2F;
-        if (percentage >= 1.0f) return 1.0F;
-        if (percentage >= 0.8F) return 0.8F;
-        if (percentage >= 0.6F) return 0.6F;
-        if (percentage >= 0.4F) return 0.4F;
-        if (percentage >= 0.2F) return 0.2F;
-        return 0.0F;
+        float percentage = blockCount / blocksForMaxLevel;
+        float clamped = Mth.clamp(percentage, 0.2F, 1.0F);
+        return (float) Math.floor(clamped / 0.2F) * 0.2F;
     }
 
     private static void spawnParticles(ClientLevel level, BlockPos pos) {
         RandomSource random = level.getRandom();
         double spread = 0.6;
 
-        double blockX = pos.getX();
-        double blockY = pos.getY();
-        double blockZ = pos.getZ();
+        double[] blockpos = { pos.getX(), pos.getY(), pos.getZ() };
 
         for (int i = 0; i < 6; i++) {
             int face = random.nextInt(6);
-
-            double x = blockX + 0.5;
-            double y = blockY + 0.5;
-            double z = blockZ + 0.5;
-
-            int axis = face >> 1;
+            int targetAxis = face >> 1;
             double side = (face & 1) == 0 ? -0.1 : 1.1;
-
-            if (axis == 0) {
-                x = blockX + side;
-            } else if (axis == 1) {
-                y = blockY + side;
-            } else {
-                z = blockZ + side;
-            }
             double randomSpread = (random.nextDouble() - 0.5) * spread;
-            if (axis != 0) {
-                x += randomSpread;
-            }
-            if (axis != 1) {
-                y += randomSpread;
-            }
-            if (axis != 2) {
-                z += randomSpread;
+
+            double[] coords = new double[3];
+            for (int axis = 0; axis < 3; axis++) {
+                if (axis == targetAxis) {
+                    coords[axis] = blockpos[axis] + side;
+                } else {
+                    coords[axis] = blockpos[axis] + 0.5 + randomSpread;
+                }
             }
 
-            level.addParticle(ParticleTypes.WAX_ON, x, y, z, 0.0, 0.05, 0.0);
+
+            level.addParticle(ParticleTypes.WAX_ON, coords[0], coords[1], coords[2], 0.0, 0.05, 0.0);
         }
     }
 
     private static void resetDeserializer(LocalPlayer player) {
         for (ItemStack stack : player.getInventory().items) {
-            if (stack.is(PMItems.HONEY_DESERIALIZER.get())) {
-                Float currentLevel = stack.get(PMDataComponents.WAX_LEVEL.get());
-                if (currentLevel != null && currentLevel > 0.0F) {
-                    stack.set(PMDataComponents.WAX_LEVEL.get(), 0.0F);
-                }
-            }
+            if (!stack.is(PMItems.HONEY_DESERIALIZER.get())) continue;
+            Float currentLevel = stack.get(PMDataComponents.WAX_LEVEL.get());
+            if (currentLevel == null || currentLevel < 0.0F) continue;
+            stack.set(PMDataComponents.WAX_LEVEL.get(), 0.0F);
         }
     }
 
     private static ItemStack getHeldDeserializer(LocalPlayer player) {
         ItemStack mainHand = player.getMainHandItem();
-        if (mainHand.is(PMItems.HONEY_DESERIALIZER.get())) {
-            return mainHand;
-        }
+        if (mainHand.is(PMItems.HONEY_DESERIALIZER.get())) return mainHand;
+
         ItemStack offHand = player.getOffhandItem();
-        if (offHand.is(PMItems.HONEY_DESERIALIZER.get())) {
-            return offHand;
-        }
+        if (offHand.is(PMItems.HONEY_DESERIALIZER.get())) return offHand;
         return ItemStack.EMPTY;
     }
 
@@ -269,10 +231,10 @@ public class PMClientEvents {
     }
 
     private static void drinkSatchelPotion(Minecraft minecraft) {
-        if (minecraft.screen == null && minecraft.player != null) {
-            while (PMKeybinds.DRINK_SATCHEL_POTION.consumeClick()) {
-                PMNetwork.sendToServer(new C2SDrinkSatchelPotionPacket());
-            }
+        if (minecraft.screen != null || minecraft.player == null) return;
+        while (PMKeybinds.DRINK_SATCHEL_POTION.consumeClick()) {
+            PMNetwork.sendToServer(new C2SDrinkSatchelPotionPacket());
         }
+
     }
 }

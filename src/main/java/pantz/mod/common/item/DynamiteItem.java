@@ -28,18 +28,15 @@ public class DynamiteItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
 
         if (!level.isClientSide()) {
-            Dynamite dynamite = new Dynamite(level, player);
-            dynamite.setItem(stack);
+            Dynamite dynamite = new Dynamite(level, player, this.getType());
             dynamite.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 0.9F, 1.0F);
             level.addFreshEntity(dynamite);
         }
         player.getCooldowns().addCooldown(this, 20);
         player.awardStat(Stats.ITEM_USED.get(this));
+        stack.consume(1, player);
         if (player instanceof ServerPlayer serverPlayer) {
             PMCriteriaTriggers.USE_DYNAMITE.get().trigger(serverPlayer);
-        }
-        if (!player.isCreative()) {
-            stack.shrink(1);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

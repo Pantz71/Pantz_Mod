@@ -58,7 +58,7 @@ public class PowerDisplayerBlock extends Block implements SimpleWaterloggedBlock
         Level level = ctx.getLevel();
         BlockPos pos = ctx.getClickedPos();
         boolean waterlogged = level.getFluidState(pos).getType() == Fluids.WATER;
-        int power = getDisplayedPower(level, pos, facing);
+        int power = getPowerFromBehind(level, pos, facing);
         return this.defaultBlockState().setValue(FACING, facing).setValue(WATERLOGGED, waterlogged)
                 .setValue(POWER, power);
     }
@@ -88,7 +88,7 @@ public class PowerDisplayerBlock extends Block implements SimpleWaterloggedBlock
 
         if (!accessor.isClientSide()) {
             Level level = (Level) accessor;
-            int newPower = getDisplayedPower(level, pos, state.getValue(FACING));
+            int newPower = getPowerFromBehind(level, pos, state.getValue(FACING));
             if (state.getValue(POWER) != newPower) {
                 return state.setValue(POWER, newPower);
             }
@@ -107,23 +107,18 @@ public class PowerDisplayerBlock extends Block implements SimpleWaterloggedBlock
 
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        int newPower = getDisplayedPower(level, pos, state.getValue(FACING));
+        int newPower = getPowerFromBehind(level, pos, state.getValue(FACING));
         if (state.getValue(POWER) != newPower) {
             level.setBlock(pos, state.setValue(POWER, newPower), 3);
         }
-    }
-
-    private int getDisplayedPower(Level level, BlockPos pos, Direction facing) {
-        return getPowerFromBehind(level, pos, facing);
     }
 
     private int getPowerFromBehind(Level level, BlockPos pos, Direction facing) {
         Direction behindDir = facing.getOpposite();
         BlockPos behindPos = pos.relative(behindDir);
         BlockState behindState = level.getBlockState(behindPos);
-        Block behindBlock = behindState.getBlock();
 
-        if (behindBlock instanceof RedStoneWireBlock) {
+        if (behindState.getBlock() instanceof RedStoneWireBlock) {
             return Mth.clamp(behindState.getValue(BlockStateProperties.POWER), 0 ,15);
         }
 
@@ -131,12 +126,11 @@ public class PowerDisplayerBlock extends Block implements SimpleWaterloggedBlock
             return 0;
         }
 
-        int directSignal = behindState.getDirectSignal(level, behindPos, facing.getOpposite());
-        if (directSignal > 0) {
-            return Mth.clamp(directSignal, 0, 15);
+        int signal = behindState.getDirectSignal(level, behindPos, facing.getOpposite());
+        if (signal > 0) {
+            signal = behindState.getSignal(level, behindPos, facing.getOpposite());
         }
 
-        int signal = behindState.getSignal(level, behindPos, facing.getOpposite());
         return Mth.clamp(signal, 0, 15);
     }
 
@@ -158,11 +152,11 @@ public class PowerDisplayerBlock extends Block implements SimpleWaterloggedBlock
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
         super.onPlace(state, level, pos, oldState, isMoving);
-        if (!level.isClientSide()) {
-            int newPower = getDisplayedPower(level, pos, state.getValue(FACING));
-            if (state.getValue(POWER) != newPower) {
-                level.setBlock(pos, state.setValue(POWER, newPower), 3);
-            }
+        if (level.isClientSide()) return;
+        int newPower = getPowerFromBehind(level, pos, state.getValue(FACING));
+
+        if (state.getValue(POWER) != newPower) {
+            level.setBlock(pos, state.setValue(POWER, newPower), 3);
         }
     }
 }

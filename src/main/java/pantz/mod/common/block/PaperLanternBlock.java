@@ -37,9 +37,6 @@ public class PaperLanternBlock extends LanternBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (state.getValue(HANGING)) {
-            return HANGING_SHAPE;
-        }
-        return SHAPE;
+        return state.getValue(HANGING) ? HANGING_SHAPE : SHAPE;
     }
 }

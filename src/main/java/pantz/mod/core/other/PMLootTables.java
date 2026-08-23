@@ -2,7 +2,6 @@ package pantz.mod.core.other;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootTable;
 import pantz.mod.core.PantzMod;
 

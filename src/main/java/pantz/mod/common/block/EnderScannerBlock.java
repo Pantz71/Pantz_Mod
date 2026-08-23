@@ -42,7 +42,7 @@ public class EnderScannerBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return createTickerHelper(type, PMBlockEntityTypes.ENDER_SCANNER.get(), EnderScannerBlockEntity::serverTick);
+        return createTickerHelper(type, PMBlockEntityTypes.ENDER_SCANNER.get(), EnderScannerBlockEntity::tick);
     }
 
     @Override

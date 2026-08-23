@@ -6,11 +6,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -32,10 +30,7 @@ public class EqualizerBlock extends DiodeBlock {
 
     public EqualizerBlock(Properties pProperties) {
         super(pProperties);
-        this.registerDefaultState(this.getStateDefinition().any()
-                .setValue(FACING, Direction.NORTH)
-                .setValue(POWERED, false)
-                .setValue(POWER, 0));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(POWERED, false).setValue(POWER, 0));
     }
 
     @Override
@@ -71,17 +66,13 @@ public class EqualizerBlock extends DiodeBlock {
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
 
-        if (!level.isClientSide()) {
-            level.scheduleTick(pos, this, 1);
-        }
+        if (level.isClientSide()) return;
+        level.scheduleTick(pos, this, 1);
     }
 
     @Override
     protected boolean shouldTurnOn(Level level, BlockPos pos, BlockState state) {
-        int input = this.getInputSignal(level, pos, state);
-        int required = state.getValue(POWER);
-
-        return input == required;
+        return this.getInputSignal(level, pos, state) == state.getValue(POWER);
     }
 
     @Override
@@ -89,16 +80,13 @@ public class EqualizerBlock extends DiodeBlock {
         Direction direction = state.getValue(FACING);
         BlockPos frontPos = pos.relative(direction);
 
-        int signal = level.getSignal(frontPos, direction);
+        BlockState frontState = level.getBlockState(frontPos);
 
-        if (signal < 15) {
-            BlockState frontState = level.getBlockState(frontPos);
-            if (frontState.is(Blocks.REDSTONE_WIRE)) {
-                signal = Math.max(signal, frontState.getValue(RedStoneWireBlock.POWER));
-            }
+        if (frontState.is(Blocks.REDSTONE_WIRE)) {
+            return frontState.getValue(RedStoneWireBlock.POWER);
         }
 
-        return signal;
+        return level.getSignal(frontPos, direction);
     }
 
     @Override
@@ -114,18 +102,13 @@ public class EqualizerBlock extends DiodeBlock {
     }
 
     @Override
-    public int getSignal(BlockState pBlockState, BlockGetter pBlockAccess, BlockPos pPos, Direction pSide) {
-        return super.getSignal(pBlockState, pBlockAccess, pPos, pSide);
-    }
-
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, POWERED, POWER);
     }
 
     @Override
     protected int getDelay(BlockState pState) {
-        return 2;
+        return 1;
     }
 
     @Override

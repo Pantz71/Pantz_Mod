@@ -10,26 +10,26 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class CompatHelper {
-    private static <I extends Item> Supplier<? extends I> item(List<String> modIds, Function<Item.Properties, ? extends I> compat, Function<Item.Properties, ? extends I> fallBack, Supplier<Item.Properties> properties) {
+    private static <I extends Item> Supplier<? extends I> item(List<String> modIds, Function<Item.Properties, ? extends I> compat, Function<Item.Properties, ? extends I> fallback, Supplier<Item.Properties> properties) {
         for (String modId : modIds) {
             if (ModList.get().isLoaded(modId)) {
                 return () -> compat.apply(properties.get());
             }
         }
-        return () -> fallBack.apply(properties.get());
+        return () -> fallback.apply(properties.get());
     }
 
     public static Supplier<? extends Item> item(List<String> modIds, Function<Item.Properties, Item> compat, Supplier<Item.Properties> properties) {
         return item(modIds, compat, Item::new, properties);
     }
 
-    private static <B extends Block> Supplier<? extends B> block(List<String> modIds, Function<BlockBehaviour.Properties, ? extends B> compat, Function<BlockBehaviour.Properties, ? extends B> fallBack, Supplier<BlockBehaviour.Properties> properties) {
+    private static <B extends Block> Supplier<? extends B> block(List<String> modIds, Function<BlockBehaviour.Properties, ? extends B> compat, Function<BlockBehaviour.Properties, ? extends B> fallback, Supplier<BlockBehaviour.Properties> properties) {
         for (String modId : modIds) {
             if (ModList.get().isLoaded(modId)) {
                 return () -> compat.apply(properties.get());
             }
         }
-        return () -> fallBack.apply(properties.get());
+        return () -> fallback.apply(properties.get());
     }
 
     public static Supplier<? extends Block> block(List<String> modIds, Function<BlockBehaviour.Properties, Block> compat, Supplier<BlockBehaviour.Properties> properties) {

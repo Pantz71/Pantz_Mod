@@ -24,25 +24,34 @@ public class SprinklerBlockEntity extends BlockEntity {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, SprinklerBlockEntity be) {
-        boolean isFilled = state.getValue(SprinklerBlock.FILLED);
-        if (!level.isClientSide()) {
-            if (!(level instanceof ServerLevel serverLevel)) return;
+        if (level.isClientSide()) {
+            clientTick(level, pos, state, be);
+            return;
+        }
+        serverTick(level, pos, state, be);
+    }
 
-            if (isFilled) {
-                if (be.waterTicket == null || !be.waterTicket.isValid()) {
-                    be.refreshTicket();
-                }
-                be.accelerateCropArea(serverLevel, pos);
-            } else if (be.waterTicket != null){
-                be.removeTicket();
-            }
-        } else if (isFilled && level.getGameTime() % 2 == 0) {
+    public static void serverTick(Level level, BlockPos pos, BlockState state, SprinklerBlockEntity be) {
+        if (!(level instanceof ServerLevel serverLevel)) return;
+        if (!state.getValue(SprinklerBlock.FILLED)) {
+            be.removeTicket();
+            return;
+        }
+
+        if (be.waterTicket == null || !be.waterTicket.isValid()) {
+            be.refreshTicket();
+        }
+        be.accelerateCropArea(serverLevel, pos);
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, SprinklerBlockEntity be) {
+        if (state.getValue(SprinklerBlock.FILLED) && level.getGameTime() % 2 == 0) {
             be.spawnParticles(level, pos, level.getRandom());
         }
     }
 
     private void spawnParticles(Level level, BlockPos pos, RandomSource random) {
-        int count = 15 + random.nextInt(6);
+        int count = 45 + random.nextInt(6);
         for (int i = 0; i < count; i++) {
             double offsetX = (random.nextDouble() - 0.5) * (RANGE * 2);
             double offsetZ = (random.nextDouble() - 0.5) * (RANGE * 2);
@@ -56,10 +65,10 @@ public class SprinklerBlockEntity extends BlockEntity {
     }
 
     private void refreshTicket() {
-        if (this.level != null && !this.level.isClientSide()) {
-            AABB area = new AABB(this.worldPosition).inflate(RANGE, 0, RANGE).expandTowards(0, -VERTICAL_RANGE, 0);
-            this.waterTicket = FarmlandWaterManager.addAABBTicket(this.level, area);
-        }
+        if (this.level == null || this.level.isClientSide()) return;
+        removeTicket();
+        AABB area = new AABB(this.worldPosition).inflate(RANGE, 0, RANGE).expandTowards(0, -VERTICAL_RANGE, 0);
+        this.waterTicket = FarmlandWaterManager.addAABBTicket(this.level, area);
     }
 
     private void accelerateCropArea(ServerLevel level, BlockPos pos) {
@@ -67,20 +76,18 @@ public class SprinklerBlockEntity extends BlockEntity {
         double boostChance = PMConfig.Common.COMMON.sprinklerBoostChance.get();
 
         for (int i = 0; i < 3; i++) {
-            if (random.nextDouble() < boostChance) {
-                int dx = random.nextInt(RANGE * 2 + 1) - RANGE;
-                int dz = random.nextInt(RANGE * 2 + 1) - RANGE;
-                int dy = -random.nextInt(VERTICAL_RANGE + 1);
+            if (random.nextDouble() > boostChance) continue;
+            int dx = random.nextInt(RANGE * 2 + 1) - RANGE;
+            int dz = random.nextInt(RANGE * 2 + 1) - RANGE;
+            int dy = -random.nextInt(VERTICAL_RANGE + 1);
 
-                BlockPos targetPos = pos.offset(dx, dy, dz);
-                BlockState state = level.getBlockState(targetPos);
+            BlockPos targetPos = pos.offset(dx, dy, dz);
+            BlockState state = level.getBlockState(targetPos);
 
-                if (state.getBlock() instanceof BonemealableBlock growable) {
-                    if (growable.isValidBonemealTarget(level, targetPos, state)) {
-                        state.randomTick(level, targetPos, random);
-                    }
-                }
-            }
+            if (!(state.getBlock() instanceof BonemealableBlock growable &&
+                    growable.isValidBonemealTarget(level, targetPos, state))) continue;
+            state.randomTick(level, targetPos, random);
+
         }
     }
 

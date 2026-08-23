@@ -30,82 +30,68 @@ public class SpikeBlockEntity extends BlockEntity {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, SpikeBlockEntity spike) {
-        if (state.getValue(SpikeBlock.POWERED)) {
+        RandomSource random = level.getRandom();
 
-            List<MobEffectInstance> effects = spike.getEffects();
-            if (effects.isEmpty()) return;
+        if (!state.getValue(SpikeBlock.POWERED)) return;
+        List<MobEffectInstance> effects = spike.getEffects();
 
-            if (spike.particleTimer > 0) {
-                spike.particleTimer--;
-                return;
-            }
+        if (effects.isEmpty()) return;
+        MobEffectInstance effect = effects.get(random.nextInt(effects.size()));
+        int color = effect.getEffect().value().getColor();
 
-            RandomSource random = level.getRandom();
+        if (spike.particleTimer > 0) spike.particleTimer--;
+        if (random.nextFloat() < 0.4F) return;
 
-            if (random.nextFloat() < 0.4F) return;
+        int count = 2 + random.nextInt(3);
+        for (int i = 0; i < count; i++) {
+            double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.6;
+            double y = pos.getY() + 0.05 + random.nextDouble() * 0.4;
+            double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.6;
 
-            MobEffectInstance effect = effects.get(random.nextInt(effects.size()));
-            int color = effect.getEffect().value().getColor();
-
-            int count = 2 + random.nextInt(3);
-
-            for (int i = 0; i < count; i++) {
-                double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.6;
-                double y = pos.getY() + 0.05 + random.nextDouble() * 0.4;
-                double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.6;
-
-                level.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, FastColor.ARGB32.color(255, color)), x, y, z, 0, 0, 0);
-            }
-
-            spike.particleTimer = 20 + random.nextInt(10);
+            level.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, FastColor.ARGB32.color(255, color)), x, y, z, 0, 0, 0);
         }
+        spike.particleTimer = 60 + random.nextInt(10);
+
     }
 
     public boolean addOrUpgradeEffect(MobEffectInstance mobEffect) {
         for (int i = 0; i < this.storedEffects.size(); i++) {
             MobEffectInstance stored = this.storedEffects.get(i);
 
-            if (stored.getEffect().equals(mobEffect.getEffect())) {
-                int existingAmp = stored.getAmplifier();
-                int incomingAmp = mobEffect.getAmplifier();
+            if (!stored.getEffect().equals(mobEffect.getEffect())) continue;
+            int currentAmplifier = stored.getAmplifier();
+            int amplifier = mobEffect.getAmplifier();
+            int currentDuration = stored.getDuration();
+            int duration = mobEffect.getDuration();
 
-                int existingDur = stored.getDuration();
-                int incomingDur = mobEffect.getDuration();
+            boolean upgradeEffect = amplifier > currentAmplifier || (amplifier == currentAmplifier && duration > currentDuration);
 
-                boolean upgrade = incomingAmp > existingAmp || (incomingAmp == existingAmp && incomingDur > existingDur);
-
-                if (!upgrade) {
-                    return false;
-                }
-
-                this.storedEffects.set(i, new MobEffectInstance(mobEffect));
-
-                setChanged();
-                if (this.level != null && !this.level.isClientSide()) {
-                    this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
-                }
-                return true;
-            }
+            if (!upgradeEffect) return false;
+            this.storedEffects.set(i, new MobEffectInstance(mobEffect));
+            setChanged();
+            sendUpdate();
+            return true;
         }
 
         if (this.storedEffects.size() >= maxEffects) return false;
 
         this.storedEffects.add(new MobEffectInstance(mobEffect));
-
         setChanged();
-        if (this.level != null && !this.level.isClientSide()) {
-            this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
-        }
+        sendUpdate();
         return true;
     }
 
     public void removeLastEffect() {
         if (!this.storedEffects.isEmpty()) {
-            this.storedEffects.remove(this.storedEffects.size() - 1);
+            this.storedEffects.removeLast();
             setChanged();
-            if (this.level != null && !this.level.isClientSide()) {
-                this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
-            }
+            sendUpdate();
+        }
+    }
+
+    private void sendUpdate() {
+        if (this.level != null && !this.level.isClientSide()) {
+            this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
         }
     }
 

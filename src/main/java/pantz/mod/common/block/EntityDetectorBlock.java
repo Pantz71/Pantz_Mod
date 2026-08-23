@@ -39,7 +39,7 @@ public class EntityDetectorBlock extends BaseEntityBlock {
 
     public EntityDetectorBlock(Properties pProperties) {
         super(pProperties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(INVERTED, false));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(INVERTED, false).setValue(POWERED, false).setValue(FILTERED, false));
     }
 
     @Override
@@ -63,6 +63,7 @@ public class EntityDetectorBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             BlockState newState = state.cycle(INVERTED);
             level.setBlock(pos, newState, 3);
+
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof EntityDetectorBlockEntity detector) {
                 detector.tick();
@@ -81,6 +82,7 @@ public class EntityDetectorBlock extends BaseEntityBlock {
             }
             BlockState newState = state.cycle(INVERTED);
             level.setBlock(pos, newState, 3);
+
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof EntityDetectorBlockEntity detector) {
                 detector.tick();
@@ -128,6 +130,6 @@ public class EntityDetectorBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return !level.isClientSide() ? createTickerHelper(type, PMBlockEntityTypes.ENTITY_DETECTOR.get(), EntityDetectorBlockEntity::serverTick) : null;
+        return createTickerHelper(type, PMBlockEntityTypes.ENTITY_DETECTOR.get(), EntityDetectorBlockEntity::tick);
     }
 }

@@ -48,14 +48,12 @@ public class EnderporterUtils {
         for (BlockPos pos : BlockPos.betweenClosed(fromPos.offset(-range, -range, -range), fromPos.offset(range, range, range))) {
             BlockState state = level.getBlockState(pos);
 
-            if (state.getBlock() instanceof EnderporterBlock && state.getValue(EnderporterBlock.ENDERPORTER_CHARGE) > 0) {
-                double distance = pos.distSqr(fromPos);
+            if (state.getBlock() instanceof EnderporterBlock && state.getValue(EnderporterBlock.ENDERPORTER_CHARGE) > 0) continue;
+            double distance = pos.distSqr(fromPos);
 
-                if (distance < minDistanceSquare) {
-                    minDistanceSquare = distance;
-                    closest = Optional.of(pos.immutable());
-                }
-            }
+            if (distance >= minDistanceSquare) continue;
+            minDistanceSquare = distance;
+            closest = Optional.of(pos.immutable());
         }
 
         return closest;

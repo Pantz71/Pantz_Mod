@@ -8,9 +8,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import pantz.mod.common.utils.CollidableBlock;
+import pantz.mod.common.utils.ICollidableBlock;
 
-public class MagicGlassBlock extends TransparentBlock implements CollidableBlock {
+public class MagicGlassBlock extends TransparentBlock implements ICollidableBlock {
     public MagicGlassBlock(Properties properties) {
         super(properties);
     }

@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -56,32 +55,27 @@ public class WeatherDetectorBlock extends Block {
         return state.getValue(POWER);
     }
 
-    public void updateSignalStrength(BlockState state, Level level, BlockPos pos) {
-        if (!level.dimensionType().hasSkyLight() || !level.canSeeSky(pos)) {
-            if (state.getValue(POWER) != 0) {
-                level.setBlock(pos, state.setValue(POWER, 0), 3);
-            }
+    public void updateSignal(BlockState state, Level level, BlockPos pos) {
+        if (state.getValue(POWER) != 0 && (!level.dimensionType().hasSkyLight() || !level.canSeeSky(pos))) {
+            level.setBlock(pos, state.setValue(POWER, 0), 3);
             return;
         }
 
-        boolean inverted = state.getValue(INVERTED);
-        boolean isRaining = level.isRaining();
-        boolean isThundering = level.isThundering();
-        boolean isClear = !isRaining && !isThundering;
+        int targetPower = getPower(level, state.getValue(INVERTED));
 
-        int targetPower;
-        if (isClear) {
-            targetPower = inverted ? 0 : 15;
-        } else if (isThundering) {
-            targetPower = inverted ? 15 : 1;
-        } else {
-            targetPower = inverted ? 7 : 10;
-        }
-
-        int power = state.getValue(POWER);
-        if (power != targetPower) {
+        if (state.getValue(POWER) != targetPower) {
             level.setBlockAndUpdate(pos, state.setValue(POWER, targetPower));
         }
+    }
+
+    private int getPower(Level level, boolean inverted) {
+        if (!level.isRaining() && !level.isThundering()) {
+            return inverted ? 0 : 15;
+        }
+        if (level.isThundering()) {
+            return inverted ? 15 : 0;
+        }
+        return inverted ? 10 : 7;
     }
 
     @Override
@@ -93,7 +87,7 @@ public class WeatherDetectorBlock extends Block {
 
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        updateSignalStrength(state, level, pos);
+        updateSignal(state, level, pos);
         level.scheduleTick(pos, this, 1);
     }
 
@@ -105,7 +99,7 @@ public class WeatherDetectorBlock extends Block {
             BlockState newState = state.cycle(INVERTED);
             level.setBlock(pos, newState, 4);
             level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
-            updateSignalStrength(newState, level, pos);
+            updateSignal(newState, level, pos);
 
             return InteractionResult.CONSUME;
         }

@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import pantz.mod.core.other.PMLootContextParamSets;
 import pantz.mod.core.other.PMLootTables;
@@ -38,7 +37,7 @@ public class RedEnvelopeItem extends Item {
                 player.drop(stack, false);
             }
         });
-        player.getItemInHand(hand).shrink(1);
+        player.getItemInHand(hand).consume(1, player);
         level.playSound(null, player.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS);
 
         return InteractionResultHolder.success(player.getItemInHand(hand));

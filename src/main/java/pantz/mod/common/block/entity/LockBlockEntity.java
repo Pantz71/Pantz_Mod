@@ -13,12 +13,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import pantz.mod.common.utils.Lockable;
+import pantz.mod.common.utils.ILockable;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 
 import java.util.UUID;
 
-public class LockBlockEntity extends BlockEntity implements Lockable {
+public class LockBlockEntity extends BlockEntity implements ILockable {
     private Item keyItem;
     private LockCode lockCode = LockCode.NO_LOCK;
     private UUID owner;
@@ -29,44 +29,44 @@ public class LockBlockEntity extends BlockEntity implements Lockable {
 
     @Override
     public ItemStack getItem() {
-        if (keyItem == null) return ItemStack.EMPTY;
-        return new ItemStack(keyItem);
+        return this.keyItem != null ? new ItemStack(this.keyItem) : ItemStack.EMPTY;
     }
 
     @Override
     public LockCode getLockCode() {
-        return lockCode;
+        return this.lockCode;
     }
 
     @Override
     public void setLockCode(LockCode code) {
-        this.lockCode = code == null ? LockCode.NO_LOCK : code;
+        this.lockCode = code != null ? code : LockCode.NO_LOCK;
         setChanged();
     }
 
     public Item getKeyItem() {
-        return keyItem;
+        return this.keyItem;
     }
 
     @Override
     public UUID getOwner() {
-        return owner;
+        return this.owner;
     }
 
     @Override
     public void setItem(ItemStack stack, UUID owner) {
-
         this.keyItem = stack.getItem();
         Component component = stack.get(DataComponents.CUSTOM_NAME);
 
-        if (component != null) {
-            setLockCode(new LockCode(stack.getHoverName().getString()));
-        } else {
-            setLockCode(LockCode.NO_LOCK);
-        }
-
+        setLockCode(component != null ? new LockCode(stack.getHoverName().getString()) : LockCode.NO_LOCK);
         setOwner(owner);
         setChanged();
+    }
+
+    public boolean canUnlock(ItemStack stack) {
+        if (this.keyItem == null || !stack.is(this.keyItem)) {
+            return false;
+        }
+        return this.lockCode.unlocksWith(stack);
     }
 
     @Override
@@ -76,38 +76,41 @@ public class LockBlockEntity extends BlockEntity implements Lockable {
 
     @Override
     public void removeItem(UUID owner) {
-        if (this.owner != null && this.owner.equals(owner)) {
-            this.keyItem = null;
-            this.lockCode = LockCode.NO_LOCK;
-            this.owner = null;
-            setChanged();
-        }
+        if (this.owner == null || !this.owner.equals(owner)) return;
+        this.keyItem = null;
+        setLockCode(LockCode.NO_LOCK);
+        setOwner(null);
+        setChanged();
+
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
 
-        if (keyItem != null) {
-            tag.putString("KeyItem", BuiltInRegistries.ITEM.getKey(keyItem).toString());
+        if (this.keyItem != null) {
+            tag.putString("KeyItem", BuiltInRegistries.ITEM.getKey(this.keyItem).toString());
         }
-        lockCode.addToTag(tag);
-        if (owner != null) {
-            tag.putUUID("Owner", owner);
+        this.lockCode.addToTag(tag);
+
+        if (this.owner != null) {
+            tag.putUUID("Owner", this.owner);
         }
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-
         if (tag.contains("KeyItem")) {
-            keyItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse(tag.getString("KeyItem")));
+            this.keyItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse(tag.getString("KeyItem")));
         }
-        lockCode = LockCode.fromTag(tag);
+        setLockCode(LockCode.fromTag(tag));
         if (tag.contains("Owner")) {
-            owner = tag.getUUID("Owner");
+            setOwner(tag.getUUID("Owner"));
+        } else {
+            setOwner(null);
         }
+
     }
 
     @Override

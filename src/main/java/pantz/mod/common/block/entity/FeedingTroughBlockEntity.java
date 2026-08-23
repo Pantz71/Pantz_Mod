@@ -30,59 +30,58 @@ public class FeedingTroughBlockEntity extends RandomizableContainerBlockEntity {
         if (this.level == null || level.isClientSide()) return;
         int layers = getLayers();
 
-        BlockState state = this.level.getBlockState(this.worldPosition);
-        if (state.hasProperty(FeedingTroughBlock.LAYERS) && state.getValue(FeedingTroughBlock.LAYERS) != layers) {
-            this.level.setBlockAndUpdate(this.worldPosition, state.setValue(FeedingTroughBlock.LAYERS, layers));
+        if (getBlockState().hasProperty(FeedingTroughBlock.LAYERS) && getBlockState().getValue(FeedingTroughBlock.LAYERS) != layers) {
+            this.level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(FeedingTroughBlock.LAYERS, layers));
         }
 
     }
 
     private int getLayers() {
-        if (this.getContainerSize() == 0) return 0;
+        int containerSize = this.getContainerSize();
+        if (containerSize == 0) return 0;
 
-        int occupiedSlots = 0;
-        float fillPercentage = 0.0f;
+        boolean hasItems = false;
+        float filled = 0.0f;
 
-        for (int i = 0; i < this.getContainerSize(); ++i) {
-            ItemStack itemstack = this.getItem(i);
-            if (!itemstack.isEmpty()) {
-                int maxStack = Math.min(this.getMaxStackSize(), itemstack.getMaxStackSize());
-                fillPercentage += (float) itemstack.getCount() / (float) maxStack;
-                occupiedSlots++;
-            }
+        for (int i = 0; i < containerSize; ++i) {
+            ItemStack stack = this.getItem(i);
+
+            if (stack.isEmpty()) continue;
+            int maxStack = Math.min(this.getMaxStackSize(), stack.getMaxStackSize());
+            filled += (float) stack.getCount() / (float) maxStack;
+            hasItems = true;
+
         }
 
-        fillPercentage /= (float) this.getContainerSize();
-        if (occupiedSlots > 0) {
-            return Mth.clamp(Mth.ceil(fillPercentage * 4.0F), 1, 4);
-        }
-
-        return 0;
+        if (!hasItems) return 0;
+        float averageFill = filled / containerSize;
+        return Mth.clamp(Mth.ceil(averageFill * 4.0F), 1, 4);
     }
 
     public void tryFeedingAnimals(Animal animal, boolean isAdult) {
         this.unpackLootTable(null);
-        boolean itemConsumed = false;
+
         for (int i = 0; i < this.getContainerSize(); i++) {
             ItemStack stack = this.getItem(i);
-            if (!stack.isEmpty() && animal.isFood(stack)) {
-                stack.shrink(1);
-                this.setItem(i, stack);
-                itemConsumed = true;
-                if (this.level != null) {
-                    this.level.broadcastEntityEvent(animal, (byte)18);
-                    animal.playSound(SoundEvents.GENERIC_EAT, 1.0F, 1.0F);
-                }
-                if (isAdult) {
-                    animal.setInLove(null);
-                } else {
-                    animal.ageUp((int) ((float)(-animal.getAge() / 20) * 0.1f), true);
-                }
-                break;
+            if (stack.isEmpty() || !animal.isFood(stack)) continue;
+
+            stack.shrink(1);
+            this.setChanged();
+
+            if (this.level == null && this.level.isClientSide()) continue;
+            this.level.broadcastEntityEvent(animal, (byte) 18);
+            animal.playSound(SoundEvents.GENERIC_EAT);
+
+
+            if (isAdult) {
+                animal.setInLove(null);
+            } else {
+                int ageBonus = (int) ((-animal.getAge() / 20.0F) * 0.1F);
+                animal.ageUp(ageBonus, true);
             }
-        }
-        if (itemConsumed) {
+
             this.updateLayers();
+            break;
         }
     }
 

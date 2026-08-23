@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -51,13 +50,8 @@ public class DoubleOrnamentBlock extends DoublePlantBlock implements SimpleWater
         BlockPos below = pos.below();
         BlockPos above = pos.above();
 
-        if (!level.getBlockState(above).isFaceSturdy(level, above, Direction.DOWN)) {
-            return null;
-        }
-
-        if (!level.getBlockState(below).canBeReplaced(ctx)) {
-            return null;
-        }
+        if (!level.getBlockState(above).isFaceSturdy(level, above, Direction.DOWN) &&
+                !level.getBlockState(below).canBeReplaced(ctx)) return null;
 
         return this.defaultBlockState()
                 .setValue(HALF, DoubleBlockHalf.UPPER)
@@ -109,9 +103,6 @@ public class DoubleOrnamentBlock extends DoublePlantBlock implements SimpleWater
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (state.getValue(HALF) == DoubleBlockHalf.UPPER) {
-            return UPPER_SHAPE;
-        }
-        return LOWER_SHAPE;
+        return state.getValue(HALF) == DoubleBlockHalf.UPPER ? UPPER_SHAPE : LOWER_SHAPE;
     }
 }

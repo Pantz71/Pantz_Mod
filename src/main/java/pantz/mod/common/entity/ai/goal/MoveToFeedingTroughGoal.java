@@ -82,7 +82,7 @@ public class MoveToFeedingTroughGoal extends MoveToBlockGoal {
 
     @Override
     public double acceptedDistance() {
-        return 1.75D;
+        return 2.0D;
     }
 
     @Override

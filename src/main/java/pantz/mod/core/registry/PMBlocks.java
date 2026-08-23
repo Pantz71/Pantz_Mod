@@ -1,9 +1,7 @@
 package pantz.mod.core.registry;
 
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;

@@ -26,12 +26,7 @@ public class ItemStandRenderer implements BlockEntityRenderer<ItemStandBlockEnti
         if (item.isEmpty()) return;
 
         poseStack.pushPose();
-        float yOffset;
-        if (item.getItem() instanceof BlockItem) {
-            yOffset = 0.21875f;
-        } else {
-            yOffset = 0.1875f;
-        }
+        float yOffset = isBlockItem(item, 0.21875f, 0.1875f);
 
         poseStack.translate(0.5, yOffset, 0.5);
         float yRot = switch (be.getBlockState().getValue(ItemStandBlock.FACING)) {
@@ -42,21 +37,11 @@ public class ItemStandRenderer implements BlockEntityRenderer<ItemStandBlockEnti
         };
         poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
 
-        float zOffset;
-        if (item.getItem() instanceof BlockItem) {
-            zOffset = 0.2f;
-        } else {
-            zOffset = 0.1f;
-        }
+        float zOffset = isBlockItem(item, 0.2f, 0.1f);
         poseStack.translate(0.0, 0.0, -zOffset);
         poseStack.mulPose(Axis.XP.rotationDegrees(75));
 
-        float size;
-        if (item.getItem() instanceof BlockItem) {
-            size = 0.7f;
-        } else {
-            size = 0.65f;
-        }
+        float size = isBlockItem(item, 0.7f, 0.65f);
 
         poseStack.scale(size, size, size);
 
@@ -65,4 +50,10 @@ public class ItemStandRenderer implements BlockEntityRenderer<ItemStandBlockEnti
         poseStack.popPose();
     }
 
+    private float isBlockItem(ItemStack stack, float blockItem, float item) {
+        if (stack.getItem() instanceof BlockItem) {
+            return blockItem;
+        }
+        return item;
+    }
 }

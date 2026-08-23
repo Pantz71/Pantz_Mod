@@ -64,6 +64,19 @@ public class LogicGateBlock extends DiodeBlock {
     }
 
     @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
+        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+
+        if (!level.isClientSide()) {
+            BlockState updateInputs = updateInputs(level, pos, state);
+            if (!updateInputs.equals(state)) {
+                level.setBlock(pos, updateInputs, 2);
+            }
+            this.checkTickOnNeighbor(level, pos, updateInputs);
+        }
+    }
+
+    @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         super.tick(state, level, pos, random);
         BlockState updatedInputs = updateInputs(level, pos, state);

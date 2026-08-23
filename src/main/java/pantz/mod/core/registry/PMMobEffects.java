@@ -1,7 +1,6 @@
 package pantz.mod.core.registry;
 
 import com.teamabnormals.blueprint.common.effect.BlueprintMobEffect;
-import com.teamabnormals.blueprint.core.util.DataUtil;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;

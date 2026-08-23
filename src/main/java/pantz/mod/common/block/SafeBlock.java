@@ -3,7 +3,6 @@ package pantz.mod.common.block;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -46,17 +45,11 @@ public class SafeBlock extends BaseEntityBlock implements ILockableBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.isClientSide()) {
-            return InteractionResult.SUCCESS;
-        }
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
 
         BlockEntity be = level.getBlockEntity(pos);
 
-        if (be instanceof SafeBlockEntity safe) {
-            if (!safe.canOpen(player)) {
-                return InteractionResult.CONSUME;
-            }
-
+        if (be instanceof SafeBlockEntity safe && safe.canOpen(player)) {
             player.openMenu(safe);
         }
 

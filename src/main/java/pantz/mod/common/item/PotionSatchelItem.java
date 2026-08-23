@@ -55,34 +55,28 @@ public class PotionSatchelItem extends ContainerItem {
         for (int slot = 15; slot < 23; slot++) {
             ItemStack potion = container.getItem(slot);
 
-            if (!potion.isEmpty() && potion.getItem() instanceof PotionItem) {
-                ItemStack copy = potion.copyWithCount(1);
-                ItemStack resultStack = copy.finishUsingItem(level, player);
+            if (potion.isEmpty() && !(potion.getItem() instanceof PotionItem)) continue;
+            ItemStack copy = potion.copyWithCount(1);
+            ItemStack resultStack = copy.finishUsingItem(level, player);
 
-                if (player.isCreative()) {
-                    resultStack = new ItemStack(Items.GLASS_BOTTLE);
-                }
-
-                potion.shrink(1);
-
-                if (potion.isEmpty()) {
-                    container.setItem(slot, resultStack);
-                } else {
-                    container.setItem(slot, potion);
-
-                    if (!resultStack.isEmpty()) {
-                        if (!player.getInventory().add(resultStack)) {
-                            player.drop(resultStack, false);
-                        }
-                    }
-                }
-
-                saveInventory(satchel, container);
-
-                level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                        copy.getItem().getDrinkingSound(), SoundSource.PLAYERS, 1.0f, 1.0f);
-                break;
+            if (player.isCreative()) {
+                resultStack = new ItemStack(Items.GLASS_BOTTLE);
             }
+
+            potion.shrink(1);
+
+            if (potion.isEmpty()) {
+                container.setItem(slot, resultStack);
+            } else {
+                container.setItem(slot, potion);
+                if (resultStack.isEmpty() || player.getInventory().add(resultStack)) continue;
+                player.drop(resultStack, false);
+            }
+
+            saveInventory(satchel, container);
+
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), copy.getItem().getDrinkingSound(), SoundSource.PLAYERS);
+            break;
         }
     }
 

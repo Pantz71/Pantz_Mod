@@ -1,7 +1,6 @@
 package pantz.mod.core.other;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -40,12 +39,10 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.*;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import pantz.mod.common.block.ItemStandBlock;
@@ -86,19 +83,18 @@ public class PMEvents {
 
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Pre event) {
-        if (event.getEntity() instanceof Animal animal && !animal.level().isClientSide()) {
-            CompoundTag persistentData = animal.getPersistentData();
+        if (!(event.getEntity() instanceof Animal animal) || animal.level().isClientSide()) return;
+        CompoundTag persistentData = animal.getPersistentData();
 
-            if (persistentData.contains(MoveToFeedingTroughGoal.COOLDOWN_TAG)) {
-                int currentCooldown = persistentData.getInt(MoveToFeedingTroughGoal.COOLDOWN_TAG);
+        if (!persistentData.contains(MoveToFeedingTroughGoal.COOLDOWN_TAG)) return;
+        int currentCooldown = persistentData.getInt(MoveToFeedingTroughGoal.COOLDOWN_TAG);
 
-                if (currentCooldown > 0) {
-                    persistentData.putInt(MoveToFeedingTroughGoal.COOLDOWN_TAG, currentCooldown - 1);
-                } else {
-                    persistentData.remove(MoveToFeedingTroughGoal.COOLDOWN_TAG);
-                }
-            }
+        if (currentCooldown > 0) {
+            persistentData.putInt(MoveToFeedingTroughGoal.COOLDOWN_TAG, currentCooldown - 1);
+        } else {
+            persistentData.remove(MoveToFeedingTroughGoal.COOLDOWN_TAG);
         }
+
     }
 
 
@@ -138,15 +134,14 @@ public class PMEvents {
         if (level.isClientSide()) return;
 
         Entity target = event.getTarget();
-        if (target instanceof LivingEntity) {
-            if (filterItem.addMobToStack(stack, target.getType())) {
-                player.swing(event.getHand(), true);
-                player.displayClientMessage(Component.translatable("message.pantz_mod.entity.added", target.getType().getDescription()), true);
+        if (!(target instanceof LivingEntity) || !filterItem.addMobToStack(stack, target.getType())) return;
 
-                event.setCanceled(true);
-                event.setCancellationResult(InteractionResult.SUCCESS);
-            }
-        }
+        player.swing(event.getHand(), true);
+        player.displayClientMessage(Component.translatable("message.pantz_mod.entity.added", target.getType().getDescription()), true);
+
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+
     }
 
     @SubscribeEvent
@@ -169,40 +164,33 @@ public class PMEvents {
     @SubscribeEvent
     public static void onLivingHurt(LivingIncomingDamageEvent event) {
         Entity sourceEntity = event.getSource().getDirectEntity();
-        if (sourceEntity instanceof Projectile projectile) {
-            Entity owner = projectile.getOwner();
+        if (!(sourceEntity instanceof Projectile projectile)) return;
+        Entity owner = projectile.getOwner();
 
-            if (owner instanceof LivingEntity shooter) {
-                AttributeInstance attribute = shooter.getAttribute(PMAttributes.PROJECTILE_BONUS_DAMAGE);
-                if (attribute == null) return;
+        if (!(owner instanceof LivingEntity shooter)) return;
+        AttributeInstance attribute = shooter.getAttribute(PMAttributes.PROJECTILE_BONUS_DAMAGE);
 
-                double value = attribute.getValue();
-                float baseAmount = event.getAmount();
-                float modifier;
+        if (attribute == null) return;
 
-                Vec3 launchVelocity = projectile.getDeltaMovement().subtract(shooter.getDeltaMovement());
-                double speed = launchVelocity.length();
-                double motionFactor = Math.min(1.0D, speed / 3.0D);
+        double value = attribute.getValue();
+        float baseAmount = event.getAmount();
+        float modifier;
 
-                if (projectile instanceof AbstractArrow arrow) {
-                    if (value >= 0.0D) {
-                        modifier = (float) (value * motionFactor);
-                    } else {
-                        modifier = (float) (value * (1.0D - motionFactor));
-                    }
+        Vec3 launchVelocity = projectile.getDeltaMovement().subtract(shooter.getDeltaMovement());
+        double speed = launchVelocity.length();
+        double motionFactor = Math.min(1.0D, speed / 3.0D);
 
-                    if (arrow.isCritArrow()) {
-                        modifier *= 1.5F;
-                    }
-                } else {
-                    double genericMotion = speed / 1.5D;
-                    modifier = (float) (value * Math.min(1.0D, genericMotion));
-                }
-
-                float finalDamage = baseAmount + modifier;
-                event.setAmount(Math.max(0.5F, finalDamage));
-            }
+        if (projectile instanceof AbstractArrow arrow) {
+            modifier = value >= 0.0D ? (float) (value * motionFactor) : (float) (value * (1.0D - motionFactor));
+            if (arrow.isCritArrow()) modifier *= 1.5F;
+        } else {
+            modifier = (float) (value * Math.min(1.0D, speed / 1.5D));
         }
+
+        float finalDamage = baseAmount + modifier;
+        event.setAmount(Math.max(0.5F, finalDamage));
+
+
     }
 
     @SubscribeEvent
@@ -212,9 +200,7 @@ public class PMEvents {
         Level level = potion.level();
         ItemStack stack = potion.getItem();
 
-        if (!(stack.getItem() instanceof SplashPotionItem) && !(stack.getItem() instanceof LingeringPotionItem)) {
-            return;
-        }
+        if (!(stack.getItem() instanceof SplashPotionItem) && !(stack.getItem() instanceof LingeringPotionItem)) return;
 
         Vec3 impactPos = potion.position();
         BlockPos center = BlockPos.containing(impactPos);
@@ -222,19 +208,18 @@ public class PMEvents {
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
             BlockEntity be = level.getBlockEntity(pos);
 
-            if (be instanceof SpikeBlockEntity spike) {
-                PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-                List<MobEffectInstance> effects = new ArrayList<>();
+            if (!(be instanceof SpikeBlockEntity spike)) return;
+            PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+            List<MobEffectInstance> effects = new ArrayList<>();
 
-                if (contents != null) {
-                    contents.getAllEffects().forEach(effects::add);
-                }
-                for (MobEffectInstance effect : effects) {
-                    spike.addOrUpgradeEffect(new MobEffectInstance(effect));
-                }
+            if (contents == null) return;
+            contents.getAllEffects().forEach(effects::add);
 
-                spike.setChanged();
+            for (MobEffectInstance effect : effects) {
+                spike.addOrUpgradeEffect(new MobEffectInstance(effect));
             }
+
+            spike.setChanged();
         }
     }
 
@@ -242,21 +227,17 @@ public class PMEvents {
         if (!(state.getBlock() instanceof ItemStandBlock itemStand)) return;
         ItemStack stack = player.getItemInHand(hand);
 
-        if (player.isShiftKeyDown() && itemStand.isGlass(stack) && !state.getValue(ItemStandBlock.GLASS)) {
-            if (!level.isClientSide()) {
-                player.swing(hand);
-                if (!player.isCreative()) {
-                    stack.shrink(1);
-                }
-                level.setBlock(pos, state.setValue(ItemStandBlock.GLASS, true), 3);
-                level.playSound(null, pos, PMSoundEvents.ITEM_STAND_ENCASE.get(), SoundSource.BLOCKS);
-                cancel(event);
-            }
+        if (player.isShiftKeyDown() && itemStand.isGlass(stack) && !state.getValue(ItemStandBlock.GLASS) && !level.isClientSide()) {
+            player.swing(hand);
+            stack.consume(1, player);
+            level.setBlock(pos, state.setValue(ItemStandBlock.GLASS, true), 3);
+            level.playSound(null, pos, PMSoundEvents.ITEM_STAND_ENCASE.get(), SoundSource.BLOCKS);
+            cancel(event);
         }
     }
 
     private static void setKey(RightClickBlock event, Player player, Level level, BlockPos pos, InteractionHand hand) {
-        if (!(level.getBlockEntity(pos) instanceof Lockable lockable)) return;
+        if (!(level.getBlockEntity(pos) instanceof ILockable lockable)) return;
         if (!(level.getBlockState(pos).getBlock() instanceof ILockableBlock lockableBlock)) return;
 
         ItemStack stack = player.getItemInHand(hand);
@@ -274,7 +255,7 @@ public class PMEvents {
             return;
         }
 
-        if (!storedKey.isEmpty() && stack.equals(storedKey) && owner != null) {
+        if (!storedKey.isEmpty() && stack.is(storedKey.getItem()) && owner != null) {
             if (!owner.equals(playerId)) {
                 player.displayClientMessage(Component.translatable("message.pantz_mod.ownership"), true);
             } else {
@@ -298,14 +279,12 @@ public class PMEvents {
 
         if (held.is(ItemTags.WOOL_CARPETS) && currentColor == CarpetColor.NONE) {
             CarpetColor newColor = PedestalUtils.getCarpetColor(held.getItem());
-            if (newColor != CarpetColor.NONE) {
-                updateCarpet(event, level, pos, state, newColor, player, held, true);
-            }
+            if (newColor == CarpetColor.NONE) return;
+            updateCarpet(event, level, pos, state, newColor, player, held, true);
         } else if (held.isEmpty() && currentColor != CarpetColor.NONE) {
             ItemStack carpetStack = new ItemStack(PedestalUtils.getCarpetForColor(currentColor));
-            if (!player.getInventory().add(carpetStack)) {
-                player.drop(carpetStack, false);
-            }
+            if (!player.getInventory().add(carpetStack)) player.drop(carpetStack, false);
+
             updateCarpet(event, level, pos, state, CarpetColor.NONE, player, held, false);
         }
     }
@@ -314,10 +293,11 @@ public class PMEvents {
         player.swing(event.getHand());
         if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(PedestalBlock.CARPET, color), 3);
-            if (shrink && !player.isCreative()) {
-                held.shrink(1);
-            }
             level.playSound(null, pos, PMSoundEvents.PEDESTAL_DECORATE.get(), SoundSource.BLOCKS);
+
+            if (!shrink) return;
+            held.consume(1, player);
+
         }
         cancel(event);
     }
@@ -345,13 +325,13 @@ public class PMEvents {
         for (BlockPos pos : blocks) {
             BlockState state = level.getBlockState(pos);
             if (pos.equals(event.getPos())) continue;
-            if (!state.isAir() && stack.isCorrectToolForDrops(state)) {
-                level.destroyBlock(pos, !player.isCreative());
-            }
+            if (state.isAir() || !stack.isCorrectToolForDrops(state)) continue;
+            level.destroyBlock(pos, !player.isCreative());
         }
-        if (!player.isCreative()) {
-            stack.hurtAndBreak(3, player, LivingEntity.getSlotForHand(hand));
-        }
+
+        if (player.isCreative()) return;
+        stack.hurtAndBreak(3, player, LivingEntity.getSlotForHand(hand));
+
     }
 
     @SubscribeEvent

@@ -33,6 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.entity.GlobeBlockEntity;
+import pantz.mod.common.utils.PMBlockStateProperties;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 
@@ -46,6 +47,8 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    public static final BooleanProperty GLOWING = PMBlockStateProperties.GLOWING;
+
     public static final VoxelShape SHAPE = Shapes.or(
             Block.box(2, 0, 2, 14, 12, 14)
     );
@@ -54,7 +57,7 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
 
     public GlobeBlock(Properties pProperties, @NotNull ResourceLocation texture) {
         super(pProperties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(POWERED, false).setValue(GLOWING, false));
         this.texture = texture;
     }
 
@@ -86,16 +89,11 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         BlockEntity be = level.getBlockEntity(pos);
-        if (!(be instanceof GlobeBlockEntity globe)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-
-        if (stack.is(Items.GLOW_INK_SAC) && !globe.isGlow()) {
+        if (be instanceof GlobeBlockEntity globe && stack.is(Items.GLOW_INK_SAC) && !globe.isGlow()) {
             if (!level.isClientSide()) {
                 globe.setGlow(true);
                 level.playSound(null, pos, SoundEvents.GLOW_INK_SAC_USE, SoundSource.BLOCKS);
-
-                if (!player.isCreative()) {
-                    stack.shrink(1);
-                }
+                stack.consume(1, player);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
@@ -130,7 +128,7 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, POWERED);
+        builder.add(FACING, POWERED, GLOWING);
     }
 
     @Override

@@ -69,8 +69,15 @@ public class EntityDetectorBlockEntity extends BlockEntity {
     @Nullable
     public ResourceLocation removeLastEntity() {
         if (hasFilters()) {
-            ResourceLocation removedId = this.filters.remove(this.filters.size() - 1);
-            this.slideshowIndex = Math.max(0, this.filters.size() - 1);
+            ResourceLocation removedId = this.filters.removeLast();
+
+            if (this.filters.isEmpty()) {
+                this.slideshowIndex = 0;
+                if (this.level == null) return null;
+                this.level.setBlockAndUpdate(this.worldPosition, this.getBlockState().setValue(EntityDetectorBlock.FILTERED, false));
+            } else {
+                this.slideshowIndex = Math.max(0, this.filters.size() - 1);
+            }
             this.sync();
             return removedId;
         }
@@ -91,21 +98,22 @@ public class EntityDetectorBlockEntity extends BlockEntity {
         return BuiltInRegistries.ENTITY_TYPE.get(id);
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, EntityDetectorBlockEntity be) {
+    public static void tick(Level level, BlockPos pos, BlockState state, EntityDetectorBlockEntity be) {
         be.tickCounter++;
-        if (be.tickCounter >= 10) {
-            be.tickCounter = 0;
-            be.updatePower(level, pos, state);
-        }
 
-        if (!be.filters.isEmpty()) {
-            be.slideshowTimer++;
-            if (be.slideshowTimer >= SLIDESHOW_INTERVAL) {
-                be.slideshowTimer = 0;
-                be.slideshowIndex = (be.slideshowIndex + 1) % be.filters.size();
-                level.sendBlockUpdated(pos, state, state, 3);
-            }
-        }
+        if (be.tickCounter <= 10) return;
+        be.tickCounter = 0;
+        be.updatePower(level, pos, state);
+
+
+        if (be.filters.isEmpty()) return;
+        be.slideshowTimer++;
+
+        if (be.slideshowTimer > SLIDESHOW_INTERVAL) return;
+        be.slideshowTimer = 0;
+        be.slideshowIndex = (be.slideshowIndex + 1) % be.filters.size();
+        level.sendBlockUpdated(pos, state, state, 3);
+
     }
 
     public void tick() {

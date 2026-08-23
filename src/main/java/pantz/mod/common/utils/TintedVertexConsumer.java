@@ -25,11 +25,11 @@ public record TintedVertexConsumer(VertexConsumer parent, int r, int g, int b, i
 
     @Override
     public void addVertex(float x, float y, float z, int color, float u, float v, int packedOverlay, int packedLight, float normalX, float normalY, float normalZ) {
-        int nr = (FastColor.ARGB32.red(color) * this.r) / 255;
-        int ng = (FastColor.ARGB32.green(color) * this.g) / 255;
-        int nb = (FastColor.ARGB32.blue(color) * this.b) / 255;
-        int na = (FastColor.ARGB32.alpha(color) * this.a) / 255;
-        int tintedColor = FastColor.ARGB32.color(na, nr, ng, nb);
+        int red = (FastColor.ARGB32.red(color) * this.r) / 255;
+        int green = (FastColor.ARGB32.green(color) * this.g) / 255;
+        int blue = (FastColor.ARGB32.blue(color) * this.b) / 255;
+        int alpha = (FastColor.ARGB32.alpha(color) * this.a) / 255;
+        int tintedColor = FastColor.ARGB32.color(alpha, red, green, blue);
 
         parent.addVertex(x, y, z, tintedColor, u, v, packedOverlay, packedLight, normalX, normalY, normalZ);
     }

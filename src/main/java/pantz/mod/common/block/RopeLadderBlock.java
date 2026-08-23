@@ -188,10 +188,7 @@ public class RopeLadderBlock extends LadderBlock {
                     .setValue(TOP, isTop(level, currentPos))
                     .setValue(WATERLOGGED, waterlogged);
             level.setBlockAndUpdate(currentPos, aboveState);
-
-            if (!player.isCreative()) {
-                stack.shrink(1);
-            }
+            stack.consume(1, player);
             return ItemInteractionResult.SUCCESS;
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

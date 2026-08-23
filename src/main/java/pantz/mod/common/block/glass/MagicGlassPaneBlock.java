@@ -8,9 +8,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import pantz.mod.common.utils.CollidableBlock;
+import pantz.mod.common.utils.ICollidableBlock;
 
-public class MagicGlassPaneBlock extends IronBarsBlock implements CollidableBlock {
+public class MagicGlassPaneBlock extends IronBarsBlock implements ICollidableBlock {
     public MagicGlassPaneBlock(Properties pProperties) {
         super(pProperties);
     }
@@ -22,10 +22,7 @@ public class MagicGlassPaneBlock extends IronBarsBlock implements CollidableBloc
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (isAllowedToPass(context)) {
-            return Shapes.empty();
-        }
-        return Shapes.block();
+        return isAllowedToPass(context) ? Shapes.empty() : Shapes.block();
     }
 
     @Override

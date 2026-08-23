@@ -20,6 +20,7 @@ import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import pantz.mod.common.block.*;
+import pantz.mod.common.utils.PMBlockStateProperties;
 import pantz.mod.common.utils.PMBlockStateProperties.CarpetColor;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.PMBlockFamilies;
@@ -229,7 +230,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
     }
 
     private void pedestalBlock(DeferredBlock<Block> block) {
-        getVariantBuilder(block.get()).forAllStates(state -> {
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
             Direction dir = state.getValue(PedestalBlock.FACING);
             CarpetColor carpet = state.getValue(PedestalBlock.CARPET);
 
@@ -250,7 +251,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
                     .modelFile(model)
                     .rotationY((int) dir.toYRot())
                     .build();
-        });
+        }, PMBlockStateProperties.SPINNING);
         blockItem(block);
     }
 
@@ -325,7 +326,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
                             .texture("particle", particle))
                     .rotationY((int) facing.toYRot())
                     .build();
-        }, BlockStateProperties.WATERLOGGED);
+        }, BlockStateProperties.WATERLOGGED, PMBlockStateProperties.GLOWING);
 
         ResourceLocation texturePath = PantzMod.location("planets/earth");
         if (block.get() instanceof GlobeBlock globeBlock) {
@@ -379,7 +380,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
                 .texture("texture", suffix(texture, "_bottom"));
 
         for (Direction direction : Direction.Plane.HORIZONTAL) {
-            int rotY = (int) direction.toYRot();
+            int rotY = ((int) direction.toYRot() + 180) % 360;
 
             for (boolean top : new boolean[]{false, true}) {
                 for (boolean bottom : new boolean[]{false, true}) {

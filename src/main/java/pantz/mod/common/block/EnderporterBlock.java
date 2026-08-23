@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -35,20 +34,14 @@ public class EnderporterBlock extends Block {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (hand == InteractionHand.MAIN_HAND) {
-            if (stack.is(Items.END_STONE) && state.getValue(ENDERPORTER_CHARGE) < 4) {
-                if (!level.isClientSide()) {
-                    int currentCharge = state.getValue(ENDERPORTER_CHARGE);
-                    level.setBlock(pos, state.setValue(ENDERPORTER_CHARGE, currentCharge + 1), 3);
-                    if (!player.isCreative()) {
-                        stack.shrink(1);
-                    }
-                    level.playSound(null, pos, PMSoundEvents.ENDERPORTER_CHARGE.get(), SoundSource.BLOCKS);
-                }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide());
-            }
+        if (hand == InteractionHand.MAIN_HAND && stack.is(Items.END_STONE) && state.getValue(ENDERPORTER_CHARGE) < 4 && !level.isClientSide()) {
+            int currentCharge = state.getValue(ENDERPORTER_CHARGE);
+            level.setBlock(pos, state.setValue(ENDERPORTER_CHARGE, currentCharge + 1), 3);
+
+            stack.consume(1, player);
+            level.playSound(null, pos, PMSoundEvents.ENDERPORTER_CHARGE.get(), SoundSource.BLOCKS);
         }
-        return ItemInteractionResult.FAIL;
+        return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override

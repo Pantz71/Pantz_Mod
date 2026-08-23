@@ -2,7 +2,6 @@ package pantz.mod.core.data.server;
 
 import com.teamabnormals.blueprint.common.remolder.data.RemolderProvider;
 import net.minecraft.advancements.critereon.LocationPredicate;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;

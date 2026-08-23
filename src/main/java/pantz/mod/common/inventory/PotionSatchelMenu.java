@@ -48,47 +48,39 @@ public class PotionSatchelMenu extends ItemContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        ItemStack itemstack = ItemStack.EMPTY;
         Slot slot = this.slots.get(index);
 
-        if (slot.hasItem()) {
-            ItemStack itemstack1 = slot.getItem();
-            itemstack = itemstack1.copy();
+        if (slot.hasItem()) return ItemStack.EMPTY;
 
-            if (index < this.container.getContainerSize()) {
-                if (!this.moveItemStackTo(itemstack1, this.container.getContainerSize(), this.slots.size(), true)) {
-                    return ItemStack.EMPTY;
-                }
+        ItemStack stack = slot.getItem();
+        ItemStack copy = stack.copy();
+        int containerSize = this.container.getContainerSize();
+
+        if (index < containerSize) {
+            if (!this.moveItemStackTo(stack, containerSize, this.slots.size(), true)) {
+                return ItemStack.EMPTY;
             }
-            else {
-                if (itemstack1.getItem() instanceof PotionItem) {
-                    if (itemstack1.getUseAnimation() == UseAnim.DRINK) {
-                        if (this.moveItemStackTo(itemstack1, 15, 23, false)) {
-                            if (itemstack1.isEmpty()) {
-                                slot.setByPlayer(ItemStack.EMPTY);
-                            } else {
-                                slot.setChanged();
-                            }
-                            return itemstack;
-                        }
-                    }
+        } else {
+            if (!(stack.getItem() instanceof PotionItem)) return ItemStack.EMPTY;
 
-                    if (!this.moveItemStackTo(itemstack1, 0, 15, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else {
-                    return ItemStack.EMPTY;
-                }
+            if (stack.getUseAnimation() == UseAnim.DRINK && this.moveItemStackTo(stack, 15, 23, false)) {
+                updateSlot(slot, stack);
+                return copy;
             }
 
-            if (itemstack1.isEmpty()) {
-                slot.setByPlayer(ItemStack.EMPTY);
-            } else {
-                slot.setChanged();
-            }
+            if (!this.moveItemStackTo(stack, 0, 15, false)) return ItemStack.EMPTY;
+
         }
 
-        return itemstack;
+        return copy;
+    }
+
+    private void updateSlot(Slot slot, ItemStack itemstack) {
+        if (itemstack.isEmpty()) {
+            slot.setByPlayer(ItemStack.EMPTY);
+        } else {
+            slot.setChanged();
+        }
     }
 
     @Override

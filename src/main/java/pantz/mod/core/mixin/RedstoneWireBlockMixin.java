@@ -23,30 +23,23 @@ public class RedstoneWireBlockMixin {
         BlockPos targetPos = pos.relative(direction);
         BlockState state = getter.getBlockState(targetPos);
 
-        if (!(state.getBlock() instanceof HorizontalDirectionalBlock))
-            return;
+        if (!(state.getBlock() instanceof HorizontalDirectionalBlock)) return;
 
         Direction facing = state.getValue(HorizontalDirectionalBlock.FACING).getOpposite();
 
         if (state.getBlock() instanceof NotGateBlock) {
             Direction front = facing.getOpposite();
-            RedstoneSide result = (direction == front || direction == facing)
-                    ? RedstoneSide.SIDE
-                    : RedstoneSide.NONE;
+            RedstoneSide result = (direction == front || direction == facing) ? RedstoneSide.SIDE : RedstoneSide.NONE;
             cir.setReturnValue(result);
             return;
         }
 
-        if (direction == facing) {
-            if (state.getBlock() instanceof AdvancedLogicGateBlock) {
-                cir.setReturnValue(RedstoneSide.SIDE);
-            }
+        if (direction != facing) return;
 
-            if (state.getBlock() instanceof LogicGateBlock && !(state.getBlock() instanceof AdvancedLogicGateBlock)) {
-                cir.setReturnValue(RedstoneSide.NONE);
-            }
+        if (state.getBlock() instanceof AdvancedLogicGateBlock) cir.setReturnValue(RedstoneSide.SIDE);
+        if (state.getBlock() instanceof LogicGateBlock && !(state.getBlock() instanceof AdvancedLogicGateBlock)) cir.setReturnValue(RedstoneSide.NONE);
 
 
-        }
+
     }
 }

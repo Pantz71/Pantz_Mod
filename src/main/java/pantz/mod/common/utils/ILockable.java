@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nullable;
 import java.util.UUID;
 
-public interface Lockable {
+public interface ILockable {
     ItemStack getItem();
 
     void setItem(ItemStack Item, UUID owner);

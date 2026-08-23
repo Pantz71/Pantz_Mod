@@ -46,13 +46,13 @@ public class RandomizerBlock extends DiodeBlock {
         boolean powered = state.getValue(POWERED);
         boolean shouldPower = this.shouldTurnOn(level, pos, state);
 
-        if (!powered && shouldPower) {
+        if (powered == shouldPower) return;
+
+        if (shouldPower) {
             RandomizerOutput[] values = RandomizerOutput.values();
-            RandomizerOutput randomOutput = values[1 + random.nextInt(values.length - 1)];
-
-            level.setBlockAndUpdate(pos, state.setValue(POWERED, true).setValue(OUTPUT, randomOutput));
-
-        } else if (powered && !shouldPower) {
+            RandomizerOutput output = values[1 + random.nextInt(values.length - 1)];
+            level.setBlockAndUpdate(pos, state.setValue(POWERED, true).setValue(OUTPUT, output));
+        } else {
             level.setBlockAndUpdate(pos, state.setValue(POWERED, false).setValue(OUTPUT, RandomizerOutput.NONE));
         }
     }
@@ -102,10 +102,8 @@ public class RandomizerBlock extends DiodeBlock {
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
 
-        if (!level.isClientSide()) {
-            if (this.shouldTurnOn(level, pos, state)) {
-                level.scheduleTick(pos, this, this.getDelay(state));
-            }
+        if (!level.isClientSide() && this.shouldTurnOn(level, pos, state)) {
+            level.scheduleTick(pos, this, this.getDelay(state));
         }
     }
 

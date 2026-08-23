@@ -5,7 +5,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -45,9 +44,10 @@ public class TrowelItem extends Item {
         for (int i = 0; i < 9; i++) {
             if (i == trowelSlot) continue;
             ItemStack stack = inv.getItem(i);
-            if (!stack.isEmpty() && stack.getItem() instanceof BlockItem) {
-                placeableBlocks.add(stack);
-            }
+
+            if (stack.isEmpty() || !(stack.getItem() instanceof BlockItem)) continue;
+            placeableBlocks.add(stack);
+
         }
 
         if (placeableBlocks.isEmpty()) return InteractionResult.PASS;
