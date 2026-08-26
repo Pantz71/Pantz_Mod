@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -24,15 +25,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import net.neoforged.neoforge.client.event.*;
 import pantz.mod.client.model.block.*;
-import pantz.mod.client.renderer.be.EntityDetectorRenderer;
-import pantz.mod.client.renderer.be.GlobeRenderer;
-import pantz.mod.client.renderer.be.ItemStandRenderer;
-import pantz.mod.client.renderer.be.PedestalRenderer;
+import pantz.mod.client.renderer.be.*;
 import pantz.mod.common.item.AreaDiggerItem;
 import pantz.mod.common.network.C2SDrinkSatchelPotionPacket;
 import pantz.mod.core.PMConfig;
@@ -49,6 +44,7 @@ import java.util.List;
 @EventBusSubscriber(modid = PantzMod.MOD_ID, value = Dist.CLIENT)
 public class PMClientEvents {
     private static final String[] PRIORITIES = { "copper", "exposed", "weathered", "oxidized" };
+    public static final ResourceLocation[] SPRINKLER_FILLED = new ResourceLocation[] {PMConstant.SPRINKLER_FILLED_1, PMConstant.SPRINKLER_FILLED_2, PMConstant.SPRINKLER_FILLED_3, PMConstant.SPRINKLER_FILLED_4};
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -56,6 +52,7 @@ public class PMClientEvents {
         event.registerBlockEntityRenderer(PMBlockEntityTypes.ENTITY_DETECTOR.get(), EntityDetectorRenderer::new);
         event.registerBlockEntityRenderer(PMBlockEntityTypes.GLOBE.get(), GlobeRenderer::new);
         event.registerBlockEntityRenderer(PMBlockEntityTypes.ITEM_STAND.get(), ItemStandRenderer::new);
+        event.registerBlockEntityRenderer(PMBlockEntityTypes.SPRINKLER.get(), SprinklerRenderer::new);
 
         event.registerEntityRenderer(PMEntityTypes.DYNAMITE.get(), ThrownItemRenderer::new);
     }
@@ -69,6 +66,14 @@ public class PMClientEvents {
         event.registerLayerDefinition(PMModelLayers.TINY_GLOBE, TinyGlobeModel::createModel);
         event.registerLayerDefinition(PMModelLayers.SATURN_GLOBE, SaturnGlobeModel::createModel);
         event.registerLayerDefinition(PMModelLayers.URANUS_GLOBE, UranusGlobeModel::createModel);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterAdditional(ModelEvent.RegisterAdditional event) {
+        for (ResourceLocation model : SPRINKLER_FILLED) {
+            event.register(ModelResourceLocation.standalone(model));
+        }
+        event.register(ModelResourceLocation.standalone(PMConstant.DECORATE_CARPET));
     }
 
     @SubscribeEvent
@@ -89,7 +94,7 @@ public class PMClientEvents {
         if (player == null) return;
         ItemStack held = player.getMainHandItem();
 
-        if (held.getItem() instanceof AreaDiggerItem) return;
+        if (!(held.getItem() instanceof AreaDiggerItem)) return;
         BlockPos blockPos = event.getTarget().getBlockPos();
         event.setCanceled(true);
 
@@ -140,7 +145,7 @@ public class PMClientEvents {
         }
 
         BlockPos center = player.blockPosition();
-        int range = PMConfig.Common.COMMON.waxedBlocksDetectionRadius.get();
+        int range = PMConfig.Common.COMMON.waxedBlocksDetectionRange.get();
 
         List<BlockPos> priority = new ArrayList<>();
         List<BlockPos> normal = new ArrayList<>();

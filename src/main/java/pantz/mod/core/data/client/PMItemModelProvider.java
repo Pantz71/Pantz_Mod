@@ -22,12 +22,7 @@ public class PMItemModelProvider extends BlueprintItemModelProvider {
     protected void registerModels() {
         this.generatedItem(PMItems.STEEL_INGOT, STEEL_NUGGET, STEEL_HORSE_ARMOR,
                 SULFUR_DUST, SULFUR_CRYSTAL,
-                DYNAMITE, COMBAT_DYNAMITE, FIERY_DYNAMITE, RED_ENVELOPE, KEY, SPIKE);
-
-        this.generatedItem(RANDOMIZER, EQUALIZER, NOT_GATE,
-                AND_GATE, OR_GATE, NOR_GATE, NAND_GATE, XNOR_GATE, XOR_GATE,
-                ADVANCED_AND_GATE, ADVANCED_OR_GATE, ADVANCED_NOR_GATE, ADVANCED_NAND_GATE, ADVANCED_XNOR_GATE, ADVANCED_XOR_GATE,
-                MAJORITY_GATE, MINORITY_GATE);
+                DYNAMITE, COMBAT_DYNAMITE, FIERY_DYNAMITE, RED_ENVELOPE, KEY);
 
         this.trimmableArmorItem(STEEL_HELMET, STEEL_CHESTPLATE, STEEL_LEGGINGS, STEEL_BOOTS);
 

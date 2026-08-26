@@ -45,6 +45,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.ItemStandBlock;
 import pantz.mod.common.block.PedestalBlock;
 import pantz.mod.common.block.entity.*;
@@ -52,7 +53,7 @@ import pantz.mod.common.entity.ai.goal.MoveToFeedingTroughGoal;
 import pantz.mod.common.item.AreaDiggerItem;
 import pantz.mod.common.item.EntityFilterItem;
 import pantz.mod.common.utils.*;
-import pantz.mod.common.utils.PMBlockStateProperties.CarpetColor;
+import pantz.mod.core.other.PMDataMaps.CarpetColor;
 import pantz.mod.common.world.WardenWorldData;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.registry.PMAttributes;
@@ -79,6 +80,8 @@ public class PMEvents {
                 (be, dir) -> new InvWrapper(be));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PMBlockEntityTypes.FEEDING_TROUGH.get(),
                 (be, dir) -> new InvWrapper(be));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PMBlockEntityTypes.SPRINKLER.get(),
+                (be, dir) -> be.getFluidTank());
     }
 
     @SubscribeEvent
@@ -274,29 +277,31 @@ public class PMEvents {
 
         if (!pedestal.getItem().isEmpty()) return;
 
-        ItemStack held = player.getItemInHand(hand);
-        CarpetColor currentColor = state.getValue(PedestalBlock.CARPET);
+        ItemStack stack = player.getItemInHand(hand);
+        CarpetColor carpetColor = stack.getItemHolder().getData(PMDataMaps.CARPET_COLOR);
 
-        if (held.is(ItemTags.WOOL_CARPETS) && currentColor == CarpetColor.NONE) {
-            CarpetColor newColor = PedestalUtils.getCarpetColor(held.getItem());
-            if (newColor == CarpetColor.NONE) return;
-            updateCarpet(event, level, pos, state, newColor, player, held, true);
-        } else if (held.isEmpty() && currentColor != CarpetColor.NONE) {
-            ItemStack carpetStack = new ItemStack(PedestalUtils.getCarpetForColor(currentColor));
-            if (!player.getInventory().add(carpetStack)) player.drop(carpetStack, false);
+        if (carpetColor != null && !pedestal.hasCarpet()) {
+            updateCarpet(event, level, pos, pedestal, carpetColor, player, stack, stack, true);
+            level.setBlockAndUpdate(pos, state.setValue(PedestalBlock.DECORATED, true));
+            return;
+        }
 
-            updateCarpet(event, level, pos, state, CarpetColor.NONE, player, held, false);
+        if (stack.isEmpty() && player.isShiftKeyDown() && pedestal.hasCarpet()) {
+            ItemStack carpetStack = pedestal.getCarpetItem();
+            if (!player.getInventory().add(carpetStack)) {
+                player.drop(carpetStack, false);
+            }
+            level.setBlockAndUpdate(pos, state.setValue(PedestalBlock.DECORATED, false));
+            updateCarpet(event, level, pos, pedestal, null, player, ItemStack.EMPTY, stack, false);
         }
     }
 
-    private static void updateCarpet(RightClickBlock event, Level level, BlockPos pos, BlockState state, CarpetColor color, Player player, ItemStack held, boolean shrink) {
+    private static void updateCarpet(RightClickBlock event, Level level, BlockPos pos, PedestalBlockEntity pedestal, @Nullable CarpetColor color, Player player, ItemStack stack, ItemStack held, boolean shrink) {
         player.swing(event.getHand());
         if (!level.isClientSide()) {
-            level.setBlock(pos, state.setValue(PedestalBlock.CARPET, color), 3);
-            level.playSound(null, pos, PMSoundEvents.PEDESTAL_DECORATE.get(), SoundSource.BLOCKS);
-
-            if (!shrink) return;
-            held.consume(1, player);
+            pedestal.setCarpet(color, stack);
+            level.playSound(null, pos, PMSoundEvents.PEDESTAL_DECORATE.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
+            if (shrink) held.consume(1, player);
 
         }
         cancel(event);

@@ -1,8 +1,8 @@
 {
 	"parent": "minecraft:block/block",
+	"texture_size": [32, 32],
 	"textures": {
-		"pedestal": "#pedestal",
-		"particle": "#pedestal"
+		"particle": "#texture"
 	},
 	"elements": [
 		{
@@ -11,10 +11,10 @@
 			"to": [13, 13, 13],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7.5, 8]},
 			"faces": {
-				"north": {"uv": [1.5, 9.5, 6.5, 15], "texture": "#pedestal"},
-				"east": {"uv": [1.5, 9.5, 6.5, 15], "texture": "#pedestal"},
-				"south": {"uv": [1.5, 9.5, 6.5, 15], "texture": "#pedestal"},
-				"west": {"uv": [1.5, 9.5, 6.5, 15], "texture": "#pedestal"}
+				"north": {"uv": [1, 8.5, 6, 14], "texture": "#texture"},
+				"east": {"uv": [1, 8.5, 6, 14], "texture": "#texture"},
+				"south": {"uv": [1, 8.5, 6, 14], "texture": "#texture"},
+				"west": {"uv": [1, 8.5, 6, 14], "texture": "#texture"}
 			}
 		},
 		{
@@ -23,12 +23,12 @@
 			"to": [15, 2, 15],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
 			"faces": {
-				"north": {"uv": [0.5, 8, 7.5, 9.5], "texture": "#pedestal"},
-				"east": {"uv": [0.5, 8, 7.5, 9.5], "texture": "#pedestal"},
-				"south": {"uv": [0.5, 8, 7.5, 9.5], "texture": "#pedestal"},
-				"west": {"uv": [0.5, 8, 7.5, 9.5], "texture": "#pedestal"},
-				"up": {"uv": [0.5, 0.5, 7.5, 7.5], "rotation": 180, "texture": "#pedestal"},
-				"down": {"uv": [0.5, 0.5, 7.5, 7.5], "rotation": 180, "texture": "#pedestal"}
+				"north": {"uv": [0, 14, 7, 15], "texture": "#texture"},
+				"east": {"uv": [0, 14, 7, 15], "texture": "#texture"},
+				"south": {"uv": [0, 14, 7, 15], "texture": "#texture"},
+				"west": {"uv": [0, 14, 7, 15], "texture": "#texture"},
+				"up": {"uv": [7, 0, 14, 7], "rotation": 180, "texture": "#texture"},
+				"down": {"uv": [7, 0, 14, 7], "rotation": 180, "texture": "#texture"}
 			}
 		},
 		{
@@ -37,12 +37,12 @@
 			"to": [15, 16, 15],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 14.5, 8]},
 			"faces": {
-				"north": {"uv": [0.5, 8, 7.5, 9.5], "texture": "#pedestal"},
-				"east": {"uv": [0.5, 8, 7.5, 9.5], "texture": "#pedestal"},
-				"south": {"uv": [0.5, 8, 7.5, 9.5], "texture": "#pedestal"},
-				"west": {"uv": [0.5, 8, 7.5, 9.5], "texture": "#pedestal"},
-				"up": {"uv": [0.5, 0.5, 7.5, 7.5], "rotation": 180, "texture": "#pedestal"},
-				"down": {"uv": [0.5, 0.5, 7.5, 7.5], "rotation": 180, "texture": "#pedestal"}
+				"north": {"uv": [0, 7, 7, 8.5], "texture": "#texture"},
+				"east": {"uv": [0, 7, 7, 8.5], "texture": "#texture"},
+				"south": {"uv": [0, 7, 7, 8.5], "texture": "#texture"},
+				"west": {"uv": [0, 7, 7, 8.5], "texture": "#texture"},
+				"up": {"uv": [0, 0, 7, 7], "rotation": 180, "texture": "#texture"},
+				"down": {"uv": [7, 0, 14, 7], "rotation": 180, "texture": "#texture"}
 			}
 		}
 	]

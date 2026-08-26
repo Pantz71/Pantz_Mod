@@ -100,6 +100,7 @@ public class PantzMod {
         gen.addProvider(server, new PMAdvancementModifierProvider(output, provider));
 
         gen.addProvider(server, new PMDataRemolderProvider(output, provider));
+        gen.addProvider(server, new PMDataMapProvider(output, provider));
 
     }
 

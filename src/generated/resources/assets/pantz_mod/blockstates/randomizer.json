@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,output=front": {
+      "model": "pantz_mod:block/randomizer_front",
+      "y": 270
+    },
+    "facing=east,output=left": {
+      "model": "pantz_mod:block/randomizer_left",
+      "y": 270
+    },
+    "facing=east,output=none": {
+      "model": "pantz_mod:block/randomizer",
+      "y": 270
+    },
+    "facing=east,output=right": {
+      "model": "pantz_mod:block/randomizer_right",
+      "y": 270
+    },
+    "facing=north,output=front": {
+      "model": "pantz_mod:block/randomizer_front",
+      "y": 180
+    },
+    "facing=north,output=left": {
+      "model": "pantz_mod:block/randomizer_left",
+      "y": 180
+    },
+    "facing=north,output=none": {
+      "model": "pantz_mod:block/randomizer",
+      "y": 180
+    },
+    "facing=north,output=right": {
+      "model": "pantz_mod:block/randomizer_right",
+      "y": 180
+    },
+    "facing=south,output=front": {
+      "model": "pantz_mod:block/randomizer_front"
+    },
+    "facing=south,output=left": {
+      "model": "pantz_mod:block/randomizer_left"
+    },
+    "facing=south,output=none": {
+      "model": "pantz_mod:block/randomizer"
+    },
+    "facing=south,output=right": {
+      "model": "pantz_mod:block/randomizer_right"
+    },
+    "facing=west,output=front": {
+      "model": "pantz_mod:block/randomizer_front",
+      "y": 90
+    },
+    "facing=west,output=left": {
+      "model": "pantz_mod:block/randomizer_left",
+      "y": 90
+    },
+    "facing=west,output=none": {
+      "model": "pantz_mod:block/randomizer",
+      "y": 90
+    },
+    "facing=west,output=right": {
+      "model": "pantz_mod:block/randomizer_right",
+      "y": 90
+    }
+  }
+}

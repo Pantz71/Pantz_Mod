@@ -13,9 +13,8 @@ public class PMBlockStateProperties {
     public static final BooleanProperty GLASS = BooleanProperty.create("glass");
     public static final BooleanProperty SPINNING = BooleanProperty.create("spinning");
     public static final BooleanProperty GLOWING = BooleanProperty.create("glowing");
-    public static final BooleanProperty FILLED = BooleanProperty.create("filled");
-
-    public static final EnumProperty<CarpetColor> CARPET = EnumProperty.create("carpet", CarpetColor.class);
+    public static final IntegerProperty FILLED = IntegerProperty.create("filled", 0, 4);
+    public static final BooleanProperty DECORATED = BooleanProperty.create("decorated");
 
     public static final BooleanProperty TOP = BooleanProperty.create("top");
     public static final BooleanProperty BOTTOM = BooleanProperty.create("bottom");
@@ -25,37 +24,6 @@ public class PMBlockStateProperties {
     public static final BooleanProperty INPUT_BACK = BooleanProperty.create("input_back");
 
     public static final EnumProperty<RandomizerOutput> OUTPUT = EnumProperty.create("output", RandomizerOutput.class);
-
-    public enum CarpetColor implements StringRepresentable {
-        NONE("none"),
-        WHITE("white"),
-        ORANGE("orange"),
-        MAGENTA("magenta"),
-        LIGHT_BLUE("light_blue"),
-        YELLOW("yellow"),
-        LIME("lime"),
-        PINK("pink"),
-        GRAY("gray"),
-        LIGHT_GRAY("light_gray"),
-        CYAN("cyan"),
-        PURPLE("purple"),
-        BLUE("blue"),
-        BROWN("brown"),
-        GREEN("green"),
-        RED("red"),
-        BLACK("black");
-
-        private final String name;
-
-        CarpetColor(String name) {
-            this.name = name;
-        }
-
-        @Override
-        public String getSerializedName() {
-            return this.name;
-        }
-    }
 
     public enum RandomizerOutput implements StringRepresentable {
         NONE("none"),

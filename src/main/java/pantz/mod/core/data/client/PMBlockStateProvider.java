@@ -6,6 +6,7 @@ import com.teamabnormals.caverns_and_chasms.common.block.IngotBlock;
 import com.teamabnormals.caverns_and_chasms.common.block.IngotLayer;
 import com.teamabnormals.caverns_and_chasms.core.CavernsAndChasms;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -21,7 +22,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import pantz.mod.common.block.*;
 import pantz.mod.common.utils.PMBlockStateProperties;
-import pantz.mod.common.utils.PMBlockStateProperties.CarpetColor;
+import pantz.mod.common.utils.PMBlockStateProperties.RandomizerOutput;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.PMBlockFamilies;
 
@@ -44,7 +45,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         this.block(CHISELED_STEEL_BRICKS);
         this.ingotBlock(STEEL_INGOT);
 
-        this.sulfurBlock(SULFUR);
+        this.litableBlock(SULFUR, "");
         this.block(SULFUR_BLOCK);
         this.blockFamily(PMBlockFamilies.POLISHED_SULFUR_FAMILY);
         this.blockFamily(PMBlockFamilies.SULFUR_BRICKS_FAMILY);
@@ -59,18 +60,15 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         this.clusterBlock(LARGE_SULFUR_BUD);
         this.clusterBlock(SULFUR_CLUSTER);
 
-        this.pedestalBlock(STONE_PEDESTAL);
-        this.pedestalBlock(DEEPSLATE_PEDESTAL);
-        this.pedestalBlock(BLACKSTONE_PEDESTAL);
-        this.pedestalBlock(QUARTZ_PEDESTAL);
-        this.pedestalBlock(PURPUR_PEDESTAL);
-        this.pedestalBlock(PRISMARINE_PEDESTAL);
-
         this.enderScannerBlock(ENDER_SCANNER);
         this.redstoneConfiguratorBlock(REDSTONE_CONFIGURATOR);
-        this.blockItem(WEATHER_DETECTOR);
-        this.blockItem(ENTITY_DETECTOR);
+        this.weatherDetectorBlock(WEATHER_DETECTOR);
+        this.entityDetectorBlock(ENTITY_DETECTOR);
         this.powerDisplayerBlock(POWER_DISPLAYER);
+
+        this.notGateBlock(NOT_GATE);
+        this.randomizerBlock(RANDOMIZER);
+        this.equalizerBlock(EQUALIZER);
 
         this.globeBlock(MERCURY_GLOBE, "normal", "normal", "golden", Blocks.GOLD_BLOCK);
         this.globeBlock(VENUS_GLOBE, "normal", "normal", "golden", Blocks.GOLD_BLOCK);
@@ -92,26 +90,9 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         this.globeBlock(BLUE_SUN_GLOBE, "giant", "giant", "amethyst", Blocks.AMETHYST_BLOCK);
         this.globeBlock(IRIS_GLOBE, "large", "normal", "diamond", Blocks.DIAMOND_BLOCK);
 
-        this.redstoneLampBlock(WHITE_REDSTONE_LAMP);
-        this.redstoneLampBlock(ORANGE_REDSTONE_LAMP);
-        this.redstoneLampBlock(MAGENTA_REDSTONE_LAMP);
-        this.redstoneLampBlock(LIGHT_BLUE_REDSTONE_LAMP);
-        this.redstoneLampBlock(YELLOW_REDSTONE_LAMP);
-        this.redstoneLampBlock(LIME_REDSTONE_LAMP);
-        this.redstoneLampBlock(PINK_REDSTONE_LAMP);
-        this.redstoneLampBlock(GRAY_REDSTONE_LAMP);
-        this.redstoneLampBlock(LIGHT_GRAY_REDSTONE_LAMP);
-        this.redstoneLampBlock(CYAN_REDSTONE_LAMP);
-        this.redstoneLampBlock(PURPLE_REDSTONE_LAMP);
-        this.redstoneLampBlock(BLUE_REDSTONE_LAMP);
-        this.redstoneLampBlock(BROWN_REDSTONE_LAMP);
-        this.redstoneLampBlock(GREEN_REDSTONE_LAMP);
-        this.redstoneLampBlock(RED_REDSTONE_LAMP);
-        this.redstoneLampBlock(BLACK_REDSTONE_LAMP);
-
-        this.generatedItem(ITEM_STAND.get(), "item");
-        this.generatedItem(GLOW_ITEM_STAND.get(), "item");
-        this.blockItem(TRASH_CAN);
+        this.itemStandBlock(ITEM_STAND);
+        this.itemStandBlock(GLOW_ITEM_STAND);
+        this.trashCanBlock(TRASH_CAN);
         this.enderporterBlock(ENDERPORTER);
         this.ropeLadderBlock(ROPE_LADDER);
 
@@ -122,31 +103,15 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         this.glassPaneBlock(SOUL_GLASS_PANE, SOUL_GLASS);
         this.glassPaneBlock(ECHO_GLASS_PANE, ECHO_GLASS);
 
-        this.paperLanternBlock(WHITE_PAPER_LANTERN);
-        this.paperLanternBlock(ORANGE_PAPER_LANTERN);
-        this.paperLanternBlock(MAGENTA_PAPER_LANTERN);
-        this.paperLanternBlock(LIGHT_BLUE_PAPER_LANTERN);
-        this.paperLanternBlock(YELLOW_PAPER_LANTERN);
-        this.paperLanternBlock(LIME_PAPER_LANTERN);
-        this.paperLanternBlock(PINK_PAPER_LANTERN);
-        this.paperLanternBlock(GRAY_PAPER_LANTERN);
-        this.paperLanternBlock(LIGHT_GRAY_PAPER_LANTERN);
-        this.paperLanternBlock(CYAN_PAPER_LANTERN);
-        this.paperLanternBlock(PURPLE_PAPER_LANTERN);
-        this.paperLanternBlock(BLUE_PAPER_LANTERN);
-        this.paperLanternBlock(BROWN_PAPER_LANTERN);
-        this.paperLanternBlock(GREEN_PAPER_LANTERN);
-        this.paperLanternBlock(RED_PAPER_LANTERN);
-        this.paperLanternBlock(BLACK_PAPER_LANTERN);
-
         this.doubleOrnamentBlock(ORNAMENT_FIRECRACKERS, modLoc("block/ornament_firecrackers"));
         this.doubleOrnamentBlock(ORNAMENT_LUCKY_COINS, modLoc("block/ornament_lucky_coins"));
 
         this.lockBlock(LOCK);
         this.lockBlock(UNIVERSAL_LOCK);
         this.safeBlock(SAFE);
-        this.equalizerBlock(EQUALIZER);
         this.blockItem(SPRINKLER);
+        this.spikeBlock(SPIKE);
+        this.feedingTroughBlock(FEEDING_TROUGH);
 
         this.block(LEATHER_BLOCK);
         this.block(RABBIT_HIDE_BLOCK);
@@ -155,157 +120,303 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         this.block(FEATHER_BLOCK);
         this.sugarCaneBlock(SUGAR_CANE_BLOCK);
         this.block(FIERY_LAMP);
-        this.blockItem(FEEDING_TROUGH);
+
+        BLOCKS.getDeferredRegister().getEntries().forEach(registry -> {
+            Block block = registry.get();
+            DeferredBlock<Block> defBlock = DeferredBlock.createBlock(registry.getKey());
+            if (block instanceof LogicGateBlock) {
+                this.logicGateBlock(defBlock);
+            }
+            if (block instanceof AdvancedLogicGateBlock) {
+                this.advancedLogicGateBlock(defBlock);
+            }
+            if (block instanceof RedstoneLampBlock) {
+                this.redstoneLampBlock(defBlock);
+            }
+            if (block instanceof PaperLanternBlock) {
+                this.paperLanternBlock(defBlock);
+            }
+            if (block instanceof PedestalBlock) {
+                this.pedestalBlock(defBlock);
+            }
+        });
     }
 
     private void redstoneConfiguratorBlock(DeferredBlock<Block> block) {
         String name = name(block.get());
         ResourceLocation texture = blockTexture(block.get());
-        for (int power = 0; power <= 15; power++) {
+
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            Direction direction = state.getValue(RedstoneConfiguratorBlock.FACING);
+            int power = state.getValue(RedstoneConfiguratorBlock.POWER);
+
+            int rotX = direction == Direction.UP ? 90 : direction == Direction.DOWN ? 270 : 0;
+            int rotY = switch (direction) {
+                case NORTH -> 180;
+                case WEST -> 90;
+                case EAST -> 270;
+                default -> 0;
+            };
+
             String modelName = power == 0 ? name : name + "_" + power;
             ResourceLocation frontTexture = power == 0 ? texture : suffix(texture, "_" + power);
 
             ModelFile model = models()
                     .withExistingParent(modelName, modLoc("block/template_redstone_configurator"))
                     .texture("front", frontTexture);
-            for (Direction dir : Direction.values()) {
-                int rotX = 0;
-                int rotY = 0;
-                switch (dir) {
-                    case UP -> rotX = 90;
-                    case DOWN -> rotX = 270;
-                    case NORTH -> rotY = 180;
-                    case SOUTH -> {}
-                    case WEST -> rotY = 90;
-                    case EAST -> rotY = 270;
-                }
-                getVariantBuilder(block.get()).partialState()
-                        .with(RedstoneConfiguratorBlock.FACING, dir)
-                        .with(RedstoneConfiguratorBlock.POWER, power)
-                        .modelForState().modelFile(model)
-                        .rotationX(rotX).rotationY(rotY).addModel();
-            }
-        }
+
+            return ConfiguredModel.builder().modelFile(model).rotationX(rotX).rotationY(rotY).build();
+        });
         blockItem(block);
     }
 
     private void enderScannerBlock(DeferredBlock<Block> block) {
-        for (int power = 0; power <= 15; power++) {
-            String modelName = power == 0 ? name(block.get())
-                    : name(block.get()) + "_" + power;
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            int power = state.getValue(EnderScannerBlock.POWER);
+            String modelName = power == 0 ? name(block.get()) : name(block.get()) + "_" + power;
             ResourceLocation texture = modLoc("block/" + modelName);
-            getVariantBuilder(block.get())
-                    .partialState().with(BlockStateProperties.POWER, power)
-                    .modelForState()
-                    .modelFile(models().cubeAll(modelName, texture))
-                    .addModel();
-        }
-        blockItem(block);
+
+            return ConfiguredModel.builder().modelFile(models().cubeAll(modelName, texture)).build();
+        });
+        blockItem(block.get());
+    }
+
+    private void weatherDetectorBlock(DeferredBlock<Block> block) {
+        String name = name(block.get());
+        ResourceLocation texture = blockTexture(block.get());
+
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            boolean inverted = state.getValue(WeatherDetectorBlock.INVERTED);
+            String suffix = inverted ? "_inverted" : "";
+
+            ModelFile modelFile = models().withExistingParent(name + suffix, mcLoc("block/template_daylight_detector"))
+                    .texture("side", suffix(texture, "_side"))
+                    .texture("top", suffix(texture, suffix + "_top"));
+
+            return ConfiguredModel.builder().modelFile(modelFile).build();
+        }, BlockStateProperties.POWER);
+        blockItem(block.get());
+    }
+
+    private void entityDetectorBlock(DeferredBlock<Block> block) {
+        String name = name(block.get());
+        ResourceLocation texture = blockTexture(block.get());
+
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            boolean inverted = state.getValue(EntityDetectorBlock.INVERTED);
+            boolean filtered = state.getValue(EntityDetectorBlock.FILTERED);
+            String suffix = inverted ? "_inverted" : filtered ? "_filtered" : "";
+
+            ModelFile modelFile = models().withExistingParent(name + suffix, mcLoc("block/template_daylight_detector"))
+                    .texture("side", suffix(texture, "_side"))
+                    .texture("top", suffix(texture, suffix + "_top"));
+
+            return ConfiguredModel.builder().modelFile(modelFile).build();
+        }, BlockStateProperties.POWERED);
+        blockItem(block.get());
+    }
+
+    private void trashCanBlock(DeferredBlock<Block> block) {
+        String name = name(block.get());
+
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            boolean open = state.getValue(TrashCanBlock.OPEN);
+            ModelFile modelFile = models().getExistingFile(open ? modLoc("block/" + name + "_open") : modLoc("block/" + name));
+
+            return ConfiguredModel.builder().modelFile(modelFile).build();
+        }, BlockStateProperties.POWERED);
+        blockItem(block.get());
+    }
+
+    private void itemStandBlock(DeferredBlock<Block> block) {
+        String name = name(block.get());
+
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            Direction direction = state.getValue(ItemStandBlock.FACING);
+            boolean glass = state.getValue(ItemStandBlock.GLASS);
+
+            ModelFile modelFile = models().getExistingFile(modLoc("block/" + (glass ? name + "_glass" : name)));
+            return ConfiguredModel.builder().modelFile(modelFile).rotationY((int) direction.toYRot()).build();
+        }, BlockStateProperties.WATERLOGGED);
+        generatedItem(block.get(), BlueprintItemModelProvider.itemTexture(block));
     }
 
     private void redstoneLampBlock(DeferredBlock<Block> block) {
         litableBlock(block, "_on");
     }
 
-    private void sulfurBlock(DeferredBlock<Block> block) {
+    private void litableBlock(DeferredBlock<Block> block) {
+        litableBlock(block, "_lit");
+    }
+
+    private void litableBlock(DeferredBlock<Block> block, String suffix) {
+        String name = name(block.get());
         ResourceLocation texture = blockTexture(block.get());
         getVariantBuilder(block.get())
                 .partialState().with(BlockStateProperties.LIT, false)
-                .modelForState().modelFile(models().cubeAll(name(block.get()), texture)).addModel()
+                .modelForState().modelFile(models().cubeAll(name, texture)).addModel()
                 .partialState().with(BlockStateProperties.LIT, true)
-                .modelForState().modelFile(models().cubeAll(name(block.get()) + "_lit", texture)).addModel();
-        blockItem(block);
-    }
-
-
-    private void litableBlock(DeferredBlock<Block> block, String suffix) {
-        ResourceLocation unlit = blockTexture(block.get());
-        ResourceLocation lit = suffix(unlit, suffix);
-        getVariantBuilder(block.get())
-                .partialState().with(BlockStateProperties.LIT, false)
-                .modelForState().modelFile(models().cubeAll(name(block.get()), unlit)).addModel()
-                .partialState().with(BlockStateProperties.LIT, true)
-                .modelForState().modelFile(models().cubeAll(name(block.get()) + suffix, lit)).addModel();
+                .modelForState().modelFile(models().cubeAll(name + suffix, suffix(texture, suffix))).addModel();
         blockItem(block);
     }
 
     private void pedestalBlock(DeferredBlock<Block> block) {
+        String name = name(block.get());
+        ResourceLocation texture = blockTexture(block.get());
+
         getVariantBuilder(block.get()).forAllStatesExcept(state -> {
-            Direction dir = state.getValue(PedestalBlock.FACING);
-            CarpetColor carpet = state.getValue(PedestalBlock.CARPET);
+            Direction direction = state.getValue(PedestalBlock.FACING);
+            boolean decorated = state.getValue(PedestalBlock.DECORATED);
 
-            ModelFile model;
-            if (carpet == CarpetColor.NONE) {
-                model = models()
-                        .withExistingParent(name(block.get()), modLoc("block/template_pedestal"))
-                        .texture("pedestal", blockTexture(block.get()));
-            } else {
-                model = models()
-                        .withExistingParent(name(block.get()) + "_" + carpet.getSerializedName(),
-                                modLoc("block/template_decorated_pedestal"))
-                        .texture("pedestal", blockTexture(block.get()))
-                        .texture("carpet", modLoc("block/" + carpet.getSerializedName() + "_carpet_pedestal"));
-            }
+            ModelFile model = models()
+                    .withExistingParent(name, modLoc("block/template_pedestal"))
+                    .texture("texture", texture);
+            ModelFile decoratedModel = models()
+                    .withExistingParent(name + "_decorated", modLoc("block/template_pedestal"))
+                    .texture("texture", suffix(texture, "_decorated"));
+            ModelFile modelFile = decorated ? decoratedModel : model;
 
-            return ConfiguredModel.builder()
-                    .modelFile(model)
-                    .rotationY((int) dir.toYRot())
-                    .build();
-        }, PMBlockStateProperties.SPINNING);
+            return ConfiguredModel.builder().modelFile(modelFile).rotationY((int) direction.toYRot()).build();
+        }, PMBlockStateProperties.SPINNING, BlockStateProperties.WATERLOGGED);
         blockItem(block);
     }
 
     public void clusterBlock(DeferredBlock<Block> block) {
         String name = name(block.get());
-        ModelFile model = models().cross(name, blockTexture(block.get()));
 
-        for (Direction dir : Direction.values()) {
-            int rotX = 0;
-            int rotY = 0;
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            Direction direction = state.getValue(BlockStateProperties.FACING);
 
-            switch (dir) {
-                case DOWN -> rotX = 180;
-                case NORTH -> rotX = 90;
-                case SOUTH -> { rotX = 90; rotY = 180; }
-                case EAST  -> { rotX = 90; rotY = 90; }
-                case WEST  -> { rotX = 90; rotY = 270; }
-                case UP -> {}
-            }
+            ModelFile model = models().cross(name, blockTexture(block.get()));
 
-            getVariantBuilder(block.get()).partialState().with(BlockStateProperties.FACING, dir).modelForState()
-                    .modelFile(model).rotationX(rotX).rotationY(rotY).addModel();
-        }
+            int rotX = direction == Direction.DOWN ? 180 : direction == Direction.UP ? 0 : 90;
+            int rotY = switch (direction) {
+                case SOUTH -> 180;
+                case EAST -> 90;
+                case WEST -> 270;
+                default -> 0;
+            };
+
+            return ConfiguredModel.builder().modelFile(model).rotationX(rotX).rotationY(rotY).build();
+
+        }, BlockStateProperties.WATERLOGGED);
         generatedItem(block.get(), blockTexture(block.get()));
     }
 
     private void powerDisplayerBlock(DeferredBlock<Block> block) {
         String name = name(block.get());
         ResourceLocation texture = blockTexture(block.get());
-        for (int power = 0; power <= 15; power++) {
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            Direction direction = state.getValue(PowerDisplayerBlock.FACING);
+            int power = state.getValue(PowerDisplayerBlock.POWER);
+
             String modelName = power == 0 ? name : name + "_" + power;
             ResourceLocation frontTexture = power == 0 ? texture : suffix(texture, "_" + power);
+
             ModelFile model = models()
                     .withExistingParent(modelName, modLoc("block/template_power_displayer"))
                     .texture("front", frontTexture);
 
-            for (Direction dir : Direction.values()) {
-                int rotX = 0;
-                int rotY = 0;
-                switch (dir) {
-                    case UP -> rotX = 90;
-                    case DOWN -> rotX = 270;
-                    case NORTH -> rotY = 180;
-                    case SOUTH -> {}
-                    case WEST -> rotY = 90;
-                    case EAST -> rotY = 270;
-                }
-                getVariantBuilder(block.get()).partialState()
-                        .with(PowerDisplayerBlock.FACING, dir).with(PowerDisplayerBlock.POWER, power)
-                        .modelForState().modelFile(model)
-                        .rotationX(rotX).rotationY(rotY).addModel();
-            }
-        }
+            int rotX = switch (direction) {
+                case UP -> 90;
+                case DOWN -> 270;
+                default -> 0;
+            };
+
+            int rotY = switch (direction) {
+                case NORTH -> 180;
+                case WEST -> 90;
+                case EAST -> 270;
+                default -> 0;
+            };
+
+            return ConfiguredModel.builder().modelFile(model).rotationX(rotX).rotationY(rotY).build();
+        }, BlockStateProperties.WATERLOGGED);
         generatedItem(block.get(), texture);
+    }
+
+    private void notGateBlock(DeferredBlock<Block> block) {
+        ResourceLocation texture = blockTexture(block.get());
+
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            Direction direction = state.getValue(NotGateBlock.FACING);
+            boolean powered = state.getValue(NotGateBlock.POWERED);
+
+            ModelFile off = models().getExistingFile(texture);
+            ModelFile on = models().getExistingFile(suffix(texture, "_on"));
+            ModelFile modelFile = powered ? on : off;
+
+            return ConfiguredModel.builder().modelFile(modelFile).rotationY((int) direction.toYRot()).build();
+        });
+        generatedItem(block.get(), BlueprintItemModelProvider.itemTexture(block));
+    }
+
+    private void logicGateBlock(DeferredBlock<Block> block) {
+        ResourceLocation name = modLoc("block/" + name(block.get()));
+
+        ModelFile base = models().getExistingFile(modLoc("block/logic_gate"));
+
+        ModelFile off = models().getExistingFile(name);
+        ModelFile on = models().getExistingFile(suffix(name, "_on"));
+
+        ModelFile left = models().getExistingFile(suffix(name, "_left"));
+        ModelFile leftOn = models().getExistingFile(suffix(name, "_left_on"));
+
+        ModelFile right = models().getExistingFile(suffix(name, "_right"));
+        ModelFile rightOn = models().getExistingFile(suffix(name, "_right_on"));
+
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get());
+
+
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            int rotY = (int) direction.toYRot();
+            logicGatePart(builder, base, direction, rotY);
+            logicGatePart(builder, off, direction, rotY).condition(LogicGateBlock.POWERED, false);
+            logicGatePart(builder, on, direction, rotY).condition(LogicGateBlock.POWERED, true);
+            logicGatePart(builder, left, direction, rotY).condition(LogicGateBlock.INPUT_LEFT, false);
+            logicGatePart(builder, leftOn, direction, rotY).condition(LogicGateBlock.INPUT_LEFT, true);
+            logicGatePart(builder, right, direction, rotY).condition(LogicGateBlock.INPUT_RIGHT, false);
+            logicGatePart(builder, rightOn, direction, rotY).condition(LogicGateBlock.INPUT_RIGHT, true);
+        }
+        generatedItem(block.get(), BlueprintItemModelProvider.itemTexture(block));
+    }
+
+    private void advancedLogicGateBlock(DeferredBlock<Block> block) {
+        ResourceLocation name = modLoc("block/" + name(block.get()));
+
+        ModelFile base = models().getExistingFile(modLoc("block/advanced_logic_gate"));
+
+        ModelFile off = models().getExistingFile(name);
+        ModelFile on = models().getExistingFile(suffix(name, "_on"));
+
+        ModelFile left = models().getExistingFile(suffix(name, "_left"));
+        ModelFile leftOn = models().getExistingFile(suffix(name, "_left_on"));
+
+        ModelFile right = models().getExistingFile(suffix(name, "_right"));
+        ModelFile rightOn = models().getExistingFile(suffix(name, "_right_on"));
+
+        ModelFile back = models().getExistingFile(suffix(name, "_back"));
+        ModelFile backOn = models().getExistingFile(suffix(name, "_back_on"));
+
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get());
+
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            int rotY = (int) direction.toYRot();
+            logicGatePart(builder, base, direction, rotY);
+            logicGatePart(builder, off, direction, rotY).condition(AdvancedLogicGateBlock.POWERED, false);
+            logicGatePart(builder, on, direction, rotY).condition(AdvancedLogicGateBlock.POWERED, true);
+            logicGatePart(builder, left, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_LEFT, false);
+            logicGatePart(builder, leftOn, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_LEFT, true);
+            logicGatePart(builder, right, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_RIGHT, false);
+            logicGatePart(builder, rightOn, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_RIGHT, true);
+            logicGatePart(builder, back, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_BACK, false);
+            logicGatePart(builder, backOn, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_BACK, true);
+        }
+        generatedItem(block.get(), BlueprintItemModelProvider.itemTexture(block));
+    }
+
+    private MultiPartBlockStateBuilder.PartBuilder logicGatePart(MultiPartBlockStateBuilder builder, ModelFile modelFile, Direction direction, int rotY) {
+        return builder.part().modelFile(modelFile).rotationY(rotY).addModel().condition(BlockStateProperties.HORIZONTAL_FACING, direction);
     }
 
     private void globeBlock(DeferredBlock<Block> block, String model, String stand, String standTexture, Block blockParticle) {
@@ -364,35 +475,30 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         String name = name(block.get());
         ResourceLocation texture = blockTexture(block.get());
 
-        ModelFile model = models()
-                .withExistingParent(name, mcLoc("block/ladder"))
-                .texture("particle", texture)
-                .texture("texture", texture);
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            Direction direction = state.getValue(RopeLadderBlock.FACING);
+            boolean isTop = state.getValue(RopeLadderBlock.TOP);
+            boolean isBottom = state.getValue(RopeLadderBlock.BOTTOM);
 
-        ModelFile topModel = models()
-                .withExistingParent(name + "_top", mcLoc("block/ladder"))
-                .texture("particle", suffix(texture, "_top"))
-                .texture("texture", suffix(texture, "_top"));
+            ModelFile model = models()
+                    .withExistingParent(name, mcLoc("block/ladder"))
+                    .texture("particle", texture)
+                    .texture("texture", texture);
 
-        ModelFile bottomModel = models()
-                .withExistingParent(name + "_bottom", mcLoc("block/ladder"))
-                .texture("particle", suffix(texture, "_bottom"))
-                .texture("texture", suffix(texture, "_bottom"));
+            ModelFile topModel = models()
+                    .withExistingParent(name + "_top", mcLoc("block/ladder"))
+                    .texture("particle", suffix(texture, "_top"))
+                    .texture("texture", suffix(texture, "_top"));
 
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            int rotY = ((int) direction.toYRot() + 180) % 360;
+            ModelFile bottomModel = models()
+                    .withExistingParent(name + "_bottom", mcLoc("block/ladder"))
+                    .texture("particle", suffix(texture, "_bottom"))
+                    .texture("texture", suffix(texture, "_bottom"));
 
-            for (boolean top : new boolean[]{false, true}) {
-                for (boolean bottom : new boolean[]{false, true}) {
+            ModelFile modelFile = isTop ? topModel : isBottom ? bottomModel : model;
 
-                    ModelFile modelFile = top ? topModel : bottom ? bottomModel : model;
-
-                    getVariantBuilder(block.get()).partialState()
-                            .with(RopeLadderBlock.FACING, direction).with(RopeLadderBlock.TOP, top).with(RopeLadderBlock.BOTTOM, bottom)
-                            .modelForState().modelFile(modelFile).rotationY(rotY).addModel();
-                }
-            }
-        }
+            return ConfiguredModel.builder().modelFile(modelFile).rotationY(((int) direction.toYRot() + 180) % 360).build();
+        }, BlockStateProperties.WATERLOGGED);
 
         generatedItem(block.get(), texture);
     }
@@ -418,7 +524,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         MultiPartBlockStateBuilder builder = getMultipartBuilder(block).part().modelFile(post).addModel().end();
         PipeBlock.PROPERTY_BY_DIRECTION.forEach((dir, value) -> {
             if (dir.getAxis().isHorizontal()) {
-                builder.part().modelFile(dir == Direction.SOUTH || dir == Direction.WEST ? sideAlt : side).rotationY(dir.getAxis() == Direction.Axis.X ? 90 : 0).addModel().condition(value, true).end();
+                builder.part().modelFile(dir == Direction.SOUTH || dir == Direction.WEST ? sideAlt : side).rotationY(dir.getAxis() == Axis.X ? 90 : 0).addModel().condition(value, true).end();
                 builder.part().modelFile(dir == Direction.SOUTH || dir == Direction.EAST ? noSideAlt : noSide).rotationY(dir == Direction.WEST ? 270 : dir == Direction.SOUTH ? 90 : 0).addModel().condition(value, false).end();
             }
         });
@@ -432,35 +538,20 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         String baseName = name(block.get()), hangingSuffix = "_hanging", litSuffix = "_on";
         ResourceLocation baseTexture = blockTexture(block.get()), litTexture = suffix(baseTexture, litSuffix);
 
-        for (boolean hanging : new boolean[]{false, true}) {
-            for (boolean lit : new boolean[]{false, true}) {
-                String name;
-                ResourceLocation texture, parent;
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            boolean hanging = state.getValue(BlockStateProperties.HANGING);
+            boolean lit = state.getValue(BlockStateProperties.LIT);
 
-                if (hanging && lit) {
-                    parent = hangingParent;
-                    name = baseName + litSuffix + hangingSuffix;
-                    texture = litTexture;
-                } else if (hanging) {
-                    parent = hangingParent;
-                    name = baseName + hangingSuffix;
-                    texture = baseTexture;
-                } else if (lit) {
-                    parent = baseParent;
-                    name = baseName + litSuffix;
-                    texture = litTexture;
-                } else {
-                    parent = baseParent;
-                    name = baseName;
-                    texture = baseTexture;
-                }
+            ResourceLocation parent = hanging ? hangingParent : baseParent;
+            ResourceLocation texture = lit ? litTexture : baseTexture;
 
-                getVariantBuilder(block.get())
-                        .partialState().with(BlockStateProperties.HANGING, hanging).with(BlockStateProperties.LIT, lit)
-                        .modelForState().modelFile(models().withExistingParent(name, parent).texture("texture", texture).renderType("cutout")).addModel();
+            StringBuilder modelName = new StringBuilder(baseName);
+            if (lit) modelName.append(litSuffix);
+            if (hanging) modelName.append(hangingSuffix);
 
-            }
-        }
+            return ConfiguredModel.builder().modelFile(models()
+                    .withExistingParent(modelName.toString(), parent).texture("texture", texture).renderType("cutout")).build();
+        });
 
         generatedItem(block.get(), "item");
     }
@@ -468,23 +559,17 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
     private void doubleOrnamentBlock(DeferredBlock<Block> block, ResourceLocation model) {
         String name = name(block.get());
 
-        ModelFile lowerModel = models().withExistingParent(name + "_bottom", suffix(model, "_lower"));
-        ModelFile upperModel = models().withExistingParent(name + "_top", suffix(model, "_upper"));
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            DoubleBlockHalf half = state.getValue(DoubleOrnamentBlock.HALF);
+            Direction direction = state.getValue(DoubleOrnamentBlock.FACING);
 
+            ModelFile lowerModel = models().withExistingParent(name + "_bottom", suffix(model, "_lower"));
+            ModelFile upperModel = models().withExistingParent(name + "_top", suffix(model, "_upper"));
 
-        for (DoubleBlockHalf half : DoubleBlockHalf.values()) {
             ModelFile modelFile = half == DoubleBlockHalf.UPPER ? upperModel : lowerModel;
 
-            for (Direction direction : Direction.Plane.HORIZONTAL) {
-                int rotY = (int) direction.toYRot();
-
-                getVariantBuilder(block.get()).partialState()
-                        .with(DoubleOrnamentBlock.HALF, half)
-                        .with(DoubleOrnamentBlock.FACING, direction)
-                        .modelForState().modelFile(modelFile)
-                        .rotationY(rotY).addModel();
-            }
-        }
+            return ConfiguredModel.builder().modelFile(modelFile).rotationY((int) direction.toYRot()).build();
+        }, BlockStateProperties.WATERLOGGED);
         generatedItem(block.get(), "item");
     }
 
@@ -492,16 +577,15 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         String name = name(block.get());
         ResourceLocation texture = blockTexture(block.get());
 
-        ModelFile baseModel = models().withExistingParent(name, modLoc("block/template_paper_lantern")).texture("texture", texture);
-        ModelFile hangingModel = models().withExistingParent(name + "_hanging", modLoc("block/template_hanging_paper_lantern")).texture("texture", texture);
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            boolean hanging = state.getValue(PaperLanternBlock.HANGING);
 
-        for (boolean hanging : new boolean[]{false, true}) {
+            ModelFile baseModel = models().withExistingParent(name, modLoc("block/template_paper_lantern")).texture("texture", texture);
+            ModelFile hangingModel = models().withExistingParent(name + "_hanging", modLoc("block/template_hanging_paper_lantern")).texture("texture", texture);
             ModelFile modelFile = hanging ? hangingModel : baseModel;
-            getVariantBuilder(block.get()).partialState()
-                    .with(PaperLanternBlock.HANGING, hanging)
-                    .modelForState().modelFile(modelFile)
-                    .addModel();
-        }
+
+            return ConfiguredModel.builder().modelFile(modelFile).build();
+        }, BlockStateProperties.WATERLOGGED);
         generatedItem(block.get(), "item");
     }
 
@@ -509,15 +593,15 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         String name = name(block.get());
         ResourceLocation texture = blockTexture(block.get());
 
-        for (boolean open : new boolean[]{false, true}) {
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            boolean powered = state.getValue(LockBlock.POWERED);
+
             ModelFile baseModel = models().cubeAll(name, texture);
             ModelFile poweredModel = models().cubeAll(name + "_on", suffix(texture, "_on"));
-            ModelFile modelFile = open ? poweredModel : baseModel;
+            ModelFile modelFile = powered ? poweredModel : baseModel;
 
-            getVariantBuilder(block.get())
-                    .partialState().with(BlockStateProperties.POWERED, open)
-                    .modelForState().modelFile(modelFile).addModel();
-        }
+            return ConfiguredModel.builder().modelFile(modelFile).build();
+        });
         blockItem(block);
     }
 
@@ -527,58 +611,86 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         ResourceLocation frontTexture = suffix(texture, "_front");
         ResourceLocation sideTexture = suffix(texture, "_side");
 
-        ModelFile baseModel = models().orientable(name, sideTexture, frontTexture, sideTexture);
-        ModelFile openModel = models().orientable(name + "_open", sideTexture, suffix(frontTexture, "_open"), sideTexture);
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            Direction direction = state.getValue(SafeBlock.FACING);
+            boolean open = state.getValue(SafeBlock.OPEN);
 
-        for (boolean open : new boolean[]{false, true}) {
+            ModelFile baseModel = models().orientable(name, sideTexture, frontTexture, sideTexture);
+            ModelFile openModel = models().orientable(name + "_open", sideTexture, suffix(frontTexture, "_open"), sideTexture);
             ModelFile modelFile = open ? openModel : baseModel;
 
-            for (Direction direction : Direction.Plane.HORIZONTAL) {
-                int rotY = (int) direction.toYRot();
-
-                getVariantBuilder(block.get())
-                        .partialState().with(SafeBlock.FACING, direction)
-                        .partialState().with(SafeBlock.OPEN, open)
-                        .addModels(new ConfiguredModel(modelFile, 0, rotY, false));
-            }
-        }
+            return ConfiguredModel.builder().modelFile(modelFile).rotationY((int) direction.toYRot()).build();
+        });
         blockItem(block.get());
+    }
+
+    private void spikeBlock(DeferredBlock<Block> block) {
+        String name = name(block.get());
+
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            boolean powered = state.getValue(SpikeBlock.POWERED);
+            ModelFile modelFile = models().getExistingFile(powered ? modLoc("block/" + name + "_on") : modLoc("block/" + name));
+
+            return ConfiguredModel.builder().modelFile(modelFile).build();
+        });
+        generatedItem(block.get(), BlueprintItemModelProvider.itemTexture(block));
+    }
+
+    private void randomizerBlock(DeferredBlock<Block> block) {
+        String name = name(block.get());
+
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            Direction direction = state.getValue(RandomizerBlock.FACING);
+            RandomizerOutput output = state.getValue(RandomizerBlock.OUTPUT);
+
+            String suffix = output == RandomizerOutput.NONE ? "" : "_" + output.getSerializedName();
+
+            ModelFile modelFile = models().getExistingFile(modLoc("block/" + name + suffix));
+
+            return ConfiguredModel.builder().modelFile(modelFile).rotationY((int) direction.toYRot()).build();
+        }, BlockStateProperties.POWERED);
+        generatedItem(block.get(), BlueprintItemModelProvider.itemTexture(block));
     }
 
     private void equalizerBlock(DeferredBlock<Block> block) {
         String name = name(block.get());
 
-        for (int power = 0; power <= 15; power++) {
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            Direction direction = state.getValue(EqualizerBlock.FACING);
+            int power = state.getValue(EqualizerBlock.POWER);
+            boolean powered = state.getValue(EqualizerBlock.POWERED);
             String modelName = power == 0 ? name : name + "_" + power;
+            String on = powered ? "_on" : "";
 
-            ModelFile baseModel = models().getExistingFile(modLoc("block/" + modelName));
-            ModelFile onModel = models().getExistingFile(modLoc("block/" + modelName + "_on"));
+            ModelFile modelFile = models().getExistingFile(modLoc("block/" + modelName + on));
 
-            for (Direction direction : Direction.Plane.HORIZONTAL) {
-                int rotY = (int) direction.toYRot();
+            return ConfiguredModel.builder().modelFile(modelFile).rotationY((int) direction.toYRot()).build();
+        });
+        generatedItem(block.get(), BlueprintItemModelProvider.itemTexture(block));
+    }
 
-                for (boolean powered : new boolean[]{false, true}) {
-                    ModelFile model = powered ? onModel : baseModel;
+    private void feedingTroughBlock(DeferredBlock<Block> block) {
+        String name = name(block.get());
 
-                    getVariantBuilder(block.get()).partialState()
-                            .with(EqualizerBlock.FACING, direction)
-                            .with(EqualizerBlock.POWER, power)
-                            .with(EqualizerBlock.POWERED, powered)
-                            .modelForState().modelFile(model)
-                            .rotationY(rotY).addModel();
-                }
-            }
-        }
+        getVariantBuilder(block.get()).forAllStates(state -> {
+            int layer = state.getValue(FeedingTroughBlock.LAYERS);
 
-        generatedItem(block.get(), "item");
+            ModelFile modelFile = models().getExistingFile(modLoc("block" + (layer == 0 ? name : name + layer)));
+            return ConfiguredModel.builder().modelFile(modelFile).build();
+        });
+        blockItem(block.get());
     }
 
     public void customChainBlock(DeferredBlock<Block> chainBlock, String parent) {
         Block block = chainBlock.get();
         ModelFile chain = models().withExistingParent(name(block), PantzMod.MOD_ID + ":block/" + parent).texture("all", blockTexture(block)).renderType("cutout");
         this.getVariantBuilder(block).forAllStatesExcept(state -> {
-            Direction.Axis axis = state.getValue(BlockStateProperties.AXIS);
-            return ConfiguredModel.builder().modelFile(chain).rotationX(axis.isHorizontal() ? 90 : 0).rotationY(axis == Direction.Axis.X ? 90 : 0).build();
+            Axis axis = state.getValue(BlockStateProperties.AXIS);
+
+            int rotX = axis.isHorizontal() ? 90 : 0;
+            int rotY = axis == Axis.X ? 90 : 0;
+
+            return ConfiguredModel.builder().modelFile(chain).rotationX(rotX).rotationY(rotY).build();
         }, BlockStateProperties.WATERLOGGED);
         this.generatedItem(block, "item");
     }
@@ -600,14 +712,14 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
     }
 
     public void addIngotLayer(MultiPartBlockStateBuilder builder, Block block, int i, Integer... nums) {
-        this.addIngotModel(builder, block, IngotLayer.LEFT, Direction.Axis.X, i, nums);
-        this.addIngotModel(builder, block, IngotLayer.RIGHT, Direction.Axis.X, i, nums);
-        this.addIngotModel(builder, block, IngotLayer.LEFT, Direction.Axis.Z, i, nums);
-        this.addIngotModel(builder, block, IngotLayer.RIGHT, Direction.Axis.Z, i, nums);
+        this.addIngotModel(builder, block, IngotLayer.LEFT, Axis.X, i, nums);
+        this.addIngotModel(builder, block, IngotLayer.RIGHT, Axis.X, i, nums);
+        this.addIngotModel(builder, block, IngotLayer.LEFT, Axis.Z, i, nums);
+        this.addIngotModel(builder, block, IngotLayer.RIGHT, Axis.Z, i, nums);
     }
 
-    public void addIngotModel(MultiPartBlockStateBuilder builder, Block block, IngotLayer ingotLayer, Direction.Axis axis, int layer, Integer... nums) {
-        Direction.Axis visualAxis = IngotBlock.getAxisForLayer(layer, axis);
+    public void addIngotModel(MultiPartBlockStateBuilder builder, Block block, IngotLayer ingotLayer, Axis axis, int layer, Integer... nums) {
+        Axis visualAxis = IngotBlock.getAxisForLayer(layer, axis);
         String name = "_" + ingotLayer.getSerializedName() + "_" + visualAxis.getSerializedName() + "_layer" + layer;
 
         ResourceLocation parentLocation = CavernsAndChasms.location("block/template_ingot" + name);

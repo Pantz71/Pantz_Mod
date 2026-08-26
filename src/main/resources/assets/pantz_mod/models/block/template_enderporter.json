@@ -2,9 +2,7 @@
 	"parent": "minecraft:block/block",
 	"textures": {
 		"particle": "#side",
-		"top": "#top",
-		"bottom": "pantz_mod:block/enderporter_bottom",
-		"side": "#side"
+		"bottom": "pantz_mod:block/enderporter_bottom"
 	},
 	"elements": [
 		{

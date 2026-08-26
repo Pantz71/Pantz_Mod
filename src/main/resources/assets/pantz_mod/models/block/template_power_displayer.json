@@ -1,6 +1,5 @@
 {
 	"textures": {
-		"front": "#front",
 		"particle": "#front",
 		"back": "pantz_mod:block/power_displayer_back"
 	},

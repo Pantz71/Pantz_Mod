@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -31,8 +30,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.entity.PedestalBlockEntity;
 import pantz.mod.common.utils.PMBlockStateProperties;
-import pantz.mod.common.utils.PMBlockStateProperties.CarpetColor;
-import pantz.mod.common.utils.PedestalUtils;
 import pantz.mod.core.registry.PMSoundEvents;
 
 @SuppressWarnings("deprecation")
@@ -40,8 +37,8 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
     private static final MapCodec<PedestalBlock> CODEC = simpleCodec(PedestalBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    public static final EnumProperty<CarpetColor> CARPET = PMBlockStateProperties.CARPET;
     public static final BooleanProperty SPINNING = PMBlockStateProperties.SPINNING;
+    public static final BooleanProperty DECORATED = PMBlockStateProperties.DECORATED;
 
     public static final VoxelShape SHAPE = Shapes.or(
             Block.box(1, 0, 1, 15, 2, 15),
@@ -54,7 +51,7 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
 
     public PedestalBlock(Properties pProperties) {
         super(pProperties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(SPINNING, false).setValue(CARPET, CarpetColor.NONE));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(SPINNING, false).setValue(DECORATED, false));
     }
 
     @Override
@@ -64,12 +61,12 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, WATERLOGGED, SPINNING, CARPET);
+        builder.add(FACING, WATERLOGGED, SPINNING, DECORATED);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return this.defaultBlockState().setValue(WATERLOGGED, ctx.getLevel().getFluidState(ctx.getClickedPos()).getType() == Fluids.WATER).setValue(FACING, ctx.getHorizontalDirection().getOpposite()).setValue(CARPET, CarpetColor.NONE);
+        return this.defaultBlockState().setValue(WATERLOGGED, ctx.getLevel().getFluidState(ctx.getClickedPos()).getType() == Fluids.WATER).setValue(FACING, ctx.getHorizontalDirection().getOpposite()).setValue(DECORATED, false);
     }
 
     @Override
@@ -164,16 +161,14 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (state.getBlock() != newState.getBlock()) {
-            if (level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal) {
-                pedestal.drops();
-            }
-            CarpetColor carpetColor = state.getValue(PedestalBlock.CARPET);
-            if (carpetColor != CarpetColor.NONE) {
-                ItemStack carpetItem = new ItemStack(PedestalUtils.getCarpetForColor(carpetColor));
-                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), carpetItem);
-            }
-        }
+        if (state.getBlock() == newState.getBlock()) return;
+
+        if (!(level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal)) return;
+        pedestal.drops();
+
+        if (!pedestal.hasCarpet()) return;
+        Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), pedestal.getCarpetItem());
+
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
@@ -185,11 +180,6 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
     @Override
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
         return SHAPE;
-    }
-
-    @Override
-    public VoxelShape getBlockSupportShape(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
-        return SUPPORT;
     }
 
     @Override

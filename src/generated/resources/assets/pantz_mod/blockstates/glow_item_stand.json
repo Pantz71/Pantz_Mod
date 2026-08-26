@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,glass=false": {
+      "model": "pantz_mod:block/glow_item_stand",
+      "y": 270
+    },
+    "facing=east,glass=true": {
+      "model": "pantz_mod:block/glow_item_stand_glass",
+      "y": 270
+    },
+    "facing=north,glass=false": {
+      "model": "pantz_mod:block/glow_item_stand",
+      "y": 180
+    },
+    "facing=north,glass=true": {
+      "model": "pantz_mod:block/glow_item_stand_glass",
+      "y": 180
+    },
+    "facing=south,glass=false": {
+      "model": "pantz_mod:block/glow_item_stand"
+    },
+    "facing=south,glass=true": {
+      "model": "pantz_mod:block/glow_item_stand_glass"
+    },
+    "facing=west,glass=false": {
+      "model": "pantz_mod:block/glow_item_stand",
+      "y": 90
+    },
+    "facing=west,glass=true": {
+      "model": "pantz_mod:block/glow_item_stand_glass",
+      "y": 90
+    }
+  }
+}

@@ -1,15 +1,27 @@
 {
   "variants": {
-    "hanging=false,lit=false": {
+    "hanging=false,lit=false,waterlogged=false": {
       "model": "pantz_mod:block/steel_lantern"
     },
-    "hanging=false,lit=true": {
+    "hanging=false,lit=false,waterlogged=true": {
+      "model": "pantz_mod:block/steel_lantern"
+    },
+    "hanging=false,lit=true,waterlogged=false": {
       "model": "pantz_mod:block/steel_lantern_on"
     },
-    "hanging=true,lit=false": {
+    "hanging=false,lit=true,waterlogged=true": {
+      "model": "pantz_mod:block/steel_lantern_on"
+    },
+    "hanging=true,lit=false,waterlogged=false": {
       "model": "pantz_mod:block/steel_lantern_hanging"
     },
-    "hanging=true,lit=true": {
+    "hanging=true,lit=false,waterlogged=true": {
+      "model": "pantz_mod:block/steel_lantern_hanging"
+    },
+    "hanging=true,lit=true,waterlogged=false": {
+      "model": "pantz_mod:block/steel_lantern_on_hanging"
+    },
+    "hanging=true,lit=true,waterlogged=true": {
       "model": "pantz_mod:block/steel_lantern_on_hanging"
     }
   }

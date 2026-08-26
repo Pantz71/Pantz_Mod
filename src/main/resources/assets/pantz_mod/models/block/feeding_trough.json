@@ -1,6 +1,4 @@
 {
-	"format_version": "1.21.11",
-	"credit": "\"Pantz\"",
 	"parent": "block/block",
 	"textures": {
 		"particle": "pantz_mod:block/feeding_trough_side",

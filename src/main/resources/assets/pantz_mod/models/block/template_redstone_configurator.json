@@ -3,8 +3,7 @@
 	"textures": {
 		"side": "pantz_mod:block/redstone_configurator_side",
 		"back": "pantz_mod:block/redstone_configurator_back",
-		"particle": "#front",
-		"front": "#front"
+		"particle": "#front"
 	},
 	"elements": [
 		{

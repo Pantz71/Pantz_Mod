@@ -1,0 +1,15 @@
+{
+	"textures": {
+		"particle": "pantz_mod:block/or_gate_right_on",
+		"top": "pantz_mod:block/or_gate_right_on"
+	},
+	"elements": [
+		{
+			"from": [0, 2, 0],
+			"to": [16, 2, 16],
+			"faces": {
+				"up": {"uv": [0, 0, 16, 16], "texture": "#top"}
+			}
+		}
+	]
+}

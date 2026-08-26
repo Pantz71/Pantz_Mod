@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "filtered=false,inverted=false": {
+      "model": "pantz_mod:block/entity_detector"
+    },
+    "filtered=false,inverted=true": {
+      "model": "pantz_mod:block/entity_detector_inverted"
+    },
+    "filtered=true,inverted=false": {
+      "model": "pantz_mod:block/entity_detector_filtered"
+    },
+    "filtered=true,inverted=true": {
+      "model": "pantz_mod:block/entity_detector_inverted"
+    }
+  }
+}

@@ -1,0 +1,620 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "pantz_mod:block/logic_gate",
+        "y": 180
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/logic_gate",
+        "y": 270
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/logic_gate"
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate"
+      },
+      "when": {
+        "facing": "south",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_on"
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left"
+      },
+      "when": {
+        "facing": "south",
+        "input_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left_on"
+      },
+      "when": {
+        "facing": "south",
+        "input_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right"
+      },
+      "when": {
+        "facing": "south",
+        "input_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right_on"
+      },
+      "when": {
+        "facing": "south",
+        "input_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/logic_gate",
+        "y": 90
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_logic_gate",
+        "y": 180
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_back",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_back": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_back_on",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "input_back": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_logic_gate",
+        "y": 270
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_back",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_back": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_back_on",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "input_back": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_logic_gate"
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate"
+      },
+      "when": {
+        "facing": "south",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_on"
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left"
+      },
+      "when": {
+        "facing": "south",
+        "input_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left_on"
+      },
+      "when": {
+        "facing": "south",
+        "input_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right"
+      },
+      "when": {
+        "facing": "south",
+        "input_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right_on"
+      },
+      "when": {
+        "facing": "south",
+        "input_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_back"
+      },
+      "when": {
+        "facing": "south",
+        "input_back": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_back_on"
+      },
+      "when": {
+        "facing": "south",
+        "input_back": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_logic_gate",
+        "y": 90
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_left_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_right_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_back",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_back": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/advanced_xnor_gate_back_on",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "input_back": "true"
+      }
+    }
+  ]
+}

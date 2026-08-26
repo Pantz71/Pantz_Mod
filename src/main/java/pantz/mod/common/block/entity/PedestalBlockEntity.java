@@ -5,6 +5,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Containers;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +14,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.PedestalBlock;
+import pantz.mod.core.other.PMDataMaps.CarpetColor;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 
 public class PedestalBlockEntity extends BlockEntity {
@@ -26,9 +29,40 @@ public class PedestalBlockEntity extends BlockEntity {
             }
         }
     };
+    private ResourceLocation carpetTexture = null;
+    private ItemStack carpetItem = ItemStack.EMPTY;
 
     public PedestalBlockEntity(BlockPos pos, BlockState state) {
         super(PMBlockEntityTypes.PEDESTAL.get(), pos, state);
+    }
+
+    public @Nullable ResourceLocation getCarpetTexture() {
+        return this.carpetTexture;
+    }
+
+    public ItemStack getCarpetItem() {
+        return this.carpetItem.copy();
+    }
+
+    public boolean hasCarpet() {
+        return !this.carpetItem.isEmpty();
+    }
+
+    public void setCarpet(CarpetColor carpet, ItemStack stack) {
+        if (carpet == null) {
+            this.carpetTexture = null;
+            this.carpetItem = ItemStack.EMPTY;
+        } else {
+            this.carpetTexture = carpet.texture();
+            this.carpetItem = stack.copyWithCount(1);
+        }
+        setChanged();
+        if (this.level == null) return;
+        this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    public void removeCarpet() {
+        setCarpet(null, ItemStack.EMPTY);
     }
 
     public ItemStack getItem() {
@@ -77,12 +111,23 @@ public class PedestalBlockEntity extends BlockEntity {
     protected void saveAdditional(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider provider) {
         super.saveAdditional(tag, provider);
         tag.put("Item", itemHandler.serializeNBT(provider));
+        if (this.carpetTexture != null) {
+            tag.putString("CarpetTexture", this.carpetTexture.toString());
+            tag.put("Carpet", this.carpetItem.save(provider));
+        }
     }
 
     @Override
     protected void loadAdditional(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider provider) {
         super.loadAdditional(tag, provider);
         itemHandler.deserializeNBT(provider, tag.getCompound("Item"));
+        if (tag.contains("CarpetTexture")) {
+            this.carpetTexture = ResourceLocation.parse(tag.getString("CarpetTexture"));
+            this.carpetItem = ItemStack.parse(provider, tag.getCompound("Carpet")).orElse(ItemStack.EMPTY);
+        } else {
+            this.carpetTexture = null;
+            this.carpetItem = ItemStack.EMPTY;
+        }
     }
 
     @Override
