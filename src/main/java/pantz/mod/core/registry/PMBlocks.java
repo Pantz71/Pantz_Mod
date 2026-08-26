@@ -19,6 +19,7 @@ import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.PMConstant;
 import pantz.mod.core.other.PMProperties;
 import pantz.mod.core.registry.helper.PMBlockSubRegistryHelper;
+import pantz.mod.integration.PMCompatibility;
 
 import java.util.List;
 import java.util.function.Predicate;
@@ -42,7 +43,7 @@ public class PMBlocks {
     public static final DeferredBlock<Block> STEEL_BRICK_WALL = BLOCKS.createBlock("steel_brick_wall", () -> new WallBlock(PMProperties.STEEL_PLATED_BRICKS));
     public static final DeferredBlock<Block> CHISELED_STEEL_BRICKS = BLOCKS.createBlock("chiseled_steel_bricks", () -> new Block(PMProperties.STEEL_PLATED_BRICKS));
 
-    public static final DeferredBlock<Block> STEEL_INGOT = BLOCKS.createPlacedItem("steel_ingot", CompatHelper.block(List.of(PMConstant.CAVERNS_AND_CHASMS), $ -> PMConstant.STEEL_INGOT.get(), () -> BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get())));
+    public static final DeferredBlock<Block> STEEL_INGOT = BLOCKS.createPlacedItem("steel_ingot", CompatHelper.block(List.of(PMConstant.CAVERNS_AND_CHASMS), $ -> PMCompatibility.STEEL_INGOT.get(), () -> BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get())));
 
     public static final DeferredBlock<Block> SULFUR_ORE = BLOCKS.createBlock("sulfur_ore", () -> new DropExperienceBlock(UniformInt.of(2, 4), BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_ORE)));
     public static final DeferredBlock<Block> DEEPSLATE_SULFUR_ORE = BLOCKS.createBlock("deepslate_sulfur_ore", () -> new DropExperienceBlock(UniformInt.of(2, 4), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_COAL_ORE)));
