@@ -30,7 +30,7 @@ public class EnderScannerBlockEntity extends BlockEntity {
     public static void tick(Level level, BlockPos pos, BlockState state, EnderScannerBlockEntity be) {
         int currentSignal = be.getPower(level, pos);
         int oldSignal = state.getValue(BlockStateProperties.POWER);
-        AABB box = new AABB(pos).inflate(PMConfig.Common.COMMON.enderScannerDetectionRadius.get());
+        AABB box = new AABB(pos).inflate(PMConfig.Common.COMMON.enderScannerDetectionRange.get());
 
         if (currentSignal == oldSignal) return;
         level.setBlock(pos, state.setValue(BlockStateProperties.POWER, currentSignal), 3);
@@ -44,7 +44,7 @@ public class EnderScannerBlockEntity extends BlockEntity {
 
     public int getPower(Level level, BlockPos pos) {
         AABB box = new AABB(pos).inflate(0.01);
-        int distance = PMConfig.Common.COMMON.enderScannerDetectionRadius.get();
+        int distance = PMConfig.Common.COMMON.enderScannerDetectionRange.get();
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box.inflate(distance));
 
         if (entities.isEmpty()) return 0;

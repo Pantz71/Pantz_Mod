@@ -41,7 +41,7 @@ public class EnderporterUtils {
     }
 
     private static Optional<BlockPos> nearestChargedEnderporter(ServerLevel level, BlockPos fromPos) {
-        int range = PMConfig.Common.COMMON.enderporterDetectionRadius.get();
+        int range = PMConfig.Common.COMMON.enderporterDetectionRange.get();
         Optional<BlockPos> closest = Optional.empty();
         double minDistanceSquare = Double.MAX_VALUE;
 

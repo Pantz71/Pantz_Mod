@@ -28,7 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EntityDetectorBlockEntity extends BlockEntity {
-    public static int DETECTION_RANGE = PMConfig.Common.COMMON.entityDetectorDetectionRadius.get();
+    public static int DETECTION_RANGE = PMConfig.Common.COMMON.entityDetectorDetectionRange.get();
     private static final int SLIDESHOW_INTERVAL = 100;
 
     private final List<ResourceLocation> filters = new ArrayList<>();
