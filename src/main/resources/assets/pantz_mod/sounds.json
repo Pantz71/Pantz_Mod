@@ -63,11 +63,11 @@
   "block.safe.open": {
     "sounds": [
       {
-        "name": "pantz_mod:block/lockable/open1",
+        "name": "pantz_mod:block/safe/open1",
         "pitch": 0.85
       },
       {
-        "name": "pantz_mod:block/lockable/open2",
+        "name": "pantz_mod:block/safe/open2",
         "pitch": 1.1
       },
       "pantz_mod:block/safe/open3"
@@ -77,7 +77,7 @@
   "block.safe.close": {
     "sounds": [
       {
-        "name": "pantz_mod:block/lockable/close1",
+        "name": "pantz_mod:block/safe/close1",
         "pitch": 0.85
       },
       "pantz_mod:block/safe/close2",
