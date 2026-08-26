@@ -1,0 +1,18 @@
+{
+	"parent": "block/block",
+	"textures": {
+		"particle": "#fluid",
+		"fluid": "block/stone"
+	},
+	"elements": [
+		{
+			"from": [3, 9, 3],
+			"to": [13, 9, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11, 7, 3]},
+			"color": 1,
+			"faces": {
+				"up": {"uv": [0, 0, 10, 10], "texture": "#fluid"}
+			}
+		}
+	]
+}
