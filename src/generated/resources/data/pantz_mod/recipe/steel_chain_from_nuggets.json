@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "caverns_and_chasms"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "n": {
+      "tag": "c:nuggets/steel"
+    }
+  },
+  "pattern": [
+    "n",
+    "n",
+    "n"
+  ],
+  "result": {
+    "count": 1,
+    "id": "pantz_mod:steel_chain"
+  }
+}
