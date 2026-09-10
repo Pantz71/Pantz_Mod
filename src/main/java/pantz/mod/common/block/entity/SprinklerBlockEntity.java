@@ -109,7 +109,7 @@ public class SprinklerBlockEntity extends BlockEntity {
 
         FluidParticleOptions particleOptions = new FluidParticleOptions(fluidStack.getFluid());
 
-        int count = 50 + random.nextInt(6);
+        int count = 50 + random.nextInt(45);
         for (int i = 0; i < count; i++) {
             double offsetX = (random.nextDouble() - 0.5) * (this.getRange() * 2);
             double offsetZ = (random.nextDouble() - 0.5) * (this.getRange() * 2);

@@ -1,16 +1,11 @@
 package pantz.mod.common.entity.ai.goal;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
 import pantz.mod.common.block.entity.FeedingTroughBlockEntity;
 
 public class MoveToFeedingTroughGoal extends MoveToBlockGoal {
@@ -42,16 +37,13 @@ public class MoveToFeedingTroughGoal extends MoveToBlockGoal {
         if (this.blockPos != BlockPos.ZERO) {
             this.animal.getLookControl().setLookAt(this.blockPos.getX() + 0.5D, this.blockPos.getY() + 0.5D, this.blockPos.getZ() + 0.5D, 10.0F, (float)this.animal.getMaxHeadXRot());
         }
-        if (this.isReachedTarget()) {
-            if (this.animal.level().getBlockEntity(this.blockPos) instanceof FeedingTroughBlockEntity trough) {
-                boolean isAdult = !this.animal.isBaby();
-                if (!isAdult || !this.animal.isInLove()) {
-                    trough.tryFeedingAnimals(animal, isAdult);
-                    this.animal.getPersistentData().putInt(COOLDOWN_TAG, 600);
-                    this.nextStartTick = this.nextStartTick(this.mob);
-                    this.stop();
-                }
-            }
+        if (this.isReachedTarget() && this.animal.level().getBlockEntity(this.blockPos) instanceof FeedingTroughBlockEntity trough) {
+            boolean isAdult = !this.animal.isBaby();
+            if (isAdult && this.animal.isInLove()) return;
+            trough.tryFeedingAnimals(this.animal, isAdult);
+            this.animal.getPersistentData().putInt(COOLDOWN_TAG, 600);
+            this.nextStartTick = this.nextStartTick(this.mob);
+            this.stop();
         }
     }
 
@@ -62,20 +54,8 @@ public class MoveToFeedingTroughGoal extends MoveToBlockGoal {
         }
 
         BlockEntity be = levelReader.getBlockEntity(pos);
-        if (be instanceof FeedingTroughBlockEntity) {
-            Level level = be.getLevel();
-            if (level != null) {
-                IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);
-
-                if (handler != null) {
-                    for (int i = 0; i < handler.getSlots(); i++) {
-                        ItemStack stack = handler.getStackInSlot(i);
-                        if (!stack.isEmpty() && this.animal.isFood(stack)) {
-                            return true;
-                        }
-                    }
-                }
-            }
+        if (be instanceof FeedingTroughBlockEntity trough) {
+            return trough.isFood(this.animal);
         }
         return false;
     }

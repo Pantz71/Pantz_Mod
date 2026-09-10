@@ -7,6 +7,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -30,6 +33,7 @@ public class SpikeBlockEntity extends BlockEntity {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, SpikeBlockEntity spike) {
+        if (!level.isClientSide()) return;
         RandomSource random = level.getRandom();
 
         if (!state.getValue(SpikeBlock.POWERED)) return;
@@ -123,6 +127,10 @@ public class SpikeBlockEntity extends BlockEntity {
         }
     }
 
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {

@@ -196,29 +196,27 @@ public class PMEvents {
 
     }
 
+    // TODO: fix
     @SubscribeEvent
     public static void onProjectileImpact(ProjectileImpactEvent event) {
         if (!(event.getProjectile() instanceof ThrownPotion potion)) return;
 
         Level level = potion.level();
+        if (level.isClientSide()) return;
+
         ItemStack stack = potion.getItem();
 
         if (!(stack.getItem() instanceof SplashPotionItem) && !(stack.getItem() instanceof LingeringPotionItem)) return;
 
-        Vec3 impactPos = potion.position();
-        BlockPos center = BlockPos.containing(impactPos);
+        PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+        if (contents == null || !contents.hasEffects()) return;
+
+        BlockPos center = potion.blockPosition();
 
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
-            BlockEntity be = level.getBlockEntity(pos);
+            if (!(level.getBlockEntity(pos) instanceof SpikeBlockEntity spike)) continue;
 
-            if (!(be instanceof SpikeBlockEntity spike)) return;
-            PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-            List<MobEffectInstance> effects = new ArrayList<>();
-
-            if (contents == null) return;
-            contents.getAllEffects().forEach(effects::add);
-
-            for (MobEffectInstance effect : effects) {
+            for (MobEffectInstance effect : contents.getAllEffects()) {
                 spike.addOrUpgradeEffect(new MobEffectInstance(effect));
             }
 

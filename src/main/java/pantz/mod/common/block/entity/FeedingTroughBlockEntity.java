@@ -68,7 +68,7 @@ public class FeedingTroughBlockEntity extends RandomizableContainerBlockEntity {
             stack.shrink(1);
             this.setChanged();
 
-            if (this.level == null && this.level.isClientSide()) continue;
+            if (this.level == null || this.level.isClientSide()) continue;
             this.level.broadcastEntityEvent(animal, (byte) 18);
             animal.playSound(SoundEvents.GENERIC_EAT);
 
@@ -83,6 +83,16 @@ public class FeedingTroughBlockEntity extends RandomizableContainerBlockEntity {
             this.updateLayers();
             break;
         }
+    }
+
+    public boolean isFood(Animal animal) {
+        this.unpackLootTable(null);
+        for (ItemStack stack : this.items) {
+            if (!stack.isEmpty() && animal.isFood(stack)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void drops() {
