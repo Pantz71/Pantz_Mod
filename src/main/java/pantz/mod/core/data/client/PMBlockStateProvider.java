@@ -675,7 +675,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         getVariantBuilder(block.get()).forAllStates(state -> {
             int layer = state.getValue(FeedingTroughBlock.LAYERS);
 
-            ModelFile modelFile = models().getExistingFile(modLoc("block" + (layer == 0 ? name : name + layer)));
+            ModelFile modelFile = models().getExistingFile(modLoc("block/" + (layer == 0 ? name : name + layer)));
             return ConfiguredModel.builder().modelFile(modelFile).build();
         });
         blockItem(block.get());
