@@ -17,7 +17,7 @@ public class PMBlockSubRegistryHelper extends BlockSubRegistryHelper {
 
     public <B extends Block> DeferredBlock<B> createCustomRarityBlock(String name, Rarity rarity, Supplier<? extends B> supplier) {
         DeferredBlock<B> block = this.deferredRegister.register(name, supplier);
-        this.itemRegister.register(name, () -> new BlockItem(block.get(), new Item.Properties().fireResistant().rarity(rarity)));
+        this.itemRegister.register(name, () -> new BlockItem(block.get(), new Item.Properties().rarity(rarity)));
         return block;
     }
 
