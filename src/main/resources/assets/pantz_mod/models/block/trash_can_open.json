@@ -2,7 +2,7 @@
 	"parent": "minecraft:block/block",
 	"texture_size": [32, 32],
 	"textures": {
-		"particle": "pantz_mod:block/trash_can",
+		"particle": "pantz_mod:block/steel_block",
 		"base": "pantz_mod:block/trash_can"
 	},
 	"elements": [
