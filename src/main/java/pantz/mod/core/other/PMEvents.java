@@ -8,7 +8,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -27,7 +26,7 @@ import net.minecraft.world.item.LingeringPotionItem;
 import net.minecraft.world.item.SplashPotionItem;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -53,6 +52,7 @@ import pantz.mod.common.entity.ai.goal.MoveToFeedingTroughGoal;
 import pantz.mod.common.item.AreaDiggerItem;
 import pantz.mod.common.item.EntityFilterItem;
 import pantz.mod.common.utils.*;
+import pantz.mod.core.PMConfig;
 import pantz.mod.core.other.PMDataMaps.CarpetColor;
 import pantz.mod.common.world.WardenWorldData;
 import pantz.mod.core.PantzMod;
@@ -60,7 +60,6 @@ import pantz.mod.core.registry.PMAttributes;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 import pantz.mod.core.registry.PMSoundEvents;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -116,35 +115,19 @@ public class PMEvents {
     }
 
     @SubscribeEvent
-    public static void onLivingDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof Warden)) return;
-        if (!(event.getSource().getEntity() instanceof Player player)) return;
-
-        Level level = player.level();
-        if (level.isClientSide()) return;
-
-        WardenWorldData data = WardenWorldData.get(level);
-        data.addPlayer(player.getUUID());
-    }
-
-    @SubscribeEvent
     public static void onEntityInteract(EntityInteract event) {
         Player player = event.getEntity();
         Level level = player.level();
         ItemStack stack = player.getItemInHand(event.getHand());
+        Entity entity = event.getEntity();
+        InteractionHand hand = event.getHand();
 
-        if (!(stack.getItem() instanceof EntityFilterItem filterItem)) return;
-        if (level.isClientSide()) return;
+        if (stack.getItem() instanceof EntityFilterItem filterItem) {
+            if (!isMobAdded(entity, level, stack, player, hand, filterItem)) return;
 
-        Entity target = event.getTarget();
-        if (!(target instanceof LivingEntity) || !filterItem.addMobToStack(stack, target.getType())) return;
-
-        player.swing(event.getHand(), true);
-        player.displayClientMessage(Component.translatable("message.pantz_mod.entity.added", target.getType().getDescription()), true);
-
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.SUCCESS);
-
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+        }
     }
 
     @SubscribeEvent
@@ -167,60 +150,52 @@ public class PMEvents {
     @SubscribeEvent
     public static void onLivingHurt(LivingIncomingDamageEvent event) {
         Entity sourceEntity = event.getSource().getDirectEntity();
-        if (!(sourceEntity instanceof Projectile projectile)) return;
-        Entity owner = projectile.getOwner();
 
-        if (!(owner instanceof LivingEntity shooter)) return;
-        AttributeInstance attribute = shooter.getAttribute(PMAttributes.PROJECTILE_BONUS_DAMAGE);
+        event.setAmount(Math.max(0.5F, calculateProjectileDamage(sourceEntity, event.getAmount())));
+    }
 
-        if (attribute == null) return;
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof Warden)) return;
+        if (!(event.getSource().getEntity() instanceof Player player)) return;
 
-        double value = attribute.getValue();
-        float baseAmount = event.getAmount();
-        float modifier;
+        Level level = player.level();
+        if (level.isClientSide()) return;
 
-        Vec3 launchVelocity = projectile.getDeltaMovement().subtract(shooter.getDeltaMovement());
-        double speed = launchVelocity.length();
-        double motionFactor = Math.min(1.0D, speed / 3.0D);
+        WardenWorldData data = WardenWorldData.get(level);
+        data.addPlayer(player.getUUID());
+    }
 
-        if (projectile instanceof AbstractArrow arrow) {
-            modifier = value >= 0.0D ? (float) (value * motionFactor) : (float) (value * (1.0D - motionFactor));
-            if (arrow.isCritArrow()) modifier *= 1.5F;
-        } else {
-            modifier = (float) (value * Math.min(1.0D, speed / 1.5D));
+    @SubscribeEvent
+    public static void onProjectileImpact(ProjectileImpactEvent event) {
+        onThrownPotionHit(event.getProjectile());
+    }
+
+    @SubscribeEvent
+    public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (event.isCanceled()) return;
+
+        Player player = event.getPlayer();
+        ItemStack stack = player.getMainHandItem();LevelAccessor level = event.getLevel();
+        BlockPos pos = event.getPos();
+        BlockState state = event.getState();
+        InteractionHand hand = player.getUsedItemHand();
+
+        if (stack.getItem() instanceof AreaDiggerItem) {
+            event.setCanceled(areBlocksBroken(player, stack, hand, pos, state, level));
         }
-
-        float finalDamage = baseAmount + modifier;
-        event.setAmount(Math.max(0.5F, finalDamage));
-
 
     }
 
-    // TODO: fix
     @SubscribeEvent
-    public static void onProjectileImpact(ProjectileImpactEvent event) {
-        if (!(event.getProjectile() instanceof ThrownPotion potion)) return;
+    public static void onEnderpearlLands(EntityTeleportEvent.EnderPearl event) {
+        ThrownEnderpearl pearl = event.getPearlEntity();
+        ServerPlayer player = event.getPlayer();
+        ServerLevel level = player.serverLevel();
 
-        Level level = potion.level();
-        if (level.isClientSide()) return;
-
-        ItemStack stack = potion.getItem();
-
-        if (!(stack.getItem() instanceof SplashPotionItem) && !(stack.getItem() instanceof LingeringPotionItem)) return;
-
-        PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-        if (contents == null || !contents.hasEffects()) return;
-
-        BlockPos center = potion.blockPosition();
-
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
-            if (!(level.getBlockEntity(pos) instanceof SpikeBlockEntity spike)) continue;
-
-            for (MobEffectInstance effect : contents.getAllEffects()) {
-                spike.addOrUpgradeEffect(new MobEffectInstance(effect));
-            }
-
-            spike.setChanged();
+        boolean teleported = EnderporterUtils.redirectTeleport(pearl, level, player);
+        if (teleported) {
+            event.setCanceled(true);
         }
     }
 
@@ -253,10 +228,7 @@ public class PMEvents {
             level.playSound(null, pos, PMSoundEvents.KEY_SET.get(), SoundSource.BLOCKS);
             player.swing(hand);
             cancel(event);
-            return;
-        }
-
-        if (!storedKey.isEmpty() && stack.is(storedKey.getItem()) && owner != null) {
+        } else if (!storedKey.isEmpty() && stack.is(storedKey.getItem()) && owner != null) {
             if (!owner.equals(playerId)) {
                 player.displayClientMessage(Component.translatable("message.pantz_mod.ownership"), true);
             } else {
@@ -286,9 +258,11 @@ public class PMEvents {
 
         if (stack.isEmpty() && player.isShiftKeyDown() && pedestal.hasCarpet()) {
             ItemStack carpetStack = pedestal.getCarpetItem();
+
             if (!player.getInventory().add(carpetStack)) {
                 player.drop(carpetStack, false);
             }
+
             level.setBlockAndUpdate(pos, state.setValue(PedestalBlock.DECORATED, false));
             updateCarpet(event, level, pos, pedestal, null, player, ItemStack.EMPTY, stack, false);
         }
@@ -305,47 +279,96 @@ public class PMEvents {
         cancel(event);
     }
 
+    private static boolean isMobAdded(Entity entity, Level level, ItemStack stack, Player player, InteractionHand hand, EntityFilterItem filterItem) {
+        if (level.isClientSide()) return false;
+
+        if (entity instanceof LivingEntity && filterItem.addMobToStack(stack, entity.getType())) {
+            player.swing(hand, true);
+            player.displayClientMessage(Component.translatable("message.pantz_mod.entity.added", entity.getType().getDescription()), true);
+            return true;
+        }
+        return false;
+    }
+
+    // eating while watching youtube...planing something new with this...
+    private static float calculateProjectileDamage(Entity entity, float baseAmount) {
+        if (!(entity instanceof Projectile projectile)) return 0;
+        Entity owner = projectile.getOwner();
+
+        if (!(owner instanceof LivingEntity shooter)) return 0;
+        AttributeInstance attribute = shooter.getAttribute(PMAttributes.PROJECTILE_BONUS_DAMAGE);
+
+        if (attribute == null) return 0;
+        double value = attribute.getValue();
+
+        float modifier;
+        Vec3 launchVelocity = projectile.getDeltaMovement().subtract(shooter.getDeltaMovement());
+        double speed = launchVelocity.length();
+        double motionFactor = Math.min(1.0D, speed / 3.0D);
+
+        if (projectile instanceof AbstractArrow arrow) {
+            modifier = value >= 0.0D ? (float) (value * motionFactor) : (float) (value * (1.0D - motionFactor));
+            if (arrow.isCritArrow()) modifier *= 1.5F;
+        } else {
+            modifier = (float) (value * Math.min(1.0D, speed / 1.5D));
+        }
+
+        return baseAmount + modifier;
+    }
+
+    private static void onThrownPotionHit(Projectile projectile) {
+        if (!(projectile instanceof ThrownPotion potion)) return;
+
+        Level level = potion.level();
+        if (level.isClientSide()) return;
+
+        ItemStack stack = potion.getItem();
+        if (!(stack.getItem() instanceof SplashPotionItem) && !(stack.getItem() instanceof LingeringPotionItem)) return;
+
+        PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+        if (contents == null || !contents.hasEffects()) return;
+
+        BlockPos center = potion.blockPosition();
+
+        int distance = PMConfig.Common.COMMON.thrownPotionAffectedTippingRange.get();
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-distance, -distance, -distance), center.offset(distance, distance, distance))) {
+            if (!(level.getBlockEntity(pos) instanceof SpikeBlockEntity spike)) continue;
+
+            for (MobEffectInstance effect : contents.getAllEffects()) {
+                spike.addOrUpgradeEffect(new MobEffectInstance(effect));
+            }
+
+            spike.setChanged();
+        }
+    }
+
+    public static boolean areBlocksBroken(Player player, ItemStack stack, InteractionHand hand, BlockPos pos, BlockState state, LevelAccessor levelAccessor) {
+        if (!(levelAccessor instanceof ServerLevel level)) return false;
+
+        if (!stack.isCorrectToolForDrops(state)) {
+            return true;
+        }
+
+        List<BlockPos> blocks = AreaDiggerItem.mineArea(level, player, pos, 1);
+        for (BlockPos blockPos : blocks) {
+            BlockState blockState = level.getBlockState(blockPos);
+
+            if (blockPos.equals(pos)) continue;
+            if (blockState.isAir() || !stack.isCorrectToolForDrops(blockState)) continue;
+
+            level.destroyBlock(blockPos, !player.isCreative());
+        }
+
+        if (!player.isCreative()) {
+            stack.hurtAndBreak(3, player, LivingEntity.getSlotForHand(hand));
+        }
+
+        return false;
+    }
+
     private static void cancel(RightClickBlock event) {
         event.setCanceled(true);
         event.setUseBlock(TriState.FALSE);
         event.setUseItem(TriState.FALSE);
-    }
-
-    @SubscribeEvent
-    public static void onBlockBreak(BlockEvent.BreakEvent event) {
-        Player player = event.getPlayer();
-        ItemStack stack = player.getMainHandItem();
-        InteractionHand hand = player.getUsedItemHand();
-        if (!(stack.getItem() instanceof AreaDiggerItem)) return;
-        if (!(event.getLevel() instanceof ServerLevel level)) return;
-
-        if (!stack.isCorrectToolForDrops(event.getState())) {
-            event.setCanceled(true);
-            return;
-        }
-
-        List<BlockPos> blocks = AreaDiggerItem.mineArea(level, player, event.getPos(), 1);
-        for (BlockPos pos : blocks) {
-            BlockState state = level.getBlockState(pos);
-            if (pos.equals(event.getPos())) continue;
-            if (state.isAir() || !stack.isCorrectToolForDrops(state)) continue;
-            level.destroyBlock(pos, !player.isCreative());
-        }
-
-        if (player.isCreative()) return;
-        stack.hurtAndBreak(3, player, LivingEntity.getSlotForHand(hand));
-
-    }
-
-    @SubscribeEvent
-    public static void onEnderpearlLands(EntityTeleportEvent.EnderPearl event) {
-        ThrownEnderpearl pearl = event.getPearlEntity();
-        ServerPlayer player = event.getPlayer();
-        ServerLevel level = player.serverLevel();
-
-        boolean teleported = EnderporterUtils.redirectTeleport(pearl, level, player);
-        if (teleported) {
-            event.setCanceled(true);
-        }
     }
 }
