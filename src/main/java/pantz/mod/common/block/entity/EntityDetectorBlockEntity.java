@@ -137,8 +137,7 @@ public class EntityDetectorBlockEntity extends BlockEntity {
     }
 
     private boolean detectEntities(Level level, BlockPos center, boolean inverted) {
-        int range = Math.max(1, DETECTION_RANGE);
-        AABB box = new AABB(center).inflate(range / 2.0);
+        AABB box = new AABB(center).inflate(DETECTION_RANGE);
 
         List<Entity> entities = level.getEntities((Entity) null, box, entity -> {
             if (!(entity instanceof LivingEntity) || entity instanceof Player) return false;

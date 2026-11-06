@@ -30,52 +30,63 @@ public class EnderScannerBlockEntity extends BlockEntity {
     public static void tick(Level level, BlockPos pos, BlockState state, EnderScannerBlockEntity be) {
         int currentSignal = be.getPower(level, pos);
         int oldSignal = state.getValue(BlockStateProperties.POWER);
-        AABB box = new AABB(pos).inflate(PMConfig.Common.COMMON.enderScannerDetectionRange.get());
+        AABB area = new AABB(pos).inflate(PMConfig.Common.COMMON.enderScannerDetectionRange.get());
 
         if (currentSignal == oldSignal) return;
-        level.setBlock(pos, state.setValue(BlockStateProperties.POWER, currentSignal), 3);
+        level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.POWER, currentSignal));
         level.updateNeighborsAt(pos, state.getBlock());
 
         if (currentSignal != 15) return;
-        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, box)) {
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, area)) {
             PMCriteriaTriggers.LOOK_AT_SCANNER.get().trigger(player);
         }
     }
 
     public int getPower(Level level, BlockPos pos) {
-        AABB box = new AABB(pos).inflate(0.01);
+        AABB area = new AABB(pos).inflate(0.01);
         int distance = PMConfig.Common.COMMON.enderScannerDetectionRange.get();
-        List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box.inflate(distance));
 
+        List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, area.inflate(distance));
         if (entities.isEmpty()) return 0;
-        double precision = 0.0;
+
+        double maxPrecision = 0.0;
         Vec3 blockCenter = Vec3.atCenterOf(pos);
 
         for (LivingEntity entity : entities) {
-            boolean isImmune = Streams.stream(entity.getArmorSlots()).filter(Objects::nonNull).anyMatch(armor -> armor.is(PMItemTags.ENDER_SCANNER_IMMUNITIES));
 
-            if (entity.getType().is(PMEntityTypeTags.ENDER_SCANNER_IMMUNE_TYPES)) continue;
-            if (isImmune) continue;
+            if (isEntityImmune(entity)) continue;
+            double precision = calculatePrecision(entity, area, blockCenter, distance);
+            maxPrecision = Math.max(maxPrecision, precision);
 
-            Vec3 eyePos = entity.getEyePosition(1.0f);
-            Vec3 lookAngle = entity.getLookAngle();
-            Vec3 endPoint = eyePos.add(lookAngle.scale(distance));
-            Optional<Vec3> hitOptional = box.clip(eyePos, endPoint);
-
-            if (hitOptional.isEmpty()) continue;
-
-            Vec3 hit = hitOptional.get().subtract(blockCenter);
-            Direction hitFace = Direction.getNearest(hit.x, hit.y, hit.z);
-            Vec3 center = blockCenter.add(Vec3.atLowerCornerOf(hitFace.getNormal()).scale(0.5));
-
-            double faceDistance = center.distanceTo(hitOptional.get());
-            double maxDist = 0.65;
-            double currentPrecision = (faceDistance <= 0.05d) ? 1.0 : Math.pow(Mth.clamp(1.0 - (faceDistance / maxDist), 0.0, 1.0), 1.2);
-            precision = Math.max(precision, Mth.clamp(currentPrecision, 0.0, 1.0));
-
-            if (precision >= 1.0) break;
+            if (maxPrecision >= 1.0) break;
         }
 
-        return precision > 0.05 ? Mth.clamp(Math.round((float)(precision * 15)), 0, 15) : 0;
+        return maxPrecision > 0.05 ? Mth.clamp(Math.round((float)(maxPrecision * 15)), 0, 15) : 0;
+    }
+
+    private boolean isEntityImmune(LivingEntity entity) {
+        boolean hasArmor = Streams.stream(entity.getArmorSlots())
+                .filter(Objects::nonNull)
+                .anyMatch(armor -> armor.is(PMItemTags.ENDER_SCANNER_IMMUNITIES));
+
+        return entity.getType().is(PMEntityTypeTags.ENDER_SCANNER_IMMUNE_TYPES) || hasArmor;
+    }
+
+    private double calculatePrecision(LivingEntity entity, AABB area, Vec3 blockCenter, int distance) {
+        Vec3 eyePos = entity.getEyePosition(1.0f);
+        Vec3 lookAngle = entity.getLookAngle();
+        Vec3 endPoint = eyePos.add(lookAngle.scale(distance));
+        Optional<Vec3> hitOptional = area.clip(eyePos, endPoint);
+
+        if (hitOptional.isEmpty()) return 0;
+
+        Vec3 hit = hitOptional.get().subtract(blockCenter);
+        Direction hitFace = Direction.getNearest(hit.x, hit.y, hit.z);
+        Vec3 center = blockCenter.add(Vec3.atLowerCornerOf(hitFace.getNormal()).scale(0.5));
+
+        double faceDistance = center.distanceTo(hitOptional.get());
+        double maxDistance = 0.65;
+        double currentPrecision = (faceDistance <= 0.05d) ? 1.0 : Math.pow(Mth.clamp(1.0 - (faceDistance / maxDistance), 0.0, 1.0), 1.2);
+        return Mth.clamp(currentPrecision, 0.0, 1.0);
     }
 }
