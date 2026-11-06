@@ -30,7 +30,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -38,9 +37,6 @@ import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.entity.SpikeBlockEntity;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 import pantz.mod.core.registry.datapack.PMDamageTypes;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class SpikeBlock extends BaseEntityBlock {
     private static final MapCodec<SpikeBlock> CODEC = simpleCodec(SpikeBlock::new);
@@ -126,10 +122,6 @@ public class SpikeBlock extends BaseEntityBlock {
         BlockPos blockPos = pos.below();
         BlockState blockState = level.getBlockState(blockPos);
         return blockState.isFaceSturdy(level, blockPos, Direction.UP, SupportType.RIGID);
-    }
-
-    protected boolean canSurviveOn(LevelReader level, BlockPos pos, BlockState state) {
-        return state.isFaceSturdy(level, pos, Direction.UP, SupportType.RIGID);
     }
 
     @Override
