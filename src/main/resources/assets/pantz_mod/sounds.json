@@ -64,13 +64,19 @@
     "sounds": [
       {
         "name": "pantz_mod:block/safe/open1",
-        "pitch": 0.85
+        "volume": 0.4,
+        "pitch": 0.9
       },
       {
         "name": "pantz_mod:block/safe/open2",
-        "pitch": 1.1
+        "volume": 0.4,
+        "pitch": 0.9
       },
-      "pantz_mod:block/safe/open3"
+      {
+        "name": "pantz_mod:block/safe/open3",
+        "volume": 0.4,
+        "pitch": 0.9
+      }
     ],
     "subtitle": "subtitles.pantz_mod.safe.open"
   },
@@ -78,10 +84,19 @@
     "sounds": [
       {
         "name": "pantz_mod:block/safe/close1",
-        "pitch": 0.85
+        "volume": 0.4,
+        "pitch": 0.9
       },
-      "pantz_mod:block/safe/close2",
-      "pantz_mod:block/safe/close3"
+      {
+        "name": "pantz_mod:block/safe/close2",
+        "volume": 0.4,
+        "pitch": 0.9
+      },
+      {
+        "name": "pantz_mod:block/safe/close3",
+        "volume": 0.4,
+        "pitch": 0.9
+      }
     ],
     "subtitle": "subtitles.pantz_mod.safe.close"
   },
@@ -342,27 +357,27 @@
     "sounds": [
       {
         "name": "pantz_mod:block/steel_lantern/place1",
-        "pitch": 1.1
+        "volume": 0.85
       },
       {
         "name": "pantz_mod:block/steel_lantern/place2",
-        "pitch": 1.1
+        "volume": 0.85
       },
       {
         "name": "pantz_mod:block/steel_lantern/place3",
-        "pitch": 1.1
+        "volume": 0.85
       },
       {
         "name": "pantz_mod:block/steel_lantern/place4",
-        "pitch": 1.1
+        "volume": 0.85
       },
       {
         "name": "pantz_mod:block/steel_lantern/place5",
-        "pitch": 1.1
+        "volume": 0.85
       },
       {
         "name": "pantz_mod:block/steel_lantern/place6",
-        "pitch": 1.1
+        "volume": 0.85
       }
     ],
     "subtitle": "subtitles.block.generic.place"
