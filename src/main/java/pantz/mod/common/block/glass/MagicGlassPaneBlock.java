@@ -26,6 +26,11 @@ public class MagicGlassPaneBlock extends IronBarsBlock implements ICollidableBlo
     }
 
     @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return isAllowedToPass(context) ? Shapes.empty() : super.getShape(state, level, pos, context);
+    }
+
+    @Override
     public boolean propagatesSkylightDown(BlockState pState, BlockGetter pReader, BlockPos pPos) {
         return true;
     }

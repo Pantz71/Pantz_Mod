@@ -24,4 +24,8 @@ public class MagicGlassBlock extends TransparentBlock implements ICollidableBloc
         return isAllowedToPass(context) ? Shapes.empty() : Shapes.block();
     }
 
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return isAllowedToPass(context) ? Shapes.empty() : super.getShape(state, level, pos, context);
+    }
 }
