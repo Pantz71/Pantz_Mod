@@ -49,6 +49,7 @@ import pantz.mod.common.block.DoubleOrnamentBlock;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.PMLootContextParamSets;
 import pantz.mod.core.other.PMLootTables;
+import pantz.mod.core.registry.PMBlocks;
 import pantz.mod.core.registry.PMItems;
 import pantz.mod.core.registry.PMMobEffects;
 
@@ -75,7 +76,7 @@ public class PMLootTableProvider extends LootTableProvider {
     }
 
     private static class PMBlockLoot extends BlockLootSubProvider {
-        private static final Set<Item> EXPLOSION_RESISTANT = Stream.of(Blocks.DRAGON_EGG, Blocks.BEACON, Blocks.CONDUIT, Blocks.SKELETON_SKULL, Blocks.WITHER_SKELETON_SKULL, Blocks.PLAYER_HEAD, Blocks.ZOMBIE_HEAD, Blocks.CREEPER_HEAD, Blocks.DRAGON_HEAD, Blocks.PIGLIN_HEAD, Blocks.SHULKER_BOX, Blocks.BLACK_SHULKER_BOX, Blocks.BLUE_SHULKER_BOX, Blocks.BROWN_SHULKER_BOX, Blocks.CYAN_SHULKER_BOX, Blocks.GRAY_SHULKER_BOX, Blocks.GREEN_SHULKER_BOX, Blocks.LIGHT_BLUE_SHULKER_BOX, Blocks.LIGHT_GRAY_SHULKER_BOX, Blocks.LIME_SHULKER_BOX, Blocks.MAGENTA_SHULKER_BOX, Blocks.ORANGE_SHULKER_BOX, Blocks.PINK_SHULKER_BOX, Blocks.PURPLE_SHULKER_BOX, Blocks.RED_SHULKER_BOX, Blocks.WHITE_SHULKER_BOX, Blocks.YELLOW_SHULKER_BOX).map(ItemLike::asItem).collect(Collectors.toSet());
+        private static final Set<Item> EXPLOSION_RESISTANT = Stream.of(Blocks.DRAGON_EGG, Blocks.BEACON, Blocks.CONDUIT, Blocks.SKELETON_SKULL, Blocks.WITHER_SKELETON_SKULL, Blocks.PLAYER_HEAD, Blocks.ZOMBIE_HEAD, Blocks.CREEPER_HEAD, Blocks.DRAGON_HEAD, Blocks.PIGLIN_HEAD, Blocks.SHULKER_BOX, Blocks.BLACK_SHULKER_BOX, Blocks.BLUE_SHULKER_BOX, Blocks.BROWN_SHULKER_BOX, Blocks.CYAN_SHULKER_BOX, Blocks.GRAY_SHULKER_BOX, Blocks.GREEN_SHULKER_BOX, Blocks.LIGHT_BLUE_SHULKER_BOX, Blocks.LIGHT_GRAY_SHULKER_BOX, Blocks.LIME_SHULKER_BOX, Blocks.MAGENTA_SHULKER_BOX, Blocks.ORANGE_SHULKER_BOX, Blocks.PINK_SHULKER_BOX, Blocks.PURPLE_SHULKER_BOX, Blocks.RED_SHULKER_BOX, Blocks.WHITE_SHULKER_BOX, Blocks.YELLOW_SHULKER_BOX, SAFE).map(ItemLike::asItem).collect(Collectors.toSet());
 
         protected PMBlockLoot(HolderLookup.Provider registries) {
             super(EXPLOSION_RESISTANT, FeatureFlags.REGISTRY.allFlags(), registries);
@@ -104,7 +105,7 @@ public class PMLootTableProvider extends LootTableProvider {
                     CHORUS_GLASS, CHORUS_GLASS_PANE, SOUL_GLASS, SOUL_GLASS_PANE, ECHO_GLASS, ECHO_GLASS_PANE,
                     RED_PAPER_LANTERN, ORANGE_PAPER_LANTERN, YELLOW_PAPER_LANTERN, LIME_PAPER_LANTERN, GREEN_PAPER_LANTERN, BLUE_PAPER_LANTERN, CYAN_PAPER_LANTERN,
                     LIGHT_BLUE_PAPER_LANTERN, PURPLE_PAPER_LANTERN, MAGENTA_PAPER_LANTERN, PINK_PAPER_LANTERN, BROWN_PAPER_LANTERN, BLACK_PAPER_LANTERN, GRAY_PAPER_LANTERN, LIGHT_GRAY_PAPER_LANTERN, WHITE_PAPER_LANTERN,
-                    LOCK, UNIVERSAL_LOCK, SAFE, SPIKE, SPRINKLER,
+                    LOCK, UNIVERSAL_LOCK, SPIKE, SPRINKLER,
                     LEATHER_BLOCK, RABBIT_HIDE_BLOCK, PHANTOM_MEMBRANE_BLOCK, SUGAR_CANE_BLOCK, SUGAR_BLOCK, FEATHER_BLOCK, FIERY_LAMP, FEEDING_TROUGH
             }) {
                 this.dropSelf(block.get());
@@ -138,6 +139,7 @@ public class PMLootTableProvider extends LootTableProvider {
                 this.add(block.get(), this.createSinglePropConditionTable(block.get(), DoubleOrnamentBlock.HALF, DoubleBlockHalf.LOWER));
             }
 
+            this.add(SAFE.get(), this::createShulkerBoxDrop);
             this.add(STEEL_INGOT.get(), this::createIngotDrops);
 
             this.add(SULFUR_ORE.get(), this.createSulfurOreDrop(SULFUR_ORE.get(), PMItems.SULFUR_CRYSTAL.get(), 3, 7));
