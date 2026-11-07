@@ -51,7 +51,7 @@ public class PMClientCompat {
 
         for (DeferredBlock<?> block : new DeferredBlock[]{
                 ITEM_STAND, GLOW_ITEM_STAND,
-                CHORUS_GLASS, CHORUS_GLASS_PANE, SOUL_GLASS, SOUL_GLASS_PANE
+                CHORUS_GLASS, CHORUS_GLASS_PANE, SOUL_GLASS, SOUL_GLASS_PANE, ECHO_GLASS, ECHO_GLASS_PANE
         }) {
             ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutoutMipped());
         }
