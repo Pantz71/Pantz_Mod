@@ -83,35 +83,6 @@ public class FluidDropParticle extends DripParticle {
         return ParticleUtils.BLOCK_ATLAS_RENDER_TYPE;
     }
 
-    public static class FluidHangParticle extends FluidDropParticle {
-        private final TextureAtlasSprite sprite;
-        private final int tintColor;
-
-        public FluidHangParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, Fluid fluid, TextureAtlasSprite sprite, int tintColor) {
-            super(level, x, y, z, xSpeed, ySpeed, zSpeed, fluid, sprite, tintColor);
-            this.sprite = sprite;
-            this.tintColor = tintColor;
-
-            this.gravity *= 0.02F;
-            this.lifetime = 40;
-        }
-
-        @Override
-        protected void preMoveUpdate() {
-            if (this.lifetime-- <= 0) {
-                this.remove();
-                Minecraft.getInstance().particleEngine.add(new FluidFallParticle(this.level, this.x, this.y, this.z, this.xd, this.yd, this.zd, this.getType(), this.sprite, this.tintColor));
-            }
-        }
-
-        @Override
-        protected void postMoveUpdate() {
-            this.xd *= 0.02;
-            this.yd *= 0.02;
-            this.zd *= 0.02;
-        }
-    }
-
     public static class FluidFallParticle extends FluidDropParticle {
         public FluidFallParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, Fluid fluid, TextureAtlasSprite sprite, int tintColor) {
             super(level, x, y, z, xSpeed, ySpeed, zSpeed, fluid, sprite, tintColor);

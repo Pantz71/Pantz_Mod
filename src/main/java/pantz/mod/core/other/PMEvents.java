@@ -52,6 +52,8 @@ import pantz.mod.common.entity.ai.goal.MoveToFeedingTroughGoal;
 import pantz.mod.common.item.AreaDiggerItem;
 import pantz.mod.common.item.EntityFilterItem;
 import pantz.mod.common.utils.*;
+import pantz.mod.common.utils.lockable.ILockable;
+import pantz.mod.common.utils.lockable.ILockableBlock;
 import pantz.mod.core.PMConfig;
 import pantz.mod.core.other.PMDataMaps.CarpetColor;
 import pantz.mod.common.world.WardenWorldData;

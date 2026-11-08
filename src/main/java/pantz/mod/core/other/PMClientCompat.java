@@ -11,7 +11,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import pantz.mod.common.utils.FilterMode;
+import pantz.mod.common.utils.enums.FilterMode;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.registry.PMBlocks;
 import pantz.mod.core.registry.PMDataComponents;

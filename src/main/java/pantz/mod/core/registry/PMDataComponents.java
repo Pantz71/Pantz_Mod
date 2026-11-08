@@ -7,7 +7,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import pantz.mod.common.utils.FilterMode;
+import pantz.mod.common.utils.enums.FilterMode;
 import pantz.mod.core.PantzMod;
 
 import java.util.List;

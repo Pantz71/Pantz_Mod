@@ -14,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import pantz.mod.common.block.*;
 import pantz.mod.common.block.glass.*;
 import pantz.mod.common.utils.CompatHelper;
-import pantz.mod.common.utils.LogicGateRegistry;
+import pantz.mod.common.utils.logic_gate.LogicGateRegistry;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.PMConstant;
 import pantz.mod.core.other.PMProperties;

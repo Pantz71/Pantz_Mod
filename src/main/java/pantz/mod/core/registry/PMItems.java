@@ -9,7 +9,7 @@ import net.minecraft.world.item.*;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import pantz.mod.common.item.*;
-import pantz.mod.common.utils.DynamiteType;
+import pantz.mod.common.utils.enums.DynamiteType;
 import pantz.mod.core.PMConfig;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.PMTiers.*;
