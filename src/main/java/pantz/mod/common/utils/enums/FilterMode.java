@@ -1,4 +1,4 @@
-package pantz.mod.common.utils;
+package pantz.mod.common.utils.enums;
 
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;

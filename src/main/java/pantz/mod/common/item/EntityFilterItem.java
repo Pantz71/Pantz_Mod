@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.HitResult;
 import pantz.mod.common.block.entity.EntityDetectorBlockEntity;
-import pantz.mod.common.utils.FilterMode;
+import pantz.mod.common.utils.enums.FilterMode;
 import pantz.mod.core.PMConfig;
 import pantz.mod.core.registry.PMDataComponents;
 

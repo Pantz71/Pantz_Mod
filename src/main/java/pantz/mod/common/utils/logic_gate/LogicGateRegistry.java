@@ -1,4 +1,4 @@
-package pantz.mod.common.utils;
+package pantz.mod.common.utils.logic_gate;
 
 import net.minecraft.util.StringRepresentable;
 

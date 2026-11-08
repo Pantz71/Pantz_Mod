@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ShulkerBoxMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -23,8 +24,9 @@ import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
+import pantz.mod.common.block.SafeBlock;
 import pantz.mod.common.block.TrashCanBlock;
-import pantz.mod.common.utils.ILockable;
+import pantz.mod.common.utils.lockable.ILockable;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 import pantz.mod.core.registry.PMSoundEvents;
 
@@ -70,7 +72,7 @@ public class SafeBlockEntity extends RandomizableContainerBlockEntity implements
 
     private void setOpen(boolean open) {
         if (this.level != null && getBlockState().getValue(TrashCanBlock.OPEN) != open) {
-            level.setBlock(this.worldPosition, getBlockState().setValue(TrashCanBlock.OPEN, open), 3);
+            level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(SafeBlock.OPEN, open));
         }
     }
 
@@ -152,7 +154,7 @@ public class SafeBlockEntity extends RandomizableContainerBlockEntity implements
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inv) {
-        return ChestMenu.threeRows(id, inv, this);
+        return new ShulkerBoxMenu(id, inv);
     }
 
     @Override

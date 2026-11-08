@@ -1,4 +1,4 @@
-package pantz.mod.common.utils;
+package pantz.mod.common.utils.enums;
 
 import net.minecraft.world.item.Item;
 import pantz.mod.core.registry.PMItems;

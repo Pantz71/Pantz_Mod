@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import pantz.mod.common.utils.LogicGateRegistry;
+import pantz.mod.common.utils.logic_gate.LogicGateRegistry;
 import pantz.mod.common.utils.PMBlockStateProperties;
 
 public class AdvancedLogicGateBlock extends LogicGateBlock {

@@ -9,7 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import pantz.mod.common.entity.projectile.Dynamite;
-import pantz.mod.common.utils.DynamiteType;
+import pantz.mod.common.utils.enums.DynamiteType;
 import pantz.mod.core.other.PMCriteriaTriggers;
 
 public class DynamiteItem extends Item {

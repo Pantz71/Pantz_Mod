@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.entity.SafeBlockEntity;
-import pantz.mod.common.utils.ILockableBlock;
+import pantz.mod.common.utils.lockable.ILockableBlock;
 import pantz.mod.core.other.tags.PMItemTags;
 
 public class SafeBlock extends BaseEntityBlock implements ILockableBlock {
@@ -50,7 +50,7 @@ public class SafeBlock extends BaseEntityBlock implements ILockableBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getNearestLookingDirection());
+        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection());
     }
 
     @Override

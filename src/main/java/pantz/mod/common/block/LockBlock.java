@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.entity.LockBlockEntity;
-import pantz.mod.common.utils.ILockableBlock;
+import pantz.mod.common.utils.lockable.ILockableBlock;
 import pantz.mod.core.other.tags.PMItemTags;
 import pantz.mod.core.registry.PMSoundEvents;
 

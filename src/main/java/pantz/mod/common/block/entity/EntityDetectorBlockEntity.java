@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.EntityDetectorBlock;
-import pantz.mod.common.utils.FilterMode;
+import pantz.mod.common.utils.enums.FilterMode;
 import pantz.mod.core.PMConfig;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 

@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import pantz.mod.common.utils.ILockable;
+import pantz.mod.common.utils.lockable.ILockable;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 
 import java.util.UUID;

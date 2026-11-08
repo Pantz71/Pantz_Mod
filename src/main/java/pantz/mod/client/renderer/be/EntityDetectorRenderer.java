@@ -13,7 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import pantz.mod.common.block.entity.EntityDetectorBlockEntity;
-import pantz.mod.common.utils.FilterMode;
+import pantz.mod.common.utils.enums.FilterMode;
 import pantz.mod.common.utils.TintedVertexConsumer;
 
 import java.util.HashMap;

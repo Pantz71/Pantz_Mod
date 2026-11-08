@@ -1,4 +1,4 @@
-package pantz.mod.common.utils;
+package pantz.mod.common.utils.lockable;
 
 import net.minecraft.world.item.ItemStack;
 
