@@ -360,11 +360,11 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
                 .save(output);
 
         ShapedRecipeBuilder.shaped(TRANSPORTATION, ENDERPORTER.get())
-                .define('#', PMItemTags.INGOTS_STEEL).define('/', Items.ECHO_SHARD)
+                .define('#', Tags.Items.END_STONES).define('/', Tags.Items.ENDER_PEARLS)
                 .pattern("###")
                 .pattern("///")
                 .pattern("###")
-                .unlockedBy(getHasName(Items.ECHO_SHARD), has(Items.ECHO_SHARD))
+                .unlockedBy(getHasName(Items.ENDER_PEARL), has(Tags.Items.ENDER_PEARLS))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(DECORATIONS, ROPE_LADDER.get())
@@ -415,11 +415,13 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
                 .save(output);
 
         ShapedRecipeBuilder.shaped(DECORATIONS, SAFE.get())
-                .define('I', PMItemTags.INGOTS_STEEL).define('O', Tags.Items.OBSIDIANS)
-                .pattern("III")
-                .pattern("O O")
-                .pattern("III")
-                .unlockedBy(getHasName(PMItems.STEEL_INGOT.get()), has(PMItemTags.INGOTS_STEEL))
+                .define('I', Tags.Items.INGOTS_NETHERITE).define('O', Tags.Items.OBSIDIANS_NORMAL)
+                .define('S', Tags.Items.SHULKER_BOXES)
+                .pattern("OOO")
+                .pattern("OSI")
+                .pattern("OOO")
+                .unlockedBy(getHasName(Blocks.OBSIDIAN), has(Tags.Items.OBSIDIANS))
+                .unlockedBy(getHasName(Blocks.SHULKER_BOX), has(Tags.Items.SHULKER_BOXES))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(DECORATIONS, SPRINKLER.get())

@@ -2,6 +2,6 @@
   "parent": "pantz_mod:block/template_enderporter",
   "textures": {
     "side": "pantz_mod:block/enderporter_side0",
-    "top": "pantz_mod:block/enderporter_top"
+    "top": "pantz_mod:block/enderporter_top_off"
   }
 }

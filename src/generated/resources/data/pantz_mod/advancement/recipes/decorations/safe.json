@@ -1,11 +1,21 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_steel_ingot": {
+    "has_obsidian": {
       "conditions": {
         "items": [
           {
-            "items": "#c:ingots/steel"
+            "items": "#c:obsidians"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_shulker_box": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:shulker_boxes"
           }
         ]
       },
@@ -21,7 +31,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_steel_ingot"
+      "has_obsidian",
+      "has_shulker_box"
     ]
   ],
   "rewards": {

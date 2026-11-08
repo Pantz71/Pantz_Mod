@@ -453,7 +453,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         String name = name(block.get());
         for (int charge = 0; charge <= 4; charge++) {
             String textureName = name + "_side" + charge;
-            String topTextureName = charge > 0 ? "_on" : "";
+            String topTextureName = charge > 0 ? "" : "_off";
             String modelName = charge == 0 ? name : name + charge;
             ResourceLocation texture = modLoc("block/" + textureName);
             ResourceLocation topTexture = modLoc("block/" + "enderporter_top" + topTextureName);

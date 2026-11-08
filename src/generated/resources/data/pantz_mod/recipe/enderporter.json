@@ -3,10 +3,10 @@
   "category": "misc",
   "key": {
     "#": {
-      "tag": "c:ingots/steel"
+      "tag": "c:end_stones"
     },
     "/": {
-      "item": "minecraft:echo_shard"
+      "tag": "c:ender_pearls"
     }
   },
   "pattern": [
