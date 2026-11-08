@@ -18,6 +18,7 @@ import pantz.mod.common.block.NotGateBlock;
 import pantz.mod.common.block.PaperLanternBlock;
 import pantz.mod.common.block.PedestalBlock;
 import pantz.mod.core.PantzMod;
+import pantz.mod.core.other.tags.PMBlockTags;
 
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
@@ -57,6 +58,7 @@ public class PMBlockTagsProvider extends BlockTagsProvider {
         this.tag(BlockTags.INSIDE_STEP_SOUND_BLOCKS).add(SMALL_SULFUR_BUD.get());
         this.tag(BlockTags.BEACON_BASE_BLOCKS).add(STEEL_BLOCK.get());
         this.tag(Tags.Blocks.CHAINS).add(STEEL_CHAIN.get());
+        this.tag(EXCAVATION_TOOLS_UNDIGGABLE).addTag(Tags.Blocks.ORES).addTag(Tags.Blocks.VILLAGER_JOB_SITES);
 
         this.tag(Tags.Blocks.STORAGE_BLOCKS).addTag(STORAGE_BLOCKS_STEEL).addTag(STORAGE_BLOCKS_SULFUR)
                 .addTag(STORAGE_BLOCKS_LEATHER).addTag(STORAGE_BLOCKS_RABBIT_HIDE).addTag(STORAGE_BLOCKS_PHANTOM_MEMBRANE)

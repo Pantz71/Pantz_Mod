@@ -58,6 +58,7 @@ import pantz.mod.core.PMConfig;
 import pantz.mod.core.other.PMDataMaps.CarpetColor;
 import pantz.mod.common.world.WardenWorldData;
 import pantz.mod.core.PantzMod;
+import pantz.mod.core.other.tags.PMBlockTags;
 import pantz.mod.core.registry.PMAttributes;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 import pantz.mod.core.registry.PMSoundEvents;
@@ -183,14 +184,14 @@ public class PMEvents {
         BlockState state = event.getState();
         InteractionHand hand = player.getUsedItemHand();
 
-        if (stack.getItem() instanceof AreaDiggerItem) {
-            event.setCanceled(areBlocksBroken(player, stack, hand, pos, state, level));
+        if (stack.getItem() instanceof AreaDiggerItem diggerItem) {
+            event.setCanceled(areBlocksBroken(player, stack, hand, pos, state, level, diggerItem.getAreaMultiplier()));
         }
 
     }
 
     @SubscribeEvent
-    public static void onEnderpearlLands(EntityTeleportEvent.EnderPearl event) {
+    public static void onEnderPearlLands(EntityTeleportEvent.EnderPearl event) {
         ThrownEnderpearl pearl = event.getPearlEntity();
         ServerPlayer player = event.getPlayer();
         ServerLevel level = player.serverLevel();
@@ -208,7 +209,7 @@ public class PMEvents {
         if (player.isShiftKeyDown() && itemStand.isGlass(stack) && !state.getValue(ItemStandBlock.GLASS) && !level.isClientSide()) {
             player.swing(hand);
             stack.consume(1, player);
-            level.setBlock(pos, state.setValue(ItemStandBlock.GLASS, true), 3);
+            level.setBlockAndUpdate(pos, state.setValue(ItemStandBlock.GLASS, true));
             level.playSound(null, pos, PMSoundEvents.ITEM_STAND_ENCASE.get(), SoundSource.BLOCKS);
             cancel(event);
         }
@@ -292,7 +293,7 @@ public class PMEvents {
         return false;
     }
 
-    // eating while watching youtube...planing something new with this...
+    // TODO: add unique projectile's base damage (eg., part of arrow's damage are determined by shooting weapon)
     private static float calculateProjectileDamage(Entity entity, float baseAmount) {
         if (!(entity instanceof Projectile projectile)) return 0;
         Entity owner = projectile.getOwner();
@@ -344,25 +345,25 @@ public class PMEvents {
         }
     }
 
-    public static boolean areBlocksBroken(Player player, ItemStack stack, InteractionHand hand, BlockPos pos, BlockState state, LevelAccessor levelAccessor) {
+    public static boolean areBlocksBroken(Player player, ItemStack stack, InteractionHand hand, BlockPos pos, BlockState state, LevelAccessor levelAccessor, int areaMultiplier) {
         if (!(levelAccessor instanceof ServerLevel level)) return false;
 
-        if (!stack.isCorrectToolForDrops(state)) {
-            return true;
-        }
+        if (!stack.isCorrectToolForDrops(state)) return true;
 
-        List<BlockPos> blocks = AreaDiggerItem.mineArea(level, player, pos, 1);
+        int range = PMConfig.Common.COMMON.dugAreaRange.get();
+        List<BlockPos> blocks = AreaDiggerItem.mineArea(level, stack, player, pos, range);
         for (BlockPos blockPos : blocks) {
             BlockState blockState = level.getBlockState(blockPos);
 
             if (blockPos.equals(pos)) continue;
+            if (blockState.is(PMBlockTags.EXCAVATION_TOOLS_UNDIGGABLE)) continue;
             if (blockState.isAir() || !stack.isCorrectToolForDrops(blockState)) continue;
 
             level.destroyBlock(blockPos, !player.isCreative());
         }
 
         if (!player.isCreative()) {
-            stack.hurtAndBreak(3, player, LivingEntity.getSlotForHand(hand));
+            stack.hurtAndBreak(2 * range * areaMultiplier + 1, player, LivingEntity.getSlotForHand(hand));
         }
 
         return false;

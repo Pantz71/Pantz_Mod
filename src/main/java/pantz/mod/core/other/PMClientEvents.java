@@ -57,6 +57,7 @@ public class PMClientEvents {
         event.registerEntityRenderer(PMEntityTypes.DYNAMITE.get(), ThrownItemRenderer::new);
     }
 
+    // TODO: make registering globe models data-driven
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(PMModelLayers.GLOBE, GlobeModel::createModel);
@@ -94,41 +95,41 @@ public class PMClientEvents {
         if (player == null) return;
         ItemStack held = player.getMainHandItem();
 
-        if (!(held.getItem() instanceof AreaDiggerItem)) return;
+        if (!(held.getItem() instanceof AreaDiggerItem diggerItem)) return;
         BlockPos blockPos = event.getTarget().getBlockPos();
         event.setCanceled(true);
 
         Direction direction = event.getTarget().getDirection();
-        renderHighlight(blockPos, direction, event.getPoseStack(), event.getMultiBufferSource());
-
-
+        renderHighlight(blockPos, direction, event.getPoseStack(), event.getMultiBufferSource(), diggerItem.getAreaMultiplier());
     }
 
-    private static void renderHighlight(BlockPos center, Direction face, PoseStack poseStack, MultiBufferSource bufferSource) {
+    private static void renderHighlight(BlockPos center, Direction face, PoseStack poseStack, MultiBufferSource bufferSource, int areaMultiplier) {
         Minecraft minecraft = Minecraft.getInstance();
         Vec3 camera = minecraft.gameRenderer.getMainCamera().getPosition();
         VertexConsumer buffer = bufferSource.getBuffer(RenderType.lines());
+
         Vec3i uVec = face.getAxis() == Direction.Axis.Y ? Direction.EAST.getNormal() : Direction.UP.getNormal();
         Vec3i vVec = face.getNormal().cross(uVec);
 
-        for (int u = -1; u <= 1; u++) {
-            for (int v = -1; v <= 1; v++) {
+        Player player = minecraft.player;
+        if (player == null) return;
+
+        int range = player.isShiftKeyDown() ? 0 : PMConfig.Common.COMMON.dugAreaRange.get() * areaMultiplier;
+        for (int u = -range; u <= range; u++) {
+            for (int v = -range; v <= range; v++) {
                 BlockPos targetPos = center.offset(uVec.getX() * u, uVec.getY() * u, uVec.getZ() * u)
-                        .offset(vVec.getX() * u, vVec.getY() * u, vVec.getZ() * u);
+                        .offset(vVec.getX() * v, vVec.getY() * v, vVec.getZ() * v);
+
                 double minX = targetPos.getX() - camera.x;
                 double minY = targetPos.getY() - camera.y;
                 double minZ = targetPos.getZ() - camera.z;
 
-                LevelRenderer.renderLineBox(
-                        poseStack, buffer,
-                        minX, minY, minZ,
-                        minX + 1.0, minY + 1.0, minZ + 1.0,
-                        1.0F, 1.0F, 1.0F, 1.0F
-                );
+                LevelRenderer.renderLineBox(poseStack, buffer, minX, minY, minZ, minX + 1.0, minY + 1.0, minZ + 1.0, 1.0F, 1.0F, 1.0F, 1.0F);
             }
         }
     }
 
+    // TODO: makes matched blocks config-driven
     private static void spawnWaxParticles(Minecraft mc) {
         LocalPlayer player = mc.player;
         ClientLevel level = mc.level;
@@ -136,8 +137,8 @@ public class PMClientEvents {
 
         int cooldown = 5;
         long particleCounter = level.getGameTime();
-
         if (particleCounter % cooldown != 0) return;
+
         ItemStack deserializerStack = getHeldDeserializer(player);
         if (deserializerStack.isEmpty()) {
             resetDeserializer(player);
@@ -168,9 +169,11 @@ public class PMClientEvents {
 
     public static float calculateWaxLevel(int blockCount, int range) {
         if (blockCount == 0) return 0.0F;
-        double totalBlocks = (2 * range + 1) * (2 * range + 1) * (2 * range + 1);
+
+        double totalBlocks = Math.pow((2 * range + 1), 3);
         float blocksForMaxLevel = (float) Math.round(totalBlocks - 0.6 * totalBlocks);
         float percentage = blockCount / blocksForMaxLevel;
+
         float clamped = Mth.clamp(percentage, 0.2F, 1.0F);
         return (float) Math.floor(clamped / 0.2F) * 0.2F;
     }
@@ -187,17 +190,17 @@ public class PMClientEvents {
             double side = (face & 1) == 0 ? -0.1 : 1.1;
             double randomSpread = (random.nextDouble() - 0.5) * spread;
 
-            double[] coords = new double[3];
+            double[] coordinates = new double[3];
             for (int axis = 0; axis < 3; axis++) {
                 if (axis == targetAxis) {
-                    coords[axis] = blockpos[axis] + side;
+                    coordinates[axis] = blockpos[axis] + side;
                 } else {
-                    coords[axis] = blockpos[axis] + 0.5 + randomSpread;
+                    coordinates[axis] = blockpos[axis] + 0.5 + randomSpread;
                 }
             }
 
 
-            level.addParticle(ParticleTypes.WAX_ON, coords[0], coords[1], coords[2], 0.0, 0.05, 0.0);
+            level.addParticle(ParticleTypes.WAX_ON, coordinates[0], coordinates[1], coordinates[2], 0.0, 0.05, 0.0);
         }
     }
 
@@ -205,6 +208,7 @@ public class PMClientEvents {
         for (ItemStack stack : player.getInventory().items) {
             if (!stack.is(PMItems.HONEY_DESERIALIZER.get())) continue;
             Float currentLevel = stack.get(PMDataComponents.WAX_LEVEL.get());
+
             if (currentLevel == null || currentLevel < 0.0F) continue;
             stack.set(PMDataComponents.WAX_LEVEL.get(), 0.0F);
         }

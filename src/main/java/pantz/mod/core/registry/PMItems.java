@@ -44,13 +44,13 @@ public class PMItems {
     public static final DeferredItem<Item> HONEY_DESERIALIZER = ITEMS.createItem("honey_deserializer", () -> new Item(PropertyUtil.stacksOnce()));
     public static final DeferredItem<Item> ENTITY_FILTER = ITEMS.createItem("entity_filter", () -> new EntityFilterItem(PropertyUtil.stacksOnce()));
 
-    public static final DeferredItem<Item> EXCAVATOR = ITEMS.createItem("excavator", () -> new AreaDiggerItem(PMItemTiers.STEEL, BlockTags.MINEABLE_WITH_SHOVEL, new Item.Properties()));
-    public static final DeferredItem<Item> DIAMOND_EXCAVATOR = ITEMS.createItem("diamond_excavator", () -> new AreaDiggerItem(Tiers.DIAMOND, BlockTags.MINEABLE_WITH_SHOVEL, new Item.Properties()));
-    public static final DeferredItem<Item> NETHERITE_EXCAVATOR = ITEMS.createItem("netherite_excavator", () -> new AreaDiggerItem(Tiers.NETHERITE, BlockTags.MINEABLE_WITH_SHOVEL, new Item.Properties()));
+    public static final DeferredItem<Item> EXCAVATOR = ITEMS.createItem("excavator", () -> new AreaDiggerItem(PMItemTiers.STEEL, BlockTags.MINEABLE_WITH_SHOVEL, 1, new Item.Properties()));
+    public static final DeferredItem<Item> DIAMOND_EXCAVATOR = ITEMS.createItem("diamond_excavator", () -> new AreaDiggerItem(Tiers.DIAMOND, BlockTags.MINEABLE_WITH_SHOVEL, 2, new Item.Properties()));
+    public static final DeferredItem<Item> NETHERITE_EXCAVATOR = ITEMS.createItem("netherite_excavator", () -> new AreaDiggerItem(Tiers.NETHERITE, BlockTags.MINEABLE_WITH_SHOVEL, 3, new Item.Properties().fireResistant()));
 
-    public static final DeferredItem<Item> HAMMER = ITEMS.createItem("hammer", () -> new AreaDiggerItem(PMItemTiers.STEEL, BlockTags.MINEABLE_WITH_PICKAXE, new Item.Properties()));
-    public static final DeferredItem<Item> DIAMOND_HAMMER = ITEMS.createItem("diamond_hammer", () -> new AreaDiggerItem(Tiers.DIAMOND, BlockTags.MINEABLE_WITH_PICKAXE, new Item.Properties()));
-    public static final DeferredItem<Item> NETHERITE_HAMMER = ITEMS.createItem("netherite_hammer", () -> new AreaDiggerItem(Tiers.NETHERITE, BlockTags.MINEABLE_WITH_PICKAXE, new Item.Properties()));
+    public static final DeferredItem<Item> HAMMER = ITEMS.createItem("hammer", () -> new AreaDiggerItem(PMItemTiers.STEEL, BlockTags.MINEABLE_WITH_PICKAXE, 1, new Item.Properties()));
+    public static final DeferredItem<Item> DIAMOND_HAMMER = ITEMS.createItem("diamond_hammer", () -> new AreaDiggerItem(Tiers.DIAMOND, BlockTags.MINEABLE_WITH_PICKAXE, 2, new Item.Properties()));
+    public static final DeferredItem<Item> NETHERITE_HAMMER = ITEMS.createItem("netherite_hammer", () -> new AreaDiggerItem(Tiers.NETHERITE, BlockTags.MINEABLE_WITH_PICKAXE, 3, new Item.Properties().fireResistant()));
 
     public static final DeferredItem<Item> DYNAMITE = ITEMS.createItem("dynamite", () -> new DynamiteItem(new Item.Properties(), DynamiteType.GENERIC));
     public static final DeferredItem<Item> COMBAT_DYNAMITE = ITEMS.createItem("combat_dynamite", () -> new DynamiteItem(new Item.Properties(), DynamiteType.COMBAT));
