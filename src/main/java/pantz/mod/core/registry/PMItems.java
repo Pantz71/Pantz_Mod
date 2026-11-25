@@ -31,10 +31,10 @@ public class PMItems {
     public static final DeferredItem<Item> STEEL_AXE = ITEMS.createItem("steel_axe", () -> new AxeItem(PMItemTiers.STEEL, new Item.Properties()));
     public static final DeferredItem<Item> STEEL_HOE = ITEMS.createItem("steel_hoe", () -> new HoeItem(PMItemTiers.STEEL, new Item.Properties()));
 
-    public static final DeferredItem<Item> STEEL_HELMET = ITEMS.createItem("steel_helmet", () -> new ArmorItem(PMArmorMaterials.STEEL, ArmorItem.Type.HELMET, new Item.Properties()));
-    public static final DeferredItem<Item> STEEL_CHESTPLATE = ITEMS.createItem("steel_chestplate", () -> new ArmorItem(PMArmorMaterials.STEEL, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
-    public static final DeferredItem<Item> STEEL_LEGGINGS = ITEMS.createItem("steel_leggings", () -> new ArmorItem(PMArmorMaterials.STEEL, ArmorItem.Type.LEGGINGS, new Item.Properties()));
-    public static final DeferredItem<Item> STEEL_BOOTS = ITEMS.createItem("steel_boots", () -> new ArmorItem(PMArmorMaterials.STEEL, ArmorItem.Type.BOOTS, new Item.Properties()));
+    public static final DeferredItem<Item> STEEL_HELMET = ITEMS.createItem("steel_helmet", () -> new ArmorItem(PMArmorMaterials.STEEL, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(33))));
+    public static final DeferredItem<Item> STEEL_CHESTPLATE = ITEMS.createItem("steel_chestplate", () -> new ArmorItem(PMArmorMaterials.STEEL, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(33))));
+    public static final DeferredItem<Item> STEEL_LEGGINGS = ITEMS.createItem("steel_leggings", () -> new ArmorItem(PMArmorMaterials.STEEL, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(33))));
+    public static final DeferredItem<Item> STEEL_BOOTS = ITEMS.createItem("steel_boots", () -> new ArmorItem(PMArmorMaterials.STEEL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(33))));
     public static final DeferredItem<Item> STEEL_HORSE_ARMOR = ITEMS.createItem("steel_horse_armor", () -> new AnimalArmorItem(PMArmorMaterials.STEEL, AnimalArmorItem.BodyType.EQUESTRIAN, false, PropertyUtil.stacksOnce()));
 
     public static final DeferredItem<Item> SULFUR_DUST = ITEMS.createItem("sulfur_dust", basicItem());
