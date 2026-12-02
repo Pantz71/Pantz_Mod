@@ -81,6 +81,15 @@
     },
     {
       "type": "add",
+      "target": "pools[1].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "name": "pantz_mod:betelgeuse_globe",
+        "weight": 8
+      }
+    },
+    {
+      "type": "add",
       "target": "pools[0].entries[]",
       "value": {
         "type": "minecraft:item",

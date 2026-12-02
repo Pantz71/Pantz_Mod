@@ -7,11 +7,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_steel_ingot": {
+    "has_steel_nugget": {
       "conditions": {
         "items": [
           {
-            "items": "#c:ingots/steel"
+            "items": "#c:nuggets/steel"
           }
         ]
       },
@@ -27,7 +27,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_steel_ingot"
+      "has_steel_nugget"
     ]
   ],
   "rewards": {

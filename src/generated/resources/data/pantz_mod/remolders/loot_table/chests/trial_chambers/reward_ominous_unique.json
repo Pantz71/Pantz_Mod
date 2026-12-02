@@ -6,7 +6,47 @@
       "target": "pools[0].entries[]",
       "value": {
         "type": "minecraft:item",
-        "name": "pantz_mod:blue_sun_globe"
+        "name": "pantz_mod:bellatrix_globe"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "name": "pantz_mod:rigel_globe"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "name": "pantz_mod:sirius_globe"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "name": "pantz_mod:polaris_globe"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "name": "pantz_mod:arcturus_globe"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "name": "pantz_mod:betelgeuse_globe"
       }
     },
     {

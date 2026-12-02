@@ -1,7 +1,11 @@
 {
-  "parent": "pantz_mod:block/giant_globe_stand",
+  "parent": "pantz_mod:block/giant_globe",
   "textures": {
-    "particle": "minecraft:block/amethyst_block",
-    "stand": "pantz_mod:block/amethyst_globe_stand"
+    "down": "pantz_mod:block/globes/stars/sun_bottom",
+    "east": "pantz_mod:block/globes/stars/sun_east",
+    "north": "pantz_mod:block/globes/stars/sun_north",
+    "south": "pantz_mod:block/globes/stars/sun_south",
+    "up": "pantz_mod:block/globes/stars/sun_top",
+    "west": "pantz_mod:block/globes/stars/sun_west"
   }
 }

@@ -1,7 +1,0 @@
-{
-  "parent": "pantz_mod:item/giant_globe_stand",
-  "textures": {
-    "globe": "pantz_mod:block/globe/stars/blue_sun",
-    "stand": "pantz_mod:block/amethyst_globe_stand"
-  }
-}

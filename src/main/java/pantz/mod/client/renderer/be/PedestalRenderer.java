@@ -117,16 +117,14 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
 
         for (int i = 0; i < 4; i++) {
             int offset = i * 8;
-            float u = Float.intBitsToFloat(vertices[offset + 4]);
-            float v = Float.intBitsToFloat(vertices[offset + 5]);
-
-            float unmappedU = oldSprite.getUOffset(u);
-            float unmappedV = oldSprite.getVOffset(v);
-
-            vertices[offset + 4] = Float.floatToRawIntBits(newSprite.getU(unmappedU));
-            vertices[offset + 5] = Float.floatToRawIntBits(newSprite.getV(unmappedV));
+            shift(vertices, offset + 4, oldSprite, newSprite);
         }
 
         return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), newSprite, quad.isShade());
+    }
+
+    private static void shift(int[] vertices, int index, TextureAtlasSprite oldSprite, TextureAtlasSprite newSprite) {
+        vertices[index] = Float.floatToRawIntBits(newSprite.getU(oldSprite.getUOffset(Float.intBitsToFloat(vertices[index]))));
+        vertices[index + 1] = Float.floatToRawIntBits(newSprite.getV(oldSprite.getVOffset(Float.intBitsToFloat(vertices[index + 1]))));
     }
 }

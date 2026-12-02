@@ -13,7 +13,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import pantz.mod.common.block.*;
 import pantz.mod.common.block.glass.*;
-import pantz.mod.common.utils.CompatHelper;
+import pantz.mod.common.utils.enums.GlobeSize;
 import pantz.mod.common.utils.logic_gate.LogicGateRegistry;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.PMConstant;
@@ -43,7 +43,7 @@ public class PMBlocks {
     public static final DeferredBlock<Block> STEEL_BRICK_WALL = BLOCKS.createBlock("steel_brick_wall", () -> new WallBlock(PMProperties.STEEL_PLATED_BRICKS));
     public static final DeferredBlock<Block> CHISELED_STEEL_BRICKS = BLOCKS.createBlock("chiseled_steel_bricks", () -> new Block(PMProperties.STEEL_PLATED_BRICKS));
 
-    public static final DeferredBlock<Block> STEEL_INGOT = BLOCKS.createPlacedItem("steel_ingot", CompatHelper.block(List.of(PMConstant.CAVERNS_AND_CHASMS), $ -> PMCompatibility.STEEL_INGOT.get(), () -> BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get())));
+    public static final DeferredBlock<Block> STEEL_INGOT = BLOCKS.createPlacedItem("steel_ingot", PMCompatibility.block(List.of(PMConstant.CAVERNS_AND_CHASMS), PMCompatibility.STEEL_INGOT, () -> new Block(BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get()))));
 
     public static final DeferredBlock<Block> SULFUR_ORE = BLOCKS.createBlock("sulfur_ore", () -> new DropExperienceBlock(UniformInt.of(2, 4), BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_ORE)));
     public static final DeferredBlock<Block> DEEPSLATE_SULFUR_ORE = BLOCKS.createBlock("deepslate_sulfur_ore", () -> new DropExperienceBlock(UniformInt.of(2, 4), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_COAL_ORE)));
@@ -98,30 +98,35 @@ public class PMBlocks {
     public static final DeferredBlock<Block> MAJORITY_GATE = BLOCKS.createBlock("majority_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.MAJORITY));
     public static final DeferredBlock<Block> MINORITY_GATE = BLOCKS.createBlock("minority_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.MINORITY));
 
-    public static final DeferredBlock<Block> EARTH_GLOBE = BLOCKS.createCustomRarityBlock("earth_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, PantzMod.location("planets/earth")));
-    public static final DeferredBlock<Block> MERCURY_GLOBE = BLOCKS.createCustomRarityBlock("mercury_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, PantzMod.location("planets/mercury")));
-    public static final DeferredBlock<Block> VENUS_GLOBE = BLOCKS.createCustomRarityBlock("venus_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, PantzMod.location("planets/venus")));
-    public static final DeferredBlock<Block> MARS_GLOBE = BLOCKS.createCustomRarityBlock("mars_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, PantzMod.location("planets/mars")));
+    public static final DeferredBlock<Block> EARTH_GLOBE = BLOCKS.createCustomRarityBlock("earth_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, GlobeSize.NORMAL));
+    public static final DeferredBlock<Block> MERCURY_GLOBE = BLOCKS.createCustomRarityBlock("mercury_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, GlobeSize.NORMAL));
+    public static final DeferredBlock<Block> VENUS_GLOBE = BLOCKS.createCustomRarityBlock("venus_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, GlobeSize.NORMAL));
+    public static final DeferredBlock<Block> MARS_GLOBE = BLOCKS.createCustomRarityBlock("mars_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, GlobeSize.NORMAL));
 
-    public static final DeferredBlock<Block> JUPITER_GLOBE = BLOCKS.createCustomRarityBlock("jupiter_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.COPPER_GLOBE, PantzMod.location("large_planets/jupiter")));
-    public static final DeferredBlock<Block> SATURN_GLOBE = BLOCKS.createCustomRarityBlock("saturn_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.COPPER_GLOBE, PantzMod.location("large_planets/saturn")));
-    public static final DeferredBlock<Block> URANUS_GLOBE = BLOCKS.createCustomRarityBlock("uranus_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, PantzMod.location("large_planets/uranus")));
-    public static final DeferredBlock<Block> NEPTUNE_GLOBE = BLOCKS.createCustomRarityBlock("neptune_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, PantzMod.location("large_planets/neptune")));
+    public static final DeferredBlock<Block> JUPITER_GLOBE = BLOCKS.createCustomRarityBlock("jupiter_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.COPPER_GLOBE, GlobeSize.LARGE));
+    public static final DeferredBlock<Block> SATURN_GLOBE = BLOCKS.createCustomRarityBlock("saturn_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.COPPER_GLOBE, GlobeSize.LARGE));
+    public static final DeferredBlock<Block> URANUS_GLOBE = BLOCKS.createCustomRarityBlock("uranus_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, GlobeSize.LARGE));
+    public static final DeferredBlock<Block> NEPTUNE_GLOBE = BLOCKS.createCustomRarityBlock("neptune_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, GlobeSize.LARGE));
 
-    public static final DeferredBlock<Block> PLUTO_GLOBE = BLOCKS.createCustomRarityBlock("pluto_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, PantzMod.location("dwarf_planets/pluto")));
-    public static final DeferredBlock<Block> CERES_GLOBE = BLOCKS.createCustomRarityBlock("ceres_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, PantzMod.location("dwarf_planets/ceres")));
-    public static final DeferredBlock<Block> MAKEMAKE_GLOBE = BLOCKS.createCustomRarityBlock("makemake_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, PantzMod.location("dwarf_planets/makemake")));
+    public static final DeferredBlock<Block> PLUTO_GLOBE = BLOCKS.createCustomRarityBlock("pluto_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.TINY));
+    public static final DeferredBlock<Block> CERES_GLOBE = BLOCKS.createCustomRarityBlock("ceres_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.TINY));
+    public static final DeferredBlock<Block> MAKEMAKE_GLOBE = BLOCKS.createCustomRarityBlock("makemake_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.TINY));
 
-    public static final DeferredBlock<Block> MOON_GLOBE = BLOCKS.createCustomRarityBlock("moon_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, PantzMod.location("moons/moon")));
-    public static final DeferredBlock<Block> IO_GLOBE = BLOCKS.createCustomRarityBlock("io_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, PantzMod.location("moons/io")));
-    public static final DeferredBlock<Block> EUROPA_GLOBE = BLOCKS.createCustomRarityBlock("europa_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, PantzMod.location("moons/europa")));
-    public static final DeferredBlock<Block> CALLISTO_GLOBE = BLOCKS.createCustomRarityBlock("callisto_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, PantzMod.location("moons/callisto")));
-    public static final DeferredBlock<Block> GANYMEDE_GLOBE = BLOCKS.createCustomRarityBlock("ganymede_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, PantzMod.location("moons/ganymede")));
+    public static final DeferredBlock<Block> MOON_GLOBE = BLOCKS.createCustomRarityBlock("moon_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.SMALL));
+    public static final DeferredBlock<Block> IO_GLOBE = BLOCKS.createCustomRarityBlock("io_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.SMALL));
+    public static final DeferredBlock<Block> EUROPA_GLOBE = BLOCKS.createCustomRarityBlock("europa_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.SMALL));
+    public static final DeferredBlock<Block> CALLISTO_GLOBE = BLOCKS.createCustomRarityBlock("callisto_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.SMALL));
+    public static final DeferredBlock<Block> GANYMEDE_GLOBE = BLOCKS.createCustomRarityBlock("ganymede_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.SMALL));
 
-    public static final DeferredBlock<Block> SUN_GLOBE = BLOCKS.createCustomRarityBlock("sun_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, PantzMod.location("stars/sun")));
-    public static final DeferredBlock<Block> BLUE_SUN_GLOBE = BLOCKS.createCustomRarityBlock("blue_sun_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, PantzMod.location("stars/blue_sun")));
+    public static final DeferredBlock<Block> SUN_GLOBE = BLOCKS.createCustomRarityBlock("sun_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
+    public static final DeferredBlock<Block> BELLATRIX_GLOBE = BLOCKS.createCustomRarityBlock("bellatrix_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
+    public static final DeferredBlock<Block> RIGEL_GLOBE = BLOCKS.createCustomRarityBlock("rigel_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
+    public static final DeferredBlock<Block> SIRIUS_GLOBE = BLOCKS.createCustomRarityBlock("sirius_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
+    public static final DeferredBlock<Block> POLARIS_GLOBE = BLOCKS.createCustomRarityBlock("polaris_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
+    public static final DeferredBlock<Block> ARCTURUS_GLOBE = BLOCKS.createCustomRarityBlock("arcturus_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
+    public static final DeferredBlock<Block> BETELGEUSE_GLOBE = BLOCKS.createCustomRarityBlock("betelgeuse_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
 
-    public static final DeferredBlock<Block> IRIS_GLOBE = BLOCKS.createCustomRarityBlock("iris_globe", Rarity.EPIC, () -> new GlobeBlock(PMProperties.GLOBE, PantzMod.location("large_planets/iris")));
+    public static final DeferredBlock<Block> IRIS_GLOBE = BLOCKS.createCustomRarityBlock("iris_globe", Rarity.EPIC, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.LARGE));
 
     public static final DeferredBlock<Block> WHITE_REDSTONE_LAMP = BLOCKS.createBlock("white_redstone_lamp", () -> new RedstoneLampBlock(PMProperties.REDSTONE_LAMP.mapColor(DyeColor.WHITE)));
     public static final DeferredBlock<Block> ORANGE_REDSTONE_LAMP = BLOCKS.createBlock("orange_redstone_lamp", () -> new RedstoneLampBlock(PMProperties.REDSTONE_LAMP.mapColor(DyeColor.ORANGE)));
@@ -219,7 +224,7 @@ public class PMBlocks {
                 .addItemsBefore(of(Blocks.RESPAWN_ANCHOR), FEEDING_TROUGH)
                 .addItemsAfter(of(Blocks.CHAIN), STEEL_CHAIN)
                 .addItemsAfter(of(Blocks.DAMAGED_ANVIL), STONE_PEDESTAL, DEEPSLATE_PEDESTAL, BLACKSTONE_PEDESTAL, QUARTZ_PEDESTAL, PRISMARINE_PEDESTAL, PURPUR_PEDESTAL)
-                .addItemsAfter(of(Blocks.BELL), MERCURY_GLOBE, VENUS_GLOBE, EARTH_GLOBE, MARS_GLOBE, JUPITER_GLOBE, SATURN_GLOBE, URANUS_GLOBE, NEPTUNE_GLOBE, PLUTO_GLOBE, CERES_GLOBE, MAKEMAKE_GLOBE, MOON_GLOBE, IO_GLOBE, EUROPA_GLOBE, CALLISTO_GLOBE, GANYMEDE_GLOBE, SUN_GLOBE, BLUE_SUN_GLOBE, IRIS_GLOBE)
+                .addItemsAfter(of(Blocks.BELL), MERCURY_GLOBE, VENUS_GLOBE, EARTH_GLOBE, MARS_GLOBE, JUPITER_GLOBE, SATURN_GLOBE, URANUS_GLOBE, NEPTUNE_GLOBE, PLUTO_GLOBE, CERES_GLOBE, MAKEMAKE_GLOBE, MOON_GLOBE, IO_GLOBE, EUROPA_GLOBE, CALLISTO_GLOBE, GANYMEDE_GLOBE, SUN_GLOBE, BELLATRIX_GLOBE, IRIS_GLOBE)
                 .addItemsAfter(of(Blocks.REDSTONE_LAMP), WHITE_REDSTONE_LAMP, ORANGE_REDSTONE_LAMP, MAGENTA_REDSTONE_LAMP,
                         LIGHT_BLUE_REDSTONE_LAMP, YELLOW_REDSTONE_LAMP, LIME_REDSTONE_LAMP, PINK_REDSTONE_LAMP, GRAY_REDSTONE_LAMP, LIGHT_GRAY_REDSTONE_LAMP,
                         CYAN_REDSTONE_LAMP, PURPLE_REDSTONE_LAMP, BLUE_REDSTONE_LAMP, BROWN_REDSTONE_LAMP, GREEN_REDSTONE_LAMP, RED_REDSTONE_LAMP, BLACK_REDSTONE_LAMP)

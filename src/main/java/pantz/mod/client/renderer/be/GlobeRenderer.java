@@ -3,88 +3,102 @@ package pantz.mod.client.renderer.be;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.model.Model;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelManager;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
-import pantz.mod.client.model.block.*;
+import net.minecraft.util.RandomSource;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import pantz.mod.common.block.GlobeBlock;
 import pantz.mod.common.block.entity.GlobeBlockEntity;
-import pantz.mod.core.other.PMModelLayers;
+import pantz.mod.common.utils.globe.GlobeModelData;
+import pantz.mod.common.utils.globe.GlobeModelRegistry;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
 public class GlobeRenderer implements BlockEntityRenderer<GlobeBlockEntity> {
-    private final Map<String, Model> modelCache = new HashMap<>();
-
     public GlobeRenderer(BlockEntityRendererProvider.Context ctx) {
-        modelCache.put("default", new GlobeModel(ctx.bakeLayer(PMModelLayers.GLOBE)));
-        modelCache.put("small", new SmallGlobeModel(ctx.bakeLayer(PMModelLayers.SMALL_GLOBE)));
-        modelCache.put("tiny", new TinyGlobeModel(ctx.bakeLayer(PMModelLayers.TINY_GLOBE)));
-        modelCache.put("saturn", new SaturnGlobeModel(ctx.bakeLayer(PMModelLayers.SATURN_GLOBE)));
-        modelCache.put("large", new LargeGlobeModel(ctx.bakeLayer(PMModelLayers.LARGE_GLOBE)));
-        modelCache.put("giant", new GiantGlobeModel(ctx.bakeLayer(PMModelLayers.GIANT_GLOBE)));
-        modelCache.put("uranus", new UranusGlobeModel(ctx.bakeLayer(PMModelLayers.URANUS_GLOBE)));
     }
 
     @Override
     public void render(GlobeBlockEntity be, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay) {
-        ResourceLocation texture = be.getRenderTexture();
-        Model model = getModelForLocation(be.getTexture());
+        GlobeModelData modelData = GlobeModelRegistry.get(be.getGlobeType());
+        if (modelData == null || modelData.globeModel() == null) {
+            return;
+        }
 
-        if (model == null) return;
+        ModelManager manager = Minecraft.getInstance().getModelManager();
+        BakedModel globeModel = manager.getModel(ModelResourceLocation.standalone(modelData.globeModel()));
+        if (globeModel == manager.getMissingModel()) {
+            return;
+        }
 
         poseStack.pushPose();
 
         Direction facing = be.getBlockState().getValue(GlobeBlock.FACING);
         rotateDirection(poseStack, facing);
 
+        poseStack.translate(0.0, modelData.globeRenderingHeight(), 0.0);
+        poseStack.translate(0.5, 0.5, 0.5);
+
         float rot = be.getRotation(partialTicks);
         poseStack.mulPose(Axis.YP.rotationDegrees(rot));
 
-        boolean glow = be.isGlow();
-        int renderLight = glow ? 0xF000F0 : light;
-        RenderType type = glow ? RenderType.entityTranslucent(texture) : RenderType.entityCutout(texture);
+        poseStack.translate(-0.5, -0.5, -0.5);
 
-        model.renderToBuffer(poseStack, buffer.getBuffer(type), renderLight, overlay);
+        boolean glow = be.isGlow();
+        int renderLight = glow ? LightTexture.FULL_BRIGHT : light;
+        RenderType renderType = RenderType.cutout();
+        VertexConsumer consumer = buffer.getBuffer(renderType);
+
+        RandomSource random = RandomSource.create(42L);
+        PoseStack.Pose pose = poseStack.last();
+
+        for (Direction dir : Direction.values()) {
+            quads(consumer, pose, globeModel, be, dir, random, renderType, renderLight, overlay);
+        }
+        quads(consumer, pose, globeModel, be, null, random, renderType, renderLight, overlay);
 
         poseStack.popPose();
     }
 
     private void rotateDirection(PoseStack poseStack, Direction facing) {
-        poseStack.translate(0.5, 0.0625, 0.5);
+        poseStack.translate(0.5, 0.5, 0.5);
         switch (facing) {
-            case NORTH -> {
+            case NORTH -> poseStack.translate(0, 0, -0.0625);
+            case SOUTH -> {
                 poseStack.translate(0, 0, 0.0625);
                 poseStack.mulPose(Axis.YP.rotationDegrees(180f));
             }
-            case SOUTH -> poseStack.translate(0, 0, -0.0625);
             case EAST -> {
                 poseStack.translate(0.0625, 0, 0);
-                poseStack.mulPose(Axis.YP.rotationDegrees(90f));
+                poseStack.mulPose(Axis.YP.rotationDegrees(270f));
             }
             case WEST -> {
                 poseStack.translate(-0.0625, 0, 0);
-                poseStack.mulPose(Axis.YP.rotationDegrees(270f));
+                poseStack.mulPose(Axis.YP.rotationDegrees(90f));
             }
+            default -> {}
         }
+        poseStack.translate(-0.5, -0.5, -0.5);
     }
 
-    private Model getModelForLocation(ResourceLocation loc) {
-        String path = loc.getPath();
-
-        if (path.endsWith("/uranus")) return modelCache.get("uranus");
-        if (path.endsWith("/saturn")) return modelCache.get("saturn");
-        if (path.startsWith("stars/")) return modelCache.get("giant");
-        if (path.startsWith("large_planets/")) return modelCache.get("large");
-        if (path.startsWith("moons/")) return modelCache.get("small");
-        if (path.startsWith("dwarf_planets/")) return modelCache.get("tiny");
-
-        return modelCache.get("default");
+    private static void quads(VertexConsumer consumer, PoseStack.Pose pose, BakedModel model, GlobeBlockEntity be, Direction side, RandomSource random, RenderType renderType, int light, int overlay) {
+        List<BakedQuad> quads = model.getQuads(be.getBlockState(), side, random, ModelData.EMPTY, renderType);
+        if (quads.isEmpty()) {
+            quads = model.getQuads(be.getBlockState(), side, random, ModelData.EMPTY, null);
+        }
+        for (BakedQuad quad : quads) {
+            float shade = be.getLevel() != null ? be.getLevel().getShade(quad.getDirection(), quad.isShade()) : 1.0f;
+            consumer.putBulkData(pose, quad, shade, shade, shade, 1.0f, light, overlay);
+        }
     }
 
     @Override

@@ -162,6 +162,22 @@
       "target": "pools[1].entries[]",
       "value": {
         "type": "minecraft:item",
+        "name": "pantz_mod:rigel_globe"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[1].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "name": "pantz_mod:sirius_globe"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[1].entries[]",
+      "value": {
+        "type": "minecraft:item",
         "functions": [
           {
             "function": "pantz_mod:set_item_loot_table",

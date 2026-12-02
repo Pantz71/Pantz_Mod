@@ -1,0 +1,11 @@
+{
+  "parent": "pantz_mod:block/giant_globe",
+  "textures": {
+    "down": "pantz_mod:block/globes/stars/polaris_bottom",
+    "east": "pantz_mod:block/globes/stars/polaris_east",
+    "north": "pantz_mod:block/globes/stars/polaris_north",
+    "south": "pantz_mod:block/globes/stars/polaris_south",
+    "up": "pantz_mod:block/globes/stars/polaris_top",
+    "west": "pantz_mod:block/globes/stars/polaris_west"
+  }
+}

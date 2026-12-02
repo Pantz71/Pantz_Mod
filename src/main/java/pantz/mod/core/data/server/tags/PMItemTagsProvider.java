@@ -78,6 +78,13 @@ public class PMItemTagsProvider extends ItemTagsProvider {
         this.tag(INGOTS_STEEL).add(STEEL_INGOT.get());
         this.tag(NUGGETS_STEEL).add(STEEL_NUGGET.get());
 
+        this.copy(PMBlockTags.GLOBES, GLOBES);
+        this.copy(PMBlockTags.GLOBES_PLANETS, GLOBES_PLANETS);
+        this.copy(PMBlockTags.GLOBES_GIANT_PLANETS, GLOBES_GIANT_PLANETS);
+        this.copy(PMBlockTags.GLOBES_DWARF_PLANETS, GLOBES_DWARF_PLANETS);
+        this.copy(PMBlockTags.GLOBES_MOONS, GLOBES_MOONS);
+        this.copy(PMBlockTags.GLOBES_STARS, GLOBES_STARS);
+
         this.copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
         this.copy(PMBlockTags.STORAGE_BLOCKS_STEEL, STORAGE_BLOCKS_STEEL);
         this.copy(PMBlockTags.STORAGE_BLOCKS_SULFUR, STORAGE_BLOCKS_SULFUR);

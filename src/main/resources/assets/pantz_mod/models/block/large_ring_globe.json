@@ -1,0 +1,35 @@
+{
+	"parent": "minecraft:block/block",
+	"texture_size": [32, 32],
+	"textures": {
+		"particle": "#north"
+	},
+	"elements": [
+		{
+			"from": [2, 2, 2],
+			"to": [14, 14, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 6, 6], "texture": "#north"},
+				"east": {"uv": [0, 0, 6, 6], "texture": "#east"},
+				"south": {"uv": [0, 0, 6, 6], "texture": "#south"},
+				"west": {"uv": [0, 0, 6, 6], "texture": "#west"},
+				"up": {"uv": [0, 0, 6, 6], "texture": "#up"},
+				"down": {"uv": [0, 0, 6, 6], "texture": "#down"}
+			}
+		},
+		{
+			"from": [0, 7, 0],
+			"to": [16, 8, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 9, 8, 8.5], "texture": "#ring"},
+				"east": {"uv": [0, 9, 8, 8.5], "texture": "#ring"},
+				"south": {"uv": [0, 9, 8, 8.5], "texture": "#ring"},
+				"west": {"uv": [0, 9, 8, 8.5], "texture": "#ring"},
+				"up": {"uv": [0, 0, 8, 8], "texture": "#ring"},
+				"down": {"uv": [0, 0, 8, 8], "texture": "#ring"}
+			}
+		}
+	]
+}

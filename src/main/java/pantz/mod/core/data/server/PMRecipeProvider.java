@@ -32,7 +32,6 @@ import pantz.mod.core.registry.PMItems;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
 
 import static net.minecraft.data.recipes.RecipeCategory.*;
 import static pantz.mod.core.PMConfig.Common.COMMON;
@@ -61,27 +60,28 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
         // ----------------------
 
         // --- Recipe Tweaks ---
-        conditionalRecipe(output,
-                ShapelessRecipeBuilder.shapeless(TOOLS, Items.FLINT_AND_STEEL)
-                        .requires(PMItemTags.INGOTS_STEEL)
-                        .requires(Items.FLINT)
-                        .unlockedBy(getHasName(Items.FLINT), has(Items.FLINT))
-                        .unlockedBy(getHasName(Items.OBSIDIAN), has(Tags.Items.OBSIDIANS)),
-                location("flint_and_steel"), FLINT_AND_STEEL);
-        conditionalRecipe(output,
-                ShapelessRecipeBuilder.shapeless(TOOLS, Items.FLINT_AND_STEEL)
-                        .requires(Tags.Items.INGOTS_IRON)
-                        .requires(Items.FLINT)
-                        .unlockedBy(getHasName(Items.FLINT), has(Items.FLINT))
-                        .unlockedBy(getHasName(Items.OBSIDIAN), has(Tags.Items.OBSIDIANS)), new NotCondition(FLINT_AND_STEEL));
 
-        conditionalRecipe(output,
-                ShapedRecipeBuilder.shaped(BUILDING_BLOCKS, Blocks.SPONGE)
-                        .define('/', Items.BAMBOO).define('#', ItemTags.WOOL).define('$', Items.HONEYCOMB)
-                        .pattern(" $ ")
-                        .pattern("/#/")
-                        .pattern(" / ")
-                        .unlockedBy("has_wool", has(ItemTags.WOOL)), CRAFTABLE_SPONGE);
+        ShapelessRecipeBuilder.shapeless(TOOLS, Items.FLINT_AND_STEEL)
+                .requires(PMItemTags.INGOTS_STEEL)
+                .requires(Items.FLINT)
+                .unlockedBy(getHasName(Items.FLINT), has(Items.FLINT))
+                .unlockedBy(getHasName(Items.OBSIDIAN), has(Tags.Items.OBSIDIANS))
+                .save(output.withConditions(FLINT_AND_STEEL), location("flint_and_steel"));
+
+        ShapelessRecipeBuilder.shapeless(TOOLS, Items.FLINT_AND_STEEL)
+                .requires(Tags.Items.INGOTS_IRON)
+                .requires(Items.FLINT)
+                .unlockedBy(getHasName(Items.FLINT), has(Items.FLINT))
+                .unlockedBy(getHasName(Items.OBSIDIAN), has(Tags.Items.OBSIDIANS))
+                .save(output.withConditions(new NotCondition(FLINT_AND_STEEL)));
+
+        ShapedRecipeBuilder.shaped(BUILDING_BLOCKS, Blocks.SPONGE)
+                .define('/', Items.BAMBOO).define('#', ItemTags.WOOL).define('$', Items.HONEYCOMB)
+                .pattern(" $ ")
+                .pattern("/#/")
+                .pattern(" / ")
+                .unlockedBy("has_wool", has(ItemTags.WOOL))
+                .save(output.withConditions(CRAFTABLE_SPONGE));
 
         // ----------------------
 
@@ -100,12 +100,11 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
         doorBuilder(STEEL_DOOR.get(), Ingredient.of(PMItemTags.INGOTS_STEEL)).unlockedBy(getHasName(PMItems.STEEL_INGOT.get()), has(PMItemTags.INGOTS_STEEL)).save(output);
         trapdoorBuilder(STEEL_TRAPDOOR.get(), Ingredient.of(PMItemTags.INGOTS_STEEL)).unlockedBy(getHasName(PMItems.STEEL_INGOT.get()), has(PMItemTags.INGOTS_STEEL)).save(output);
 
-        conditionalRecipe(output,
-                ShapedRecipeBuilder.shaped(DECORATIONS, STEEL_BARS.get(), 16)
-                        .define('#', PMItemTags.INGOTS_STEEL)
-                        .pattern("###")
-                        .pattern("###")
-                        .unlockedBy(getHasName(PMItems.STEEL_INGOT.get()), has(PMItemTags.INGOTS_STEEL)), CAVERNS_AND_CHASMS);
+        ShapedRecipeBuilder.shaped(DECORATIONS, STEEL_BARS.get()).define('#', PMItemTags.INGOTS_STEEL)
+                .pattern("###")
+                .pattern("###")
+                .unlockedBy(getHasName(STEEL_NUGGET.get()), has(PMItemTags.NUGGETS_STEEL))
+                .save(output.withConditions(CAVERNS_AND_CHASMS));
 
         platedBricksRecipe(output, STEEL_BRICKS.get(), PMItemTags.INGOTS_STEEL, "steel");
         platedBricksRecipes(output, PMBlockFamilies.STEEL_BRICKS_FAMILY);
@@ -117,17 +116,18 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
                 .pattern("***")
                 .unlockedBy(getHasName(PMItems.STEEL_INGOT.get()), has(PMItemTags.NUGGETS_STEEL))
                 .save(output);
-        conditionalRecipe(output,
-                ShapedRecipeBuilder.shaped(DECORATIONS, STEEL_CHAIN.get()).define('I', PMItemTags.INGOTS_STEEL).define('n', PMItemTags.NUGGETS_STEEL)
-                .pattern("n").pattern("I").pattern("n")
-                .unlockedBy(getHasName(PMItems.STEEL_INGOT.get()), has(PMItemTags.INGOTS_STEEL))
-                .unlockedBy(getHasName(STEEL_NUGGET.get()), has(PMItemTags.NUGGETS_STEEL)), new NotCondition(CAVERNS_AND_CHASMS));
 
-        conditionalRecipe(output,
-                ShapedRecipeBuilder.shaped(DECORATIONS, STEEL_CHAIN.get()).define('n', PMItemTags.NUGGETS_STEEL)
-                        .pattern("n").pattern("n").pattern("n")
-                        .unlockedBy(getHasName(STEEL_NUGGET.get()), has(PMItemTags.NUGGETS_STEEL)),
-                location("steel_chain_from_nuggets"), CAVERNS_AND_CHASMS);
+        ShapedRecipeBuilder.shaped(DECORATIONS, STEEL_CHAIN.get())
+                .define('n', PMItemTags.NUGGETS_STEEL).define('N', PMItemTags.INGOTS_STEEL)
+                .pattern("n").pattern("N").pattern("n")
+                .unlockedBy(getHasName(STEEL_NUGGET.get()), has(PMItemTags.NUGGETS_STEEL))
+                .save(output.withConditions(new NotCondition(CAVERNS_AND_CHASMS)));
+
+
+        ShapedRecipeBuilder.shaped(DECORATIONS, STEEL_CHAIN.get()).define('n', PMItemTags.NUGGETS_STEEL)
+                .pattern("n").pattern("n").pattern("n")
+                .unlockedBy(getHasName(STEEL_NUGGET.get()), has(PMItemTags.NUGGETS_STEEL))
+                .save(output.withConditions(CAVERNS_AND_CHASMS), location("steel_chain_from_nuggets"));
 
         toolsAndArmor(output, STEEL_SWORD.get(), STEEL_SHOVEL.get(), STEEL_PICKAXE.get(), STEEL_AXE.get(), STEEL_HOE.get(), STEEL_HELMET.get(), STEEL_CHESTPLATE.get(), STEEL_LEGGINGS.get(), STEEL_BOOTS.get(), PMItems.STEEL_INGOT.get(), PMItemTags.INGOTS_STEEL);
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(STEEL_PICKAXE.get(), STEEL_SHOVEL.get(), STEEL_AXE.get(), STEEL_HOE.get(), STEEL_SWORD.get(), STEEL_HELMET.get(), STEEL_CHESTPLATE.get(), STEEL_LEGGINGS.get(), STEEL_BOOTS.get(), STEEL_HORSE_ARMOR.get()), MISC, STEEL_NUGGET.get(), 0.1F, 200).unlockedBy("has_steel_pickaxe", has(STEEL_PICKAXE.get())).unlockedBy("has_steel_shovel", has(STEEL_SHOVEL.get())).unlockedBy("has_steel_axe", has(STEEL_AXE.get())).unlockedBy("has_steel_hoe", has(STEEL_HOE.get())).unlockedBy("has_steel_sword", has(STEEL_SWORD.get())).unlockedBy("has_steel_helmet", has(STEEL_HELMET.get())).unlockedBy("has_steel_chestplate", has(STEEL_CHESTPLATE.get())).unlockedBy("has_steel_leggings", has(STEEL_LEGGINGS.get())).unlockedBy("has_steel_boots", has(STEEL_BOOTS.get())).unlockedBy("has_steel_horse_armor", has(STEEL_HORSE_ARMOR.get())).save(output, location(getSmeltingRecipeName(STEEL_NUGGET.get())));
@@ -143,7 +143,7 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
                 .requires(Ingredient.of(PMItemTags.DUSTS_SULFUR), 2).requires(PMItemTags.COALS)
                 .unlockedBy(getHasName(SULFUR_CRYSTAL.get()), has(PMItemTags.DUSTS_SULFUR)).save(output);
 
-        conditionalRecipe(output, lampRecipe(SULFUR_LAMP.get(), PMItemTags.GEMS_SULFUR), CAVERNS_AND_CHASMS);
+        lampRecipe(SULFUR_LAMP.get(), PMItemTags.GEMS_SULFUR).save(output.withConditions(CAVERNS_AND_CHASMS));
         generateRecipes(output, PMBlockFamilies.POLISHED_SULFUR_FAMILY);
         generateRecipes(output, PMBlockFamilies.SULFUR_BRICKS_FAMILY);
 
@@ -240,32 +240,31 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
                 .unlockedBy(getHasName(Items.COPPER_INGOT), has(Tags.Items.INGOTS_COPPER))
                 .save(output);
 
-        conditionalRecipe(output,
-                ShapedRecipeBuilder.shaped(TOOLS, ENTITY_FILTER.get())
-                        .define('#', PMItemTags.INGOTS_STEEL).define('$', Items.ROTTEN_FLESH)
-                        .pattern(" # ")
-                        .pattern("#$#")
-                        .pattern(" # ")
-                        .unlockedBy(getHasName(Items.ROTTEN_FLESH), has(Items.ROTTEN_FLESH)), ENTITY_FILTERING);
+        ShapedRecipeBuilder.shaped(TOOLS, ENTITY_FILTER.get())
+                .define('#', PMItemTags.INGOTS_STEEL).define('$', Tags.Items.DUSTS_REDSTONE)
+                .pattern(" # ")
+                .pattern("#$#")
+                .pattern(" # ")
+                .unlockedBy(getHasName(Items.REDSTONE), has(Tags.Items.DUSTS_REDSTONE))
+                .save(output.withConditions(ENTITY_FILTERING));
 
-        conditionalRecipe(output,
-                ShapedRecipeBuilder.shaped(REDSTONE, ENTITY_DETECTOR.get())
-                        .define('_', Tags.Items.INGOTS_IRON).define('7', Tags.Items.GEMS_LAPIS)
-                        .define('#', Blocks.GLASS)
-                        .pattern("###")
-                        .pattern("777")
-                        .pattern("___")
-                        .unlockedBy(getHasName(Items.LAPIS_LAZULI), has(Tags.Items.GEMS_LAPIS)), new NotCondition(CAVERNS_AND_CHASMS));
+        ShapedRecipeBuilder.shaped(REDSTONE, ENTITY_DETECTOR.get())
+                .define('_', Tags.Items.INGOTS_IRON).define('7', Tags.Items.GEMS_LAPIS)
+                .define('#', Blocks.GLASS)
+                .pattern("###")
+                .pattern("777")
+                .pattern("___")
+                .unlockedBy(getHasName(Items.LAPIS_LAZULI), has(Tags.Items.GEMS_LAPIS))
+                .save(output.withConditions(new NotCondition(CAVERNS_AND_CHASMS)));
 
-        conditionalRecipe(output,
-                ShapedRecipeBuilder.shaped(REDSTONE, ENTITY_DETECTOR.get())
-                        .define('_', PMItemTags.INGOTS_SILVER).define('7', Tags.Items.GEMS_LAPIS)
-                        .define('#', Blocks.GLASS)
-                        .pattern("###")
-                        .pattern("777")
-                        .pattern("___")
-                        .unlockedBy(getHasName(Items.LAPIS_LAZULI), has(Tags.Items.GEMS_LAPIS)),
-                location("entity_detector_from_silver_ingots"), CAVERNS_AND_CHASMS);
+        ShapedRecipeBuilder.shaped(REDSTONE, ENTITY_DETECTOR.get())
+                .define('_', PMItemTags.INGOTS_SILVER).define('7', Tags.Items.GEMS_LAPIS)
+                .define('#', Blocks.GLASS)
+                .pattern("###")
+                .pattern("777")
+                .pattern("___")
+                .unlockedBy(getHasName(Items.LAPIS_LAZULI), has(Tags.Items.GEMS_LAPIS))
+                .save(output.withConditions(CAVERNS_AND_CHASMS), location("entity_detector_from_silver_ingots"));
 
         ShapedRecipeBuilder.shaped(REDSTONE, POWER_DISPLAYER.get())
                 .define('T', Blocks.TUFF).define('/', Tags.Items.GEMS_AMETHYST)
@@ -301,13 +300,13 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
                 .unlockedBy(getHasName(LOCK.get()), has(LOCK.get()))
                 .save(output);
 
-        conditionalRecipe(output,
-                ShapedRecipeBuilder.shaped(REDSTONE, RANDOMIZER.get())
-                        .define('S', Blocks.STONE).define('Q', Tags.Items.GEMS_PRISMARINE)
-                        .define('T', Items.REDSTONE_TORCH)
-                        .pattern("TQT")
-                        .pattern("SSS")
-                        .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH)), new NotCondition(CAVERNS_AND_CHASMS));
+        ShapedRecipeBuilder.shaped(REDSTONE, RANDOMIZER.get())
+                .define('S', Blocks.STONE).define('Q', Tags.Items.GEMS_PRISMARINE)
+                .define('T', Items.REDSTONE_TORCH)
+                .pattern("TQT")
+                .pattern("SSS")
+                .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH))
+                .save(output.withConditions(new NotCondition(CAVERNS_AND_CHASMS)));
 
         ShapedRecipeBuilder.shaped(REDSTONE, EQUALIZER.get())
                 .define('S', Blocks.STONE).define('E', Tags.Items.GEMS_EMERALD)
@@ -534,7 +533,7 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
     }
 
     public void platedBricksRecipe(RecipeOutput output, ItemLike block, TagKey<Item> ingotTag, String hasName) {
-        conditionalRecipe(output, ShapedRecipeBuilder.shaped(BUILDING_BLOCKS, block, 4).define('#', ingotTag).define('X', Blocks.DEEPSLATE).pattern("#X").pattern("X#").group(getItemName(block)).unlockedBy("has_" + hasName, has(ingotTag)), CAVERNS_AND_CHASMS);
+        ShapedRecipeBuilder.shaped(BUILDING_BLOCKS, block, 4).define('#', ingotTag).define('X', Blocks.DEEPSLATE).pattern("#X").pattern("X#").group(getItemName(block)).unlockedBy("has_" + hasName, has(ingotTag)).save(output.withConditions(CAVERNS_AND_CHASMS));
     }
 
     public void platedBricksRecipes(RecipeOutput output, BlockFamily family) {
@@ -569,33 +568,33 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
     public void conditionalStonecutterRecipes(RecipeOutput output, BlockFamily family, ICondition condition, ItemLike... inputs) {
         for (ItemLike input : inputs) {
             if (family.getBaseBlock().asItem() != input.asItem()) {
-                conditionalRecipe(output, stonecutterRecipe(BUILDING_BLOCKS, family.getBaseBlock(), input), ResourceLocation.parse(this.getModConversionRecipeName(family.getBaseBlock(), input) + "_stonecutting"), condition);
+                stonecutterRecipe(output, BUILDING_BLOCKS, family.getBaseBlock(), input, condition, ResourceLocation.parse(this.getModConversionRecipeName(family.getBaseBlock(), input) + "_stonecutting"));
             }
 
             if (family.getVariants().containsKey(BlockFamily.Variant.STAIRS)) {
-                conditionalRecipe(output, stonecutterRecipe(BUILDING_BLOCKS, family.get(BlockFamily.Variant.STAIRS), input), ResourceLocation.parse(this.getModConversionRecipeName(family.get(BlockFamily.Variant.STAIRS), input) + "_stonecutting"), condition);
+                stonecutterRecipe(output, BUILDING_BLOCKS, family.get(BlockFamily.Variant.STAIRS), input, condition, ResourceLocation.parse(this.getModConversionRecipeName(family.get(BlockFamily.Variant.STAIRS), input) + "_stonecutting"));
             }
 
             if (family.getVariants().containsKey(BlockFamily.Variant.SLAB)) {
-                conditionalRecipe(output, stonecutterRecipe(BUILDING_BLOCKS, family.get(BlockFamily.Variant.SLAB), input, 2), ResourceLocation.parse(this.getModConversionRecipeName(family.get(BlockFamily.Variant.SLAB), input) + "_stonecutting"), condition);
+                stonecutterRecipe(output, BUILDING_BLOCKS, family.get(BlockFamily.Variant.SLAB), input, 2, condition, ResourceLocation.parse(this.getModConversionRecipeName(family.get(BlockFamily.Variant.SLAB), input) + "_stonecutting"));
             }
 
             if (family.getVariants().containsKey(BlockFamily.Variant.WALL)) {
-                conditionalRecipe(output, stonecutterRecipe(DECORATIONS, family.get(BlockFamily.Variant.WALL), input), ResourceLocation.parse(this.getModConversionRecipeName(family.get(BlockFamily.Variant.WALL), input) + "_stonecutting"), condition);
+                stonecutterRecipe(output, BUILDING_BLOCKS, family.get(BlockFamily.Variant.WALL), input, condition, ResourceLocation.parse(this.getModConversionRecipeName(family.get(BlockFamily.Variant.WALL), input) + "_stonecutting"));
             }
 
             if (family.getVariants().containsKey(BlockFamily.Variant.CHISELED)) {
-                conditionalRecipe(output, stonecutterRecipe(DECORATIONS, family.get(BlockFamily.Variant.CHISELED), input), ResourceLocation.parse(this.getModConversionRecipeName(family.get(BlockFamily.Variant.CHISELED), input) + "_stonecutting"), condition);
+                stonecutterRecipe(output, BUILDING_BLOCKS, family.get(BlockFamily.Variant.CHISELED), input, condition, ResourceLocation.parse(this.getModConversionRecipeName(family.get(BlockFamily.Variant.CHISELED), input) + "_stonecutting"));
             }
         }
     }
 
-    public static RecipeBuilder stonecutterRecipe(RecipeCategory category, ItemLike output, ItemLike input, int count) {
-        return SingleItemRecipeBuilder.stonecutting(Ingredient.of(input), category, output, count).unlockedBy(getHasName(input), has(input));
+    public static void stonecutterRecipe(RecipeOutput output, RecipeCategory category, ItemLike result, ItemLike input, int count, ICondition condition, ResourceLocation rl) {
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(input), category, result, count).unlockedBy(getHasName(input), has(input)).save(output.withConditions(condition), rl);
     }
 
-    public static RecipeBuilder stonecutterRecipe(RecipeCategory category, ItemLike output, ItemLike input) {
-        return SingleItemRecipeBuilder.stonecutting(Ingredient.of(input), category, output, 1).unlockedBy(getHasName(input), has(input));
+    public static void stonecutterRecipe(RecipeOutput output, RecipeCategory category, ItemLike result, ItemLike input, ICondition condition, ResourceLocation rl) {
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(input), category, result, 1).unlockedBy(getHasName(input), has(input)).save(output.withConditions(condition), rl);
     }
 
     public void oreRecipes(RecipeOutput consumer, List<ItemLike> inputs, RecipeCategory category, ItemLike output, float smeltingXp, int smeltingTime, String group) {
@@ -744,10 +743,6 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
                 .unlockedBy(getHasName(ingot), has(ingotTag))
                 .save(output);
 
-    }
-
-    public static void conditionalRecipe(RecipeOutput output, RecipeBuilder recipe, ResourceLocation location, ICondition... conditions) {
-        recipe.save(output.withConditions(conditions), location);
     }
     
     protected void colorBlockWithDye(RecipeOutput consumer, List<Item> dyes, List<Item> dyeableItems, RecipeCategory category, String group) {

@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,30 +17,31 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
-import pantz.mod.client.model.block.*;
+import pantz.mod.client.model.DynamicGlobeItemModel;
+import pantz.mod.client.model.GlobeBakedModelCache;
 import pantz.mod.client.renderer.be.*;
+import pantz.mod.common.block.GlobeBlock;
 import pantz.mod.common.item.AreaDiggerItem;
 import pantz.mod.common.network.C2SDrinkSatchelPotionPacket;
+import pantz.mod.common.utils.globe.GlobeModelRegistry;
 import pantz.mod.core.PMConfig;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.tags.PMBlockTags;
-import pantz.mod.core.registry.PMBlockEntityTypes;
-import pantz.mod.core.registry.PMDataComponents;
-import pantz.mod.core.registry.PMEntityTypes;
-import pantz.mod.core.registry.PMItems;
+import pantz.mod.core.registry.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @EventBusSubscriber(modid = PantzMod.MOD_ID, value = Dist.CLIENT)
 public class PMClientEvents {
@@ -57,24 +59,36 @@ public class PMClientEvents {
         event.registerEntityRenderer(PMEntityTypes.DYNAMITE.get(), ThrownItemRenderer::new);
     }
 
-    // TODO: make registering globe models data-driven
     @SubscribeEvent
-    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(PMModelLayers.GLOBE, GlobeModel::createModel);
-        event.registerLayerDefinition(PMModelLayers.LARGE_GLOBE, LargeGlobeModel::createModel);
-        event.registerLayerDefinition(PMModelLayers.GIANT_GLOBE, GiantGlobeModel::createModel);
-        event.registerLayerDefinition(PMModelLayers.SMALL_GLOBE, SmallGlobeModel::createModel);
-        event.registerLayerDefinition(PMModelLayers.TINY_GLOBE, TinyGlobeModel::createModel);
-        event.registerLayerDefinition(PMModelLayers.SATURN_GLOBE, SaturnGlobeModel::createModel);
-        event.registerLayerDefinition(PMModelLayers.URANUS_GLOBE, UranusGlobeModel::createModel);
+    public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
+        Map<ModelResourceLocation, BakedModel> models = event.getModels();
+
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (!(block instanceof GlobeBlock)) continue;
+
+            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(block.asItem());
+            models.computeIfPresent(ModelResourceLocation.inventory(itemId), (id, existing) -> new DynamicGlobeItemModel(existing));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRegisterClientReloadListeners(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(new GlobeModelRegistry());
+        event.registerReloadListener((ResourceManagerReloadListener) manager -> GlobeBakedModelCache.clearCache());
     }
 
     @SubscribeEvent
     public static void onRegisterAdditional(ModelEvent.RegisterAdditional event) {
-        for (ResourceLocation model : SPRINKLER_FILLED) {
-            event.register(ModelResourceLocation.standalone(model));
-        }
-        event.register(ModelResourceLocation.standalone(PMConstant.DECORATE_CARPET));
+        Set<ResourceLocation> standaloneModels = new LinkedHashSet<>();
+
+        Collections.addAll(standaloneModels, SPRINKLER_FILLED);
+        standaloneModels.add(PMConstant.DECORATE_CARPET);
+
+        standaloneModels.add(PantzMod.location("block/normal_stand"));
+        standaloneModels.add(PantzMod.location("block/normal_globe"));
+        standaloneModels.addAll(GlobeModelRegistry.readReferencedModels(Minecraft.getInstance().getResourceManager()));
+
+        standaloneModels.forEach(model -> event.register(ModelResourceLocation.standalone(model)));
     }
 
     @SubscribeEvent

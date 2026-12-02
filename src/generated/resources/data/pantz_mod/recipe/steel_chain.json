@@ -11,7 +11,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
+    "N": {
       "tag": "c:ingots/steel"
     },
     "n": {
@@ -20,7 +20,7 @@
   },
   "pattern": [
     "n",
-    "I",
+    "N",
     "n"
   ],
   "result": {

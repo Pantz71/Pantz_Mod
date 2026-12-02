@@ -1,0 +1,7 @@
+{
+  "parent": "pantz_mod:block/small_stand",
+  "textures": {
+    "particle": "pantz_mod:block/emerald_stand_particle",
+    "texture": "pantz_mod:block/emerald_stand"
+  }
+}

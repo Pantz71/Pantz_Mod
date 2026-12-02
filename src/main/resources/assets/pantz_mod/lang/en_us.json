@@ -187,7 +187,12 @@
   "block.pantz_mod.ganymede_globe": "Ganymede Globe",
 
   "block.pantz_mod.sun_globe": "Sun Globe",
-  "block.pantz_mod.blue_sun_globe": "Blue Sun Globe",
+  "block.pantz_mod.bellatrix_globe": "Bellatrix Globe",
+  "block.pantz_mod.rigel_globe": "Rigel Globe",
+  "block.pantz_mod.sirius_globe": "Sirius Globe",
+  "block.pantz_mod.polaris_globe": "Polaris Globe",
+  "block.pantz_mod.arcturus_globe": "Arcturus Globe",
+  "block.pantz_mod.betelgeuse_globe": "Betelgeuse Globe",
 
   "block.pantz_mod.iris_globe": "Iris Globe",
   

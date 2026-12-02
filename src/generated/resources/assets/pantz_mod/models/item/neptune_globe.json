@@ -1,7 +1,11 @@
 {
-  "parent": "pantz_mod:item/large_globe_stand",
+  "parent": "pantz_mod:block/large_globe",
   "textures": {
-    "globe": "pantz_mod:block/globe/large_planets/neptune",
-    "stand": "pantz_mod:block/iron_globe_stand"
+    "down": "pantz_mod:block/globes/giant_planets/neptune_bottom",
+    "east": "pantz_mod:block/globes/giant_planets/neptune_east",
+    "north": "pantz_mod:block/globes/giant_planets/neptune_north",
+    "south": "pantz_mod:block/globes/giant_planets/neptune_south",
+    "up": "pantz_mod:block/globes/giant_planets/neptune_top",
+    "west": "pantz_mod:block/globes/giant_planets/neptune_west"
   }
 }

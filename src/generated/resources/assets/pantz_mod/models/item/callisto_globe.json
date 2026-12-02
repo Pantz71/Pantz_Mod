@@ -1,7 +1,11 @@
 {
-  "parent": "pantz_mod:item/small_globe_stand",
+  "parent": "pantz_mod:block/small_globe",
   "textures": {
-    "globe": "pantz_mod:block/globe/moons/callisto",
-    "stand": "pantz_mod:block/emerald_globe_stand"
+    "down": "pantz_mod:block/globes/moons/callisto_bottom",
+    "east": "pantz_mod:block/globes/moons/callisto_east",
+    "north": "pantz_mod:block/globes/moons/callisto_north",
+    "south": "pantz_mod:block/globes/moons/callisto_south",
+    "up": "pantz_mod:block/globes/moons/callisto_top",
+    "west": "pantz_mod:block/globes/moons/callisto_west"
   }
 }

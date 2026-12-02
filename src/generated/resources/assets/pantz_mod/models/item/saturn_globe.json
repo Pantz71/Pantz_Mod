@@ -1,7 +1,12 @@
 {
-  "parent": "pantz_mod:item/saturn_globe_stand",
+  "parent": "pantz_mod:block/large_ring_globe",
   "textures": {
-    "globe": "pantz_mod:block/globe/large_planets/saturn",
-    "stand": "pantz_mod:block/copper_globe_stand"
+    "down": "pantz_mod:block/globes/giant_planets/saturn_bottom",
+    "east": "pantz_mod:block/globes/giant_planets/saturn_east",
+    "north": "pantz_mod:block/globes/giant_planets/saturn_north",
+    "ring": "pantz_mod:block/globes/giant_planets/saturn_ring",
+    "south": "pantz_mod:block/globes/giant_planets/saturn_south",
+    "up": "pantz_mod:block/globes/giant_planets/saturn_top",
+    "west": "pantz_mod:block/globes/giant_planets/saturn_west"
   }
 }

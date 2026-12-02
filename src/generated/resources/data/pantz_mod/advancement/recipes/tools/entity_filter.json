@@ -7,11 +7,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_rotten_flesh": {
+    "has_redstone": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:rotten_flesh"
+            "items": "#c:dusts/redstone"
           }
         ]
       },
@@ -27,7 +27,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_rotten_flesh"
+      "has_redstone"
     ]
   ],
   "rewards": {

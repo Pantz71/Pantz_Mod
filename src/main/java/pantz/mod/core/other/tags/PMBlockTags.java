@@ -31,6 +31,12 @@ public class PMBlockTags {
     public static final TagKey<Block> PEDESTALS = blockTag("pedestals");
     public static final TagKey<Block> LOGIC_GATES = blockTag("logic_gates");
     public static final TagKey<Block> PAPER_LANTERNS = blockTag("paper_lanterns");
+    public static final TagKey<Block> GLOBES = blockTag("globes");
+    public static final TagKey<Block> GLOBES_PLANETS = blockTag("globes/planets");
+    public static final TagKey<Block> GLOBES_GIANT_PLANETS = blockTag("globes/giant_planets");
+    public static final TagKey<Block> GLOBES_DWARF_PLANETS = blockTag("globes/dwarf_planets");
+    public static final TagKey<Block> GLOBES_MOONS = blockTag("globes/moons");
+    public static final TagKey<Block> GLOBES_STARS = blockTag("globes/stars");
     public static final TagKey<Block> EXCAVATION_TOOLS_UNDIGGABLE = blockTag("excavation_tools_undiggable");
 
     private static TagKey<Block> blockTag(String name) {

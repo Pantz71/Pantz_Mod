@@ -37,7 +37,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
     protected void registerStatesAndModels() {
         this.block(STEEL_BLOCK);
         this.ironBarsBlock(STEEL_BARS);
-        this.customChainBlock(STEEL_CHAIN, "template_steel_chain");
+        this.customChainBlock(STEEL_CHAIN, mcLoc("block/chain"));
         this.doorBlocks(STEEL_DOOR.get(), STEEL_TRAPDOOR.get());
         this.litableLanternBlock(STEEL_LANTERN, modLoc("block/template_steel_lantern"), modLoc("block/template_hanging_steel_lantern"));
 
@@ -70,25 +70,35 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         this.randomizerBlock(RANDOMIZER);
         this.equalizerBlock(EQUALIZER);
 
-        this.globeBlock(MERCURY_GLOBE, "normal", "normal", "golden", Blocks.GOLD_BLOCK);
-        this.globeBlock(VENUS_GLOBE, "normal", "normal", "golden", Blocks.GOLD_BLOCK);
-        this.globeBlock(EARTH_GLOBE, "normal", "normal", "golden", Blocks.GOLD_BLOCK);
-        this.globeBlock(MARS_GLOBE, "normal", "normal", "golden", Blocks.GOLD_BLOCK);
-        this.globeBlock(JUPITER_GLOBE, "large", "normal", "copper", Blocks.COPPER_BLOCK);
-        this.globeBlock(SATURN_GLOBE, "saturn", "normal", "copper", Blocks.COPPER_BLOCK);
-        this.globeBlock(URANUS_GLOBE, "uranus", "normal", "iron", Blocks.IRON_BLOCK);
-        this.globeBlock(NEPTUNE_GLOBE, "large", "normal", "iron", Blocks.IRON_BLOCK);
-        this.globeBlock(MOON_GLOBE, "small", "normal", "emerald", Blocks.EMERALD_BLOCK);
-        this.globeBlock(IO_GLOBE, "small", "normal", "emerald", Blocks.EMERALD_BLOCK);
-        this.globeBlock(EUROPA_GLOBE, "small", "normal", "emerald", Blocks.EMERALD_BLOCK);
-        this.globeBlock(GANYMEDE_GLOBE, "small", "normal", "emerald", Blocks.EMERALD_BLOCK);
-        this.globeBlock(CALLISTO_GLOBE, "small", "normal", "emerald", Blocks.EMERALD_BLOCK);
-        this.globeBlock(PLUTO_GLOBE, "tiny", "normal", "quartz", mcLoc("block/quartz_block_top"));
-        this.globeBlock(CERES_GLOBE, "tiny", "normal", "quartz", mcLoc("block/quartz_block_top"));
-        this.globeBlock(MAKEMAKE_GLOBE, "tiny", "normal", "quartz", mcLoc("block/quartz_block_top"));
-        this.globeBlock(SUN_GLOBE, "giant", "giant", "amethyst", Blocks.AMETHYST_BLOCK);
-        this.globeBlock(BLUE_SUN_GLOBE, "giant", "giant", "amethyst", Blocks.AMETHYST_BLOCK);
-        this.globeBlock(IRIS_GLOBE, "large", "normal", "diamond", Blocks.DIAMOND_BLOCK);
+        this.globeBlock(MERCURY_GLOBE.get(), "normal_stand", "golden_stand", "normal_globe", "planets/mercury", "golden_stand_particle", false);
+        this.globeBlock(VENUS_GLOBE.get(), "normal_stand", "golden_stand", "normal_globe", "planets/venus", "golden_stand_particle", false);
+        this.globeBlock(EARTH_GLOBE.get(), "normal_stand", "golden_stand", "normal_globe", "planets/earth", "golden_stand_particle", false);
+        this.globeBlock(MARS_GLOBE.get(), "normal_stand", "golden_stand", "normal_globe", "planets/mars", "golden_stand_particle", false);
+
+        this.globeBlock(JUPITER_GLOBE.get(), "large_stand", "copper_stand", "large_globe", "giant_planets/jupiter", "copper_stand_particle", false);
+        this.globeBlock(SATURN_GLOBE.get(), "large_stand", "copper_stand", "large_ring_globe", "giant_planets/saturn", "copper_stand_particle", true);
+        this.globeBlock(URANUS_GLOBE.get(), "large_stand", "iron_stand", "large_globe", "giant_planets/uranus", "iron_stand_particle", false);
+        this.globeBlock(NEPTUNE_GLOBE.get(), "large_stand", "iron_stand", "large_globe", "giant_planets/neptune", "iron_stand_particle", false);
+
+        this.globeBlock(MOON_GLOBE.get(), "small_stand", "emerald_stand", "small_globe", "moons/moon", "emerald_stand_particle", false);
+        this.globeBlock(IO_GLOBE.get(), "small_stand", "emerald_stand", "small_globe", "moons/io", "emerald_stand_particle", false);
+        this.globeBlock(EUROPA_GLOBE.get(), "small_stand", "emerald_stand", "small_globe", "moons/europa", "emerald_stand_particle", false);
+        this.globeBlock(GANYMEDE_GLOBE.get(), "small_stand", "emerald_stand", "small_globe", "moons/ganymede", "emerald_stand_particle", false);
+        this.globeBlock(CALLISTO_GLOBE.get(), "small_stand", "emerald_stand", "small_globe", "moons/callisto", "emerald_stand_particle", false);
+
+        this.globeBlock(PLUTO_GLOBE.get(), "tiny_stand", "quartz_stand", "tiny_globe", "dwarf_planets/pluto", "quartz_stand_particle", false);
+        this.globeBlock(CERES_GLOBE.get(), "tiny_stand", "quartz_stand", "tiny_globe", "dwarf_planets/ceres", "quartz_stand_particle", false);
+        this.globeBlock(MAKEMAKE_GLOBE.get(), "tiny_stand", "quartz_stand", "tiny_globe", "dwarf_planets/makemake", "quartz_stand_particle", false);
+
+        this.globeBlock(SUN_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/sun", "amethyst_stand_particle", false);
+        this.globeBlock(BELLATRIX_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/bellatrix", "amethyst_stand_particle", false);
+        this.globeBlock(RIGEL_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/rigel", "amethyst_stand_particle", false);
+        this.globeBlock(SIRIUS_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/sirius", "amethyst_stand_particle", false);
+        this.globeBlock(POLARIS_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/polaris", "amethyst_stand_particle", false);
+        this.globeBlock(ARCTURUS_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/arcturus", "amethyst_stand_particle", false);
+        this.globeBlock(BETELGEUSE_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/betelgeuse", "amethyst_stand_particle", false);
+
+        this.globeBlock(IRIS_GLOBE.get(), "large_stand", "diamond_stand", "large_globe", "giant_planets/iris", "diamond_stand_particle", false);
 
         this.itemStandBlock(ITEM_STAND);
         this.itemStandBlock(GLOW_ITEM_STAND);
@@ -419,34 +429,57 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         return builder.part().modelFile(modelFile).rotationY(rotY).addModel().condition(BlockStateProperties.HORIZONTAL_FACING, direction);
     }
 
-    private void globeBlock(DeferredBlock<Block> block, String model, String stand, String standTexture, Block blockParticle) {
-        globeBlock(block, modLoc("item/" + model + "_globe_stand"), modLoc("block/" + stand + "_globe_stand"), modLoc("block/" + standTexture + "_globe_stand"), blockTexture(blockParticle));
-    }
+    private void globeBlock(Block block, ResourceLocation stand, ResourceLocation standTexture, ResourceLocation globe, ResourceLocation globeTexture, ResourceLocation particle, boolean ring) {
+        String name = name(block);
 
-    private void globeBlock(DeferredBlock<Block> block, String model, String stand, String standTexture, ResourceLocation texture) {
-        globeBlock(block, modLoc("item/" + model + "_globe_stand"), modLoc("block/" + stand + "_globe_stand"), modLoc("block/" + standTexture + "_globe_stand"), texture);
-    }
-
-    private void globeBlock(DeferredBlock<Block> block, ResourceLocation model, ResourceLocation stand, ResourceLocation standTexture, ResourceLocation particle) {
-        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
-            Direction facing = state.getValue(HorizontalDirectionalBlock.FACING);
-            return ConfiguredModel.builder()
-                    .modelFile(models()
-                            .withExistingParent(name(block.get()), stand)
-                            .texture("stand", standTexture)
-                            .texture("particle", particle))
-                    .rotationY((int) facing.toYRot())
-                    .build();
-        }, BlockStateProperties.WATERLOGGED, PMBlockStateProperties.GLOWING);
-
-        ResourceLocation texturePath = PantzMod.location("planets/earth");
-        if (block.get() instanceof GlobeBlock globeBlock) {
-            texturePath = globeBlock.getTexture();
+        if (ring) {
+            models().withExistingParent(name, globe)
+                    .texture("north", suffix(globeTexture, "_north"))
+                    .texture("east", suffix(globeTexture, "_east"))
+                    .texture("south", suffix(globeTexture, "_south"))
+                    .texture("west", suffix(globeTexture, "_west"))
+                    .texture("up", suffix(globeTexture, "_top"))
+                    .texture("down", suffix(globeTexture, "_bottom"))
+                    .texture("ring", suffix(globeTexture, "_ring"));
+        } else {
+            models().withExistingParent(name, globe)
+                    .texture("north", suffix(globeTexture, "_north"))
+                    .texture("east", suffix(globeTexture, "_east"))
+                    .texture("south", suffix(globeTexture, "_south"))
+                    .texture("west", suffix(globeTexture, "_west"))
+                    .texture("up", suffix(globeTexture, "_top"))
+                    .texture("down", suffix(globeTexture, "_bottom"));
         }
 
-        this.itemModels().withExistingParent(name(block.get()), model)
-                .texture("stand", standTexture)
-                .texture("globe", prefix("block/globe/", texturePath));
+        getVariantBuilder(block).forAllStatesExcept(state -> {
+            Direction direction = state.getValue(GlobeBlock.FACING);
+
+            ModelFile model = models().withExistingParent(name + "_stand", stand).texture("texture", standTexture).texture("particle", particle);
+
+            return ConfiguredModel.builder().modelFile(model).rotationY(((int) direction.toYRot() + 180) % 360).build();
+        }, GlobeBlock.GLOWING, GlobeBlock.POWERED);
+        if (ring) {
+            itemModels().withExistingParent(name, globe)
+                    .texture("north", suffix(globeTexture, "_north"))
+                    .texture("east", suffix(globeTexture, "_east"))
+                    .texture("south", suffix(globeTexture, "_south"))
+                    .texture("west", suffix(globeTexture, "_west"))
+                    .texture("up", suffix(globeTexture, "_top"))
+                    .texture("down", suffix(globeTexture, "_bottom"))
+                    .texture("ring", suffix(globeTexture, "_ring"));
+        } else {
+            itemModels().withExistingParent(name, globe)
+                    .texture("north", suffix(globeTexture, "_north"))
+                    .texture("east", suffix(globeTexture, "_east"))
+                    .texture("south", suffix(globeTexture, "_south"))
+                    .texture("west", suffix(globeTexture, "_west"))
+                    .texture("up", suffix(globeTexture, "_top"))
+                    .texture("down", suffix(globeTexture, "_bottom"));
+        }
+    }
+
+    private void globeBlock(Block block, String stand, String standTexture, String globe, String globeTexture, String particle, boolean ring) {
+        globeBlock(block, modLoc("block/" + stand), modLoc("block/" + standTexture), modLoc("block/" + globe), modLoc("block/globes/" + globeTexture), modLoc("block/" + particle), ring);
     }
 
     private void enderporterBlock(DeferredBlock<Block> block) {
@@ -535,8 +568,8 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
     }
 
     private void litableLanternBlock(DeferredBlock<Block> block, ResourceLocation baseParent, ResourceLocation hangingParent) {
-        String baseName = name(block.get()), hangingSuffix = "_hanging", litSuffix = "_on";
-        ResourceLocation baseTexture = blockTexture(block.get()), litTexture = suffix(baseTexture, litSuffix);
+        String name = name(block.get());
+        ResourceLocation baseTexture = blockTexture(block.get()), litTexture = suffix(baseTexture, "_on");
 
         getVariantBuilder(block.get()).forAllStates(state -> {
             boolean hanging = state.getValue(BlockStateProperties.HANGING);
@@ -544,13 +577,10 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
 
             ResourceLocation parent = hanging ? hangingParent : baseParent;
             ResourceLocation texture = lit ? litTexture : baseTexture;
+            String modelName = hanging ? name + "_hanging" : lit ? name + "_on" : name;
+            ModelFile model = models().withExistingParent(modelName, parent).texture("texture", texture);
 
-            StringBuilder modelName = new StringBuilder(baseName);
-            if (lit) modelName.append(litSuffix);
-            if (hanging) modelName.append(hangingSuffix);
-
-            return ConfiguredModel.builder().modelFile(models()
-                    .withExistingParent(modelName.toString(), parent).texture("texture", texture).renderType("cutout")).build();
+            return ConfiguredModel.builder().modelFile(model).build();
         });
 
         generatedItem(block.get(), "item");
@@ -681,9 +711,9 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         blockItem(block.get());
     }
 
-    public void customChainBlock(DeferredBlock<Block> chainBlock, String parent) {
+    public void customChainBlock(DeferredBlock<Block> chainBlock, ResourceLocation parent) {
         Block block = chainBlock.get();
-        ModelFile chain = models().withExistingParent(name(block), PantzMod.MOD_ID + ":block/" + parent).texture("all", blockTexture(block)).renderType("cutout");
+        ModelFile chain = models().withExistingParent(name(block), parent).texture("all", blockTexture(block)).renderType("cutout");
         this.getVariantBuilder(block).forAllStatesExcept(state -> {
             Axis axis = state.getValue(BlockStateProperties.AXIS);
 

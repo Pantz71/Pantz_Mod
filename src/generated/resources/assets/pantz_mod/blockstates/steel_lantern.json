@@ -19,10 +19,10 @@
       "model": "pantz_mod:block/steel_lantern_hanging"
     },
     "hanging=true,lit=true,waterlogged=false": {
-      "model": "pantz_mod:block/steel_lantern_on_hanging"
+      "model": "pantz_mod:block/steel_lantern_hanging"
     },
     "hanging=true,lit=true,waterlogged=true": {
-      "model": "pantz_mod:block/steel_lantern_on_hanging"
+      "model": "pantz_mod:block/steel_lantern_hanging"
     }
   }
 }

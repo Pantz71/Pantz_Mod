@@ -1,0 +1,7 @@
+{
+  "parent": "pantz_mod:block/large_stand",
+  "textures": {
+    "particle": "pantz_mod:block/copper_stand_particle",
+    "texture": "pantz_mod:block/copper_stand"
+  }
+}

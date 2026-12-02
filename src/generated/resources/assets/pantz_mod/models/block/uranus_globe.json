@@ -1,7 +1,11 @@
 {
-  "parent": "pantz_mod:block/normal_globe_stand",
+  "parent": "pantz_mod:block/large_globe",
   "textures": {
-    "particle": "minecraft:block/iron_block",
-    "stand": "pantz_mod:block/iron_globe_stand"
+    "down": "pantz_mod:block/globes/giant_planets/uranus_bottom",
+    "east": "pantz_mod:block/globes/giant_planets/uranus_east",
+    "north": "pantz_mod:block/globes/giant_planets/uranus_north",
+    "south": "pantz_mod:block/globes/giant_planets/uranus_south",
+    "up": "pantz_mod:block/globes/giant_planets/uranus_top",
+    "west": "pantz_mod:block/globes/giant_planets/uranus_west"
   }
 }

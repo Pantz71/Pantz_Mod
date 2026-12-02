@@ -4,6 +4,7 @@ import com.teamabnormals.blueprint.core.other.tags.BlueprintBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -12,16 +13,16 @@ import net.minecraft.world.level.block.*;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.Nullable;
-import pantz.mod.common.block.LogicGateBlock;
-import pantz.mod.common.block.NotGateBlock;
-import pantz.mod.common.block.PaperLanternBlock;
-import pantz.mod.common.block.PedestalBlock;
+import pantz.mod.common.block.*;
+import pantz.mod.common.utils.enums.GlobeSize;
 import pantz.mod.core.PantzMod;
-import pantz.mod.core.other.tags.PMBlockTags;
 
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Predicate;
 
 import static pantz.mod.core.other.tags.PMBlockTags.*;
 import static pantz.mod.core.registry.PMBlocks.*;
@@ -33,6 +34,27 @@ public class PMBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        this.tag(REDSTONE_LAMPS, block -> block instanceof RedstoneLampBlock).add(Blocks.REDSTONE_LAMP);
+        this.tag(PAPER_LANTERNS, block -> block instanceof PaperLanternBlock);
+        this.tag(PEDESTALS, block -> block instanceof PedestalBlock);
+        this.tag(LOGIC_GATES, block -> block instanceof LogicGateBlock || block instanceof NotGateBlock);
+        this.tag(GLOBES_PLANETS, block -> block instanceof GlobeBlock globe && globe.getSize() == GlobeSize.NORMAL);
+        this.tag(GLOBES_GIANT_PLANETS, block -> block instanceof GlobeBlock globe && globe.getSize() == GlobeSize.LARGE);
+        this.tag(GLOBES_DWARF_PLANETS, block -> block instanceof GlobeBlock globe && globe.getSize() == GlobeSize.TINY);
+        this.tag(GLOBES_MOONS, block -> block instanceof GlobeBlock globe && globe.getSize() == GlobeSize.SMALL);
+        this.tag(GLOBES_STARS, block -> block instanceof GlobeBlock globe && globe.getSize() == GlobeSize.GIANT);
+
+        this.tag(BlockTags.SLABS, block -> block instanceof SlabBlock);
+        this.tag(BlockTags.STAIRS, block -> block instanceof StairBlock);
+        this.tag(BlockTags.WALLS, block -> block instanceof WallBlock);
+        this.tag(BlockTags.DOORS, block -> block instanceof DoorBlock);
+        this.tag(BlockTags.TRAPDOORS, block -> block instanceof TrapDoorBlock);
+        this.tag(BlueprintBlockTags.WOODEN_LADDERS, block -> block instanceof LadderBlock);
+
+        this.addColored(Tags.Blocks.DYED,"{color}_redstone_lamp");
+        this.addColored(Tags.Blocks.DYED,"{color}_paper_lantern");
+
+
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(PEDESTALS).add(STEEL_BLOCK.get(), STEEL_BARS.get(), STEEL_DOOR.get(), STEEL_TRAPDOOR.get(), STEEL_LANTERN.get(), STEEL_CHAIN.get(),
                 STEEL_BRICKS.get(), STEEL_BRICK_STAIRS.get(), STEEL_BRICK_SLAB.get(), STEEL_BRICK_WALL.get(), STEEL_INGOT.get(),
                 SULFUR.get(), SULFUR_BLOCK.get(), POLISHED_SULFUR.get(), POLISHED_SULFUR_STAIRS.get(), POLISHED_SULFUR_SLAB.get(), POLISHED_SULFUR_WALL.get(),
@@ -59,6 +81,7 @@ public class PMBlockTagsProvider extends BlockTagsProvider {
         this.tag(BlockTags.BEACON_BASE_BLOCKS).add(STEEL_BLOCK.get());
         this.tag(Tags.Blocks.CHAINS).add(STEEL_CHAIN.get());
         this.tag(EXCAVATION_TOOLS_UNDIGGABLE).addTag(Tags.Blocks.ORES).addTag(Tags.Blocks.VILLAGER_JOB_SITES);
+        this.tag(GLOBES).addTag(GLOBES_PLANETS).addTag(GLOBES_GIANT_PLANETS).addTag(GLOBES_DWARF_PLANETS).addTag(GLOBES_STARS).addTag(GLOBES_MOONS);
 
         this.tag(Tags.Blocks.STORAGE_BLOCKS).addTag(STORAGE_BLOCKS_STEEL).addTag(STORAGE_BLOCKS_SULFUR)
                 .addTag(STORAGE_BLOCKS_LEATHER).addTag(STORAGE_BLOCKS_RABBIT_HIDE).addTag(STORAGE_BLOCKS_PHANTOM_MEMBRANE)
@@ -92,44 +115,6 @@ public class PMBlockTagsProvider extends BlockTagsProvider {
 
         this.tag(Tags.Blocks.GLASS_BLOCKS).addTag(GLASS_BLOCKS_CHORUS).addTag(GLASS_BLOCKS_SOUL).addTag(GLASS_BLOCKS_ECHO);
         this.tag(Tags.Blocks.GLASS_PANES).addTag(GLASS_PANES_CHORUS).addTag(GLASS_PANES_SOUL).addTag(GLASS_PANES_ECHO);
-
-        BLOCKS.getDeferredRegister().getEntries().forEach((registry -> {
-            Block block = registry.get();
-            if (block instanceof RedstoneLampBlock) {
-                this.tag(REDSTONE_LAMPS).add(block, Blocks.REDSTONE_LAMP);
-            }
-            if (block instanceof PaperLanternBlock) {
-                this.tag(PAPER_LANTERNS).add(block);
-            }
-            if (block instanceof PedestalBlock) {
-                this.tag(PEDESTALS).add(block);
-            }
-            if (block instanceof LogicGateBlock || block instanceof NotGateBlock) {
-                this.tag(LOGIC_GATES).add(block);
-            }
-            if (block instanceof SlabBlock) {
-                this.tag(BlockTags.SLABS).add(block);
-            }
-            if (block instanceof StairBlock) {
-                this.tag(BlockTags.STAIRS).add(block);
-            }
-            if (block instanceof WallBlock) {
-                this.tag(BlockTags.WALLS).add(block);
-            }
-            if (block instanceof DoorBlock) {
-                this.tag(BlockTags.DOORS).add(block);
-            }
-            if (block instanceof TrapDoorBlock) {
-                this.tag(BlockTags.TRAPDOORS).add(block);
-            }
-            if (block instanceof LadderBlock) {
-                this.tag(BlueprintBlockTags.WOODEN_LADDERS).add(block);
-            }
-        }
-        ));
-
-        this.addColored(Tags.Blocks.DYED,"{color}_redstone_lamp");
-        this.addColored(Tags.Blocks.DYED,"{color}_paper_lantern");
     }
 
     private void addColored(TagKey<Block> group, String pattern) {
@@ -152,5 +137,16 @@ public class PMBlockTagsProvider extends BlockTagsProvider {
         } catch (IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException e) {
             throw new IllegalStateException(Tags.Blocks.class.getName() + " is missing tag name: " + name);
         }
+    }
+
+    public IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> tag(TagKey<Block> tag, Predicate<? super Block> predicate, Block... exclude) {
+        Set<Block> excluded = Set.of(exclude);
+        Block[] blocks = BLOCKS.getDeferredRegister().getEntries().stream()
+                .map(DeferredHolder::get)
+                .filter(predicate)
+                .filter(block -> !excluded.contains(block))
+                .toArray(Block[]::new);
+
+        return this.tag(tag).add(blocks);
     }
 }

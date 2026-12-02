@@ -144,7 +144,8 @@ public class PMDataRemolderProvider extends RemolderProvider {
                         addEntry(0, damagedPool(STEEL_CHESTPLATE.get(), 8, 0.8f, 1f)),
                         addEntry(0, damagedPool(STEEL_HELMET.get(), 8, 0.8f, 1f)),
                         addEntry(2, lootPool(URANUS_GLOBE.get(), 1)),
-                        addEntry(2, lootPool(NEPTUNE_GLOBE.get(), 1))
+                        addEntry(2, lootPool(NEPTUNE_GLOBE.get(), 1)),
+                        addEntry(2, lootPool(POLARIS_GLOBE.get(), 1))
                 ));
 
         this.lootRemolder(BuiltInLootTables.BASTION_OTHER)
@@ -175,6 +176,7 @@ public class PMDataRemolderProvider extends RemolderProvider {
                         addEntry(0, lootPool(DYNAMITE.get(), 3, 1, 2)),
                         addEntry(1, lootPool(JUPITER_GLOBE.get(), 8)),
                         addEntry(1, lootPool(SATURN_GLOBE.get(), 8)),
+                        addEntry(1, lootPool(BETELGEUSE_GLOBE.get(), 8)),
                         addEntry(0, lootPool(STEEL_HORSE_ARMOR.get(), 10)),
                         addEntry(1, LootItem.lootTableItem(POTION_SATCHEL.get()).setWeight(1).apply(SetItemLootTableFunction.setLootTable(PMLootTables.POTION_SATCHEL)).build())
                 ));
@@ -190,6 +192,8 @@ public class PMDataRemolderProvider extends RemolderProvider {
                         addEntry(0, enchantedPool(STEEL_PICKAXE.get(), 3, 20, 39,  provider)),
                         addEntry(1, lootPool(PLUTO_GLOBE.get(), 1)),
                         addEntry(1, lootPool(IRIS_GLOBE.get(), 1)),
+                        addEntry(1, lootPool(RIGEL_GLOBE.get(), 1)),
+                        addEntry(1, lootPool(SIRIUS_GLOBE.get(), 1)),
                         addEntry(1, LootItem.lootTableItem(POTION_SATCHEL.get()).setWeight(1).apply(SetItemLootTableFunction.setLootTable(PMLootTables.POTION_SATCHEL)).build())
                 ));
 
@@ -261,7 +265,12 @@ public class PMDataRemolderProvider extends RemolderProvider {
 
         this.lootRemolder(BuiltInLootTables.TRIAL_CHAMBERS_REWARD_OMINOUS_UNIQUE)
                 .remolder(sequence(
-                        addEntry(0, lootPool(BLUE_SUN_GLOBE.get(), 1)),
+                        addEntry(0, lootPool(BELLATRIX_GLOBE.get(), 1)),
+                        addEntry(0, lootPool(RIGEL_GLOBE.get(), 1)),
+                        addEntry(0, lootPool(SIRIUS_GLOBE.get(), 1)),
+                        addEntry(0, lootPool(POLARIS_GLOBE.get(), 1)),
+                        addEntry(0, lootPool(ARCTURUS_GLOBE.get(), 1)),
+                        addEntry(0, lootPool(BETELGEUSE_GLOBE.get(), 1)),
                         addEntry(0, enchantedPool(DIAMOND_EXCAVATOR.get(), 3, 20, 39, provider)),
                         addEntry(0, enchantedPool(DIAMOND_HAMMER.get(), 3, 20, 39, provider))
                 ));

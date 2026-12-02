@@ -4,12 +4,14 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -34,14 +36,16 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.entity.GlobeBlockEntity;
 import pantz.mod.common.utils.PMBlockStateProperties;
+import pantz.mod.common.utils.enums.GlobeSize;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.registry.PMBlockEntityTypes;
+import pantz.mod.core.registry.PMDataComponents;
 
 public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBlock {
     private static final MapCodec<GlobeBlock> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
                     Properties.CODEC.fieldOf("properties").forGetter(block -> block.properties),
-                    ResourceLocation.CODEC.fieldOf("texture").forGetter(block -> block.texture)
+                    GlobeSize.CODEC.fieldOf("size").forGetter(block -> block.size)
             ).apply(instance, GlobeBlock::new)
     );
 
@@ -49,20 +53,18 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty GLOWING = PMBlockStateProperties.GLOWING;
 
-    public static final VoxelShape SHAPE = Shapes.or(
-            Block.box(2, 0, 2, 14, 12, 14)
-    );
+    private static final VoxelShape SHAPE_1 = Shapes.block();
+    private static final VoxelShape SHAPE_2 = Shapes.or(Block.box(1, 0, 1, 15, 14, 15));
+    private static final VoxelShape SHAPE_3 = Shapes.or(Block.box(2, 0, 2, 14, 12, 14));
+    private static final VoxelShape SHAPE_4 = Shapes.or(Block.box(3, 0, 3, 13, 10, 13));
+    private static final VoxelShape SHAPE_5 = Shapes.or(Block.box(4, 0, 4, 12, 8, 12));
 
-    private final ResourceLocation texture;
+    private final GlobeSize size;
 
-    public GlobeBlock(Properties pProperties, @NotNull ResourceLocation texture) {
+    public GlobeBlock(Properties pProperties, @NotNull GlobeSize size) {
         super(pProperties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(POWERED, false).setValue(GLOWING, false));
-        this.texture = texture;
-    }
-
-    public ResourceLocation getTexture() {
-        return texture;
+        this.size = size;
     }
 
     @Override
@@ -70,9 +72,28 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
         return CODEC;
     }
 
+    public GlobeSize getSize() {
+        return this.size;
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof GlobeBlockEntity be) {
+            ResourceLocation type = stack.get(PMDataComponents.GLOBE_TYPE.get());
+            be.setGlobeType(type != null ? type : BuiltInRegistries.BLOCK.getKey(this));
+        }
+    }
+
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return switch (this.size) {
+            case GIANT -> SHAPE_1;
+            case LARGE -> SHAPE_2;
+            case NORMAL -> SHAPE_3;
+            case SMALL -> SHAPE_4;
+            case TINY -> SHAPE_5;
+        };
     }
 
     @Override
@@ -80,9 +101,7 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
         BlockEntity be = level.getBlockEntity(pos);
         if (!(be instanceof GlobeBlockEntity globe)) return InteractionResult.PASS;
 
-        if (!level.isClientSide()) {
-            globe.spin();
-        }
+        globe.spin();
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
@@ -108,7 +127,7 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
         boolean powered = ctx.getLevel().hasNeighborSignal(ctx.getClickedPos());
-        return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection()).setValue(POWERED, powered);
+        return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite()).setValue(POWERED, powered);
     }
 
     @Override

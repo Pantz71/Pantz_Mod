@@ -1,7 +1,11 @@
 {
-  "parent": "pantz_mod:item/tiny_globe_stand",
+  "parent": "pantz_mod:block/tiny_globe",
   "textures": {
-    "globe": "pantz_mod:block/globe/dwarf_planets/makemake",
-    "stand": "pantz_mod:block/quartz_globe_stand"
+    "down": "pantz_mod:block/globes/dwarf_planets/makemake_bottom",
+    "east": "pantz_mod:block/globes/dwarf_planets/makemake_east",
+    "north": "pantz_mod:block/globes/dwarf_planets/makemake_north",
+    "south": "pantz_mod:block/globes/dwarf_planets/makemake_south",
+    "up": "pantz_mod:block/globes/dwarf_planets/makemake_top",
+    "west": "pantz_mod:block/globes/dwarf_planets/makemake_west"
   }
 }

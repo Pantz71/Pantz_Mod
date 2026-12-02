@@ -1,5 +1,6 @@
 package pantz.mod.core;
 
+import com.mojang.logging.LogUtils;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -19,7 +20,9 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
 import pantz.mod.core.data.client.PMBlockStateProvider;
+import pantz.mod.core.data.client.PMGlobeModelDataProvider;
 import pantz.mod.core.data.client.PMItemModelProvider;
 import pantz.mod.core.data.client.PMSpriteSourceProvider;
 import pantz.mod.core.data.server.*;
@@ -34,6 +37,7 @@ import java.util.concurrent.CompletableFuture;
 public class PantzMod {
     public static final String MOD_ID = "pantz_mod";
     public static final RegistryHelper REGISTRY_HELPER = RegistryHelper.create(MOD_ID, helper -> helper.putSubHelper(Registries.BLOCK, new PMBlockSubRegistryHelper(helper)));
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public PantzMod(IEventBus bus, ModContainer container) {
         PMBlocks.BLOCKS.register(bus);
@@ -79,6 +83,7 @@ public class PantzMod {
         gen.addProvider(client, new PMBlockStateProvider(output, helper));
         gen.addProvider(client, new PMItemModelProvider(output, helper));
         gen.addProvider(client, new PMSpriteSourceProvider(output, provider, helper));
+        gen.addProvider(client, new PMGlobeModelDataProvider(output, provider));
 
         boolean server = event.includeServer();
         PMDatapackBuiltinEntriesProvider datapackEntries = new PMDatapackBuiltinEntriesProvider(output, provider);

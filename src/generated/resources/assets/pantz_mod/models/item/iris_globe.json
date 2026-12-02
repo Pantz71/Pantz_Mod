@@ -1,7 +1,11 @@
 {
-  "parent": "pantz_mod:item/large_globe_stand",
+  "parent": "pantz_mod:block/large_globe",
   "textures": {
-    "globe": "pantz_mod:block/globe/large_planets/iris",
-    "stand": "pantz_mod:block/diamond_globe_stand"
+    "down": "pantz_mod:block/globes/giant_planets/iris_bottom",
+    "east": "pantz_mod:block/globes/giant_planets/iris_east",
+    "north": "pantz_mod:block/globes/giant_planets/iris_north",
+    "south": "pantz_mod:block/globes/giant_planets/iris_south",
+    "up": "pantz_mod:block/globes/giant_planets/iris_top",
+    "west": "pantz_mod:block/globes/giant_planets/iris_west"
   }
 }

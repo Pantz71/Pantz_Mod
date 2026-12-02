@@ -1,7 +1,11 @@
 {
-  "parent": "pantz_mod:item/normal_globe_stand",
+  "parent": "pantz_mod:block/normal_globe",
   "textures": {
-    "globe": "pantz_mod:block/globe/planets/venus",
-    "stand": "pantz_mod:block/golden_globe_stand"
+    "down": "pantz_mod:block/globes/planets/venus_bottom",
+    "east": "pantz_mod:block/globes/planets/venus_east",
+    "north": "pantz_mod:block/globes/planets/venus_north",
+    "south": "pantz_mod:block/globes/planets/venus_south",
+    "up": "pantz_mod:block/globes/planets/venus_top",
+    "west": "pantz_mod:block/globes/planets/venus_west"
   }
 }

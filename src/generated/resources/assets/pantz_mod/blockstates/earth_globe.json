@@ -1,34 +1,19 @@
 {
   "variants": {
-    "facing=east,powered=false": {
-      "model": "pantz_mod:block/earth_globe",
-      "y": 270
-    },
-    "facing=east,powered=true": {
-      "model": "pantz_mod:block/earth_globe",
-      "y": 270
-    },
-    "facing=north,powered=false": {
-      "model": "pantz_mod:block/earth_globe",
-      "y": 180
-    },
-    "facing=north,powered=true": {
-      "model": "pantz_mod:block/earth_globe",
-      "y": 180
-    },
-    "facing=south,powered=false": {
-      "model": "pantz_mod:block/earth_globe"
-    },
-    "facing=south,powered=true": {
-      "model": "pantz_mod:block/earth_globe"
-    },
-    "facing=west,powered=false": {
-      "model": "pantz_mod:block/earth_globe",
+    "facing=east": {
+      "model": "pantz_mod:block/earth_globe_stand",
       "y": 90
     },
-    "facing=west,powered=true": {
-      "model": "pantz_mod:block/earth_globe",
-      "y": 90
+    "facing=north": {
+      "model": "pantz_mod:block/earth_globe_stand"
+    },
+    "facing=south": {
+      "model": "pantz_mod:block/earth_globe_stand",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pantz_mod:block/earth_globe_stand",
+      "y": 270
     }
   }
 }

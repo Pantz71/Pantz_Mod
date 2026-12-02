@@ -47,6 +47,12 @@ public class PMItemTags {
     public static final TagKey<Item> DYNAMITES = itemTag("dynamites");
     public static final TagKey<Item> PAPER_LANTERNS = itemTag("paper_lanterns");
     public static final TagKey<Item> KEYS = itemTag("keys");
+    public static final TagKey<Item> GLOBES = itemTag("globes");
+    public static final TagKey<Item> GLOBES_PLANETS = itemTag("globes/planets");
+    public static final TagKey<Item> GLOBES_GIANT_PLANETS = itemTag("globes/giant_planets");
+    public static final TagKey<Item> GLOBES_DWARF_PLANETS = itemTag("globes/dwarf_planets");
+    public static final TagKey<Item> GLOBES_MOONS = itemTag("globes/moons");
+    public static final TagKey<Item> GLOBES_STARS = itemTag("globes/stars");
 
     public static final TagKey<Item> PLACEABLE_ITEMS = TagUtil.itemTag(PMConstant.CAVERNS_AND_CHASMS, "placeable_items");
 

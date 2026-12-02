@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#pantz_mod:globes/planets",
+    "#pantz_mod:globes/giant_planets",
+    "#pantz_mod:globes/dwarf_planets",
+    "#pantz_mod:globes/stars",
+    "#pantz_mod:globes/moons"
+  ]
+}

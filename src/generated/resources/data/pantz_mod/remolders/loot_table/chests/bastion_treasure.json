@@ -212,6 +212,14 @@
         "type": "minecraft:item",
         "name": "pantz_mod:neptune_globe"
       }
+    },
+    {
+      "type": "add",
+      "target": "pools[2].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "name": "pantz_mod:polaris_globe"
+      }
     }
   ],
   "selector": "minecraft:loot_table/chests/bastion_treasure"

@@ -27,7 +27,7 @@ public class PMTiers {
     public static class PMArmorMaterials {
         public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, PantzMod.MOD_ID);
 
-        public static final DeferredHolder<ArmorMaterial, ArmorMaterial> STEEL = register("steel", defense(2, 6, 7, 2, 6), 11, PMSoundEvents.ARMOR_EQUIP_STEEL, 0.0F, 0.0F, () -> Ingredient.of(PMItemTags.INGOTS_STEEL));
+        public static final DeferredHolder<ArmorMaterial, ArmorMaterial> STEEL = register("steel", defense(2, 6, 7, 3, 6), 15, PMSoundEvents.ARMOR_EQUIP_STEEL, 3.0F, 0.0F, () -> Ingredient.of(PMItemTags.INGOTS_STEEL));
 
         public static EnumMap<Type, Integer> defense(int boots, int leggings, int chestplate, int helmet, int body) {
             return Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
