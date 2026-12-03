@@ -21,9 +21,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import pantz.mod.common.block.PedestalBlock;
 import pantz.mod.common.block.entity.PedestalBlockEntity;
+import pantz.mod.common.utils.enums.PedestalPart;
 import pantz.mod.core.other.PMConstant;
 import pantz.mod.core.other.tags.PMItemTags;
 
@@ -38,10 +40,18 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
         this.itemRenderer = ctx.getItemRenderer();
     }
 
+    private static boolean canRender(BlockState state) {
+        if (!state.hasProperty(PedestalBlock.PART)) return true;
+        PedestalPart part = state.getValue(PedestalBlock.PART);
+        return part == PedestalPart.TOP || part == PedestalPart.NONE;
+    }
+
     @Override
     public void render(PedestalBlockEntity be, float partialTicks, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
-        renderCarpet(be, stack, buffer, light, overlay);
+        BlockState state = be.getBlockState();
+        if (!canRender(state)) return;
 
+        renderCarpet(be, stack, buffer, light, overlay);
         ItemStack item = be.getItem();
         if (item.isEmpty()) return;
 

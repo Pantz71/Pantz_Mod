@@ -4,6 +4,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import pantz.mod.common.utils.enums.PedestalPart;
 
 public class PMBlockStateProperties {
     public static final BooleanProperty FILTERED = BooleanProperty.create("filtered");
@@ -15,6 +16,7 @@ public class PMBlockStateProperties {
     public static final BooleanProperty GLOWING = BooleanProperty.create("glowing");
     public static final IntegerProperty FILLED = IntegerProperty.create("filled", 0, 4);
     public static final BooleanProperty DECORATED = BooleanProperty.create("decorated");
+    public static final EnumProperty<PedestalPart> PART = EnumProperty.create("part", PedestalPart.class);
 
     public static final BooleanProperty TOP = BooleanProperty.create("top");
     public static final BooleanProperty BOTTOM = BooleanProperty.create("bottom");

@@ -42,13 +42,8 @@ public class ItemStandBlockEntity extends BlockEntity {
     }
 
     public void drops() {
-        SimpleContainer inv = new SimpleContainer(itemHandler.getSlots());
-        for(int i = 0; i < itemHandler.getSlots(); i++) {
-            inv.setItem(i, itemHandler.getStackInSlot(i));
-        }
-
-        if (this.level == null) return;
-        Containers.dropContents(this.level, this.worldPosition, inv);
+        if (this.level == null || this.level.isClientSide()) return;
+        Containers.dropItemStack(this.level, this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(), getItem());
     }
 
     public ItemStackHandler getItemHandler() {

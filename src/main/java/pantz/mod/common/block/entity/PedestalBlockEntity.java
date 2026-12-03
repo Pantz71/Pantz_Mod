@@ -1,8 +1,10 @@
 package pantz.mod.common.block.entity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -24,12 +26,13 @@ public class PedestalBlockEntity extends BlockEntity {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
-            if (level != null) {
-                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+            if (level != null && !level.isClientSide()) {
+                notifyColumnOutputSignal();
+                syncToClient();
             }
         }
     };
-    private ResourceLocation carpetTexture = null;
+    private @Nullable ResourceLocation carpetTexture;
     private ItemStack carpetItem = ItemStack.EMPTY;
 
     public PedestalBlockEntity(BlockPos pos, BlockState state) {
@@ -48,17 +51,15 @@ public class PedestalBlockEntity extends BlockEntity {
         return !this.carpetItem.isEmpty();
     }
 
-    public void setCarpet(CarpetColor carpet, ItemStack stack) {
-        if (carpet == null) {
-            this.carpetTexture = null;
-            this.carpetItem = ItemStack.EMPTY;
-        } else {
-            this.carpetTexture = carpet.texture();
-            this.carpetItem = stack.copyWithCount(1);
-        }
+    public void setCarpet(@Nullable CarpetColor carpet, ItemStack stack) {
+        boolean decorated = carpet != null;
+        this.carpetTexture = decorated ? carpet.texture() : null;
+        this.carpetItem = decorated ? stack.copyWithCount(1) : ItemStack.EMPTY;
         setChanged();
-        if (this.level == null) return;
-        this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
+
+        if (this.level == null || this.level.isClientSide()) return;
+        PedestalBlock.setColumnValue(this.level, this.worldPosition, PedestalBlock.DECORATED, decorated);
+        syncToClient();
     }
 
     public void removeCarpet() {
@@ -66,18 +67,15 @@ public class PedestalBlockEntity extends BlockEntity {
     }
 
     public ItemStack getItem() {
-        return itemHandler.getStackInSlot(0);
+        return this.itemHandler.getStackInSlot(0);
     }
 
     public void setItem(ItemStack stack) {
-        itemHandler.setStackInSlot(0, stack);
-        setChanged();
-        BlockState state = this.getBlockState();
+        this.itemHandler.setStackInSlot(0, stack);
+    }
 
-        if (this.level == null) return;
-        this.level.updateNeighborsAt(this.worldPosition, state.getBlock());
-        this.level.updateNeighbourForOutputSignal(this.worldPosition, state.getBlock());
-        this.level.sendBlockUpdated(this.worldPosition, state, state, Block.UPDATE_ALL);
+    public ItemStackHandler getItemHandler() {
+        return this.itemHandler;
     }
 
     public boolean isSpinning() {
@@ -85,48 +83,76 @@ public class PedestalBlockEntity extends BlockEntity {
     }
 
     public void setSpinning(boolean value) {
-        if (getBlockState().getValue(PedestalBlock.SPINNING) == value) return;
-        getBlockState().setValue(PedestalBlock.SPINNING, value);
-        setChanged();
+        if (this.level == null || this.level.isClientSide() || isSpinning() == value) return;
+        PedestalBlock.setColumnValue(this.level, this.worldPosition, PedestalBlock.SPINNING, value);
     }
 
     public int getPower() {
-        return !getItem().isEmpty() ? 15 : 0;
+        if (!getItem().isEmpty()) return 15;
+        if (this.level == null) return 0;
+
+        for (BlockPos.MutableBlockPos cursor = columnBottom(); isPedestalAt(cursor); cursor.move(Direction.UP)) {
+            if (this.level.getBlockEntity(cursor) instanceof PedestalBlockEntity other && !other.getItem().isEmpty()) {
+                return 15;
+            }
+        }
+        return 0;
+    }
+
+    private void notifyColumnOutputSignal() {
+        if (this.level == null) return;
+        Block block = getBlockState().getBlock();
+        for (BlockPos.MutableBlockPos cursor = columnBottom(); isPedestalAt(cursor); cursor.move(Direction.UP)) {
+            this.level.updateNeighbourForOutputSignal(cursor, block);
+        }
+    }
+
+    private BlockPos.MutableBlockPos columnBottom() {
+        BlockPos.MutableBlockPos cursor = this.worldPosition.mutable();
+        do {
+            cursor.move(Direction.DOWN);
+        } while (isPedestalAt(cursor));
+        return cursor.move(Direction.UP);
+    }
+
+
+    private boolean isPedestalAt(BlockPos pos) {
+        return PedestalBlock.isPedestal(this.level.getBlockState(pos));
     }
 
     public void drops() {
-        SimpleContainer inv = new SimpleContainer(itemHandler.getSlots());
-        for (int i = 0; i < itemHandler.getSlots(); i++) {
-            inv.setItem(i, itemHandler.getStackInSlot(i));
+        if (this.level == null || this.level.isClientSide()) return;
+        Containers.dropItemStack(this.level, this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(), getItem());
+        if (hasCarpet()) {
+            Containers.dropItemStack(this.level, this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(), this.carpetItem);
         }
-        if (this.level == null) return;
-        Containers.dropContents(this.level, this.worldPosition, inv);
     }
 
-    public ItemStackHandler getItemHandler() {
-        return this.itemHandler;
+    private void syncToClient() {
+        BlockState state = getBlockState();
+        this.level.sendBlockUpdated(this.worldPosition, state, state, 3);
     }
 
     @Override
-    protected void saveAdditional(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider provider) {
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.saveAdditional(tag, provider);
-        tag.put("Item", itemHandler.serializeNBT(provider));
-        if (this.carpetTexture != null) {
+        tag.put("Item", this.itemHandler.serializeNBT(provider));
+        if (this.carpetTexture != null && hasCarpet()) {
             tag.putString("CarpetTexture", this.carpetTexture.toString());
             tag.put("Carpet", this.carpetItem.save(provider));
         }
     }
 
     @Override
-    protected void loadAdditional(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider provider) {
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.loadAdditional(tag, provider);
-        itemHandler.deserializeNBT(provider, tag.getCompound("Item"));
-        if (tag.contains("CarpetTexture")) {
-            this.carpetTexture = ResourceLocation.parse(tag.getString("CarpetTexture"));
+        this.itemHandler.deserializeNBT(provider, tag.getCompound("Item"));
+
+        this.carpetTexture = null;
+        this.carpetItem = ItemStack.EMPTY;
+        if (tag.contains("CarpetTexture", Tag.TAG_STRING)) {
+            this.carpetTexture = ResourceLocation.tryParse(tag.getString("CarpetTexture"));
             this.carpetItem = ItemStack.parse(provider, tag.getCompound("Carpet")).orElse(ItemStack.EMPTY);
-        } else {
-            this.carpetTexture = null;
-            this.carpetItem = ItemStack.EMPTY;
         }
     }
 
@@ -138,17 +164,7 @@ public class PedestalBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider lookupProvider) {
-        loadAdditional(tag, lookupProvider);
-    }
-
-    @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider lookupProvider) {
-        loadAdditional(pkt.getTag(), lookupProvider);
     }
 }
