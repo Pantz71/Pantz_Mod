@@ -119,9 +119,4 @@ public class LockBlockEntity extends BlockEntity implements ILockable {
         saveAdditional(tag, registries);
         return tag;
     }
-
-    @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider lookupProvider) {
-        loadAdditional(tag, lookupProvider);
-    }
 }

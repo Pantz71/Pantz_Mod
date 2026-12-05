@@ -226,9 +226,4 @@ public class SafeBlockEntity extends RandomizableContainerBlockEntity implements
         saveAdditional(tag, registries);
         return tag;
     }
-
-    @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider lookupProvider) {
-        loadAdditional(tag, lookupProvider);
-    }
 }
