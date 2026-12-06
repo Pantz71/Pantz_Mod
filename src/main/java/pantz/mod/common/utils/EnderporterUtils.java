@@ -27,9 +27,9 @@ public class EnderporterUtils {
 
             BlockState state = level.getBlockState(nearestEnderporter.get());
             if (state.getBlock() instanceof EnderporterBlock) {
-                int currentCharge = state.getValue(EnderporterBlock.ENDERPORTER_CHARGE);
+                int currentCharge = state.getValue(EnderporterBlock.CHARGE);
                 if (currentCharge > 0) {
-                    level.setBlock(nearestEnderporter.get(), state.setValue(EnderporterBlock.ENDERPORTER_CHARGE, currentCharge - 1), 3);
+                    level.setBlock(nearestEnderporter.get(), state.setValue(EnderporterBlock.CHARGE, currentCharge - 1), 3);
                 }
             }
             pearl.discard();
@@ -48,7 +48,7 @@ public class EnderporterUtils {
         for (BlockPos pos : BlockPos.betweenClosed(fromPos.offset(-range, -range, -range), fromPos.offset(range, range, range))) {
             BlockState state = level.getBlockState(pos);
 
-            if (!(state.getBlock() instanceof EnderporterBlock) || state.getValue(EnderporterBlock.ENDERPORTER_CHARGE) <= 0) continue;
+            if (!(state.getBlock() instanceof EnderporterBlock) || state.getValue(EnderporterBlock.CHARGE) <= 0) continue;
 
             double distance = pos.distSqr(fromPos);
 
