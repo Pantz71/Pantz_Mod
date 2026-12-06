@@ -1,6 +1,7 @@
 package pantz.mod.core.other;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -20,7 +21,6 @@ import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ThrownEnderpearl;
 import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.LingeringPotionItem;
@@ -47,7 +47,6 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.registries.RegisterEvent;
-import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.ItemStandBlock;
 import pantz.mod.common.block.PedestalBlock;
 import pantz.mod.common.block.entity.*;
@@ -76,7 +75,7 @@ public class PMEvents {
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.setProxyable(Capabilities.ItemHandler.BLOCK);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PMBlockEntityTypes.PEDESTAL.get(),
-                (be, dir) -> be.getItemHandler());
+                (be, dir) -> be.getHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PMBlockEntityTypes.ITEM_STAND.get(),
                 (be, dir) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PMBlockEntityTypes.SPRINKLER.get(),
@@ -111,6 +110,15 @@ public class PMEvents {
     public static void onRegister(RegisterEvent event) {
         if (event.getRegistryKey().equals(BuiltInRegistries.CUSTOM_STAT.key())) {
             PMStats.registerStats();
+        }
+
+        List<RegistryMigrations.Alias> aliases = RegistryMigrations.ALIASES.get(event.getRegistryKey());
+        if (aliases != null) {
+            Registry<?> registry = event.getRegistry();
+
+            for (RegistryMigrations.Alias alias : aliases) {
+                registry.addAlias(alias.from(), alias.to());
+            }
         }
     }
 
@@ -183,7 +191,7 @@ public class PMEvents {
         ItemStack stack = player.getMainHandItem();
 
         if (stack.getItem() instanceof AreaDiggerItem digger
-                && areBlocksBroken(player, stack, InteractionHand.MAIN_HAND, event.getPos(), event.getState(),
+                && shouldCancelBreak(player, stack, InteractionHand.MAIN_HAND, event.getPos(), event.getState(),
                 event.getLevel(), digger.getAreaMultiplier())) {
             event.setCanceled(true);
         }
@@ -248,11 +256,9 @@ public class PMEvents {
 
 
     private static boolean decoratePedestal(RightClickBlock event, Level level, BlockPos pos, BlockState state, Player player) {
-        if (!PedestalBlock.isPedestal(state)
-                || !(level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal)
-                || !pedestal.getItem().isEmpty()) {
-            return false;
-        }
+        if (!PedestalBlock.isPedestal(state)) return false;
+        PedestalBlockEntity pedestal = PedestalBlock.topBlockEntity(level, pos);
+        if (pedestal == null || !pedestal.getItem().isEmpty()) return false;
 
         ItemStack held = event.getItemStack();
 
@@ -267,31 +273,11 @@ public class PMEvents {
             }
             return true;
         }
-
-        if (held.isEmpty()) {
-            if (!level.isClientSide()) {
-                player.getInventory().placeItemBackInInventory(pedestal.getCarpetItem());
-                pedestal.removeCarpet();
-                playDecorateSound(level, pos);
-            }
-            return true;
-        }
         return false;
     }
 
     private static void playDecorateSound(Level level, BlockPos pos) {
         level.playSound(null, pos, PMSoundEvents.PEDESTAL_DECORATE.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
-    }
-
-    private static boolean isMobAdded(Entity entity, Level level, ItemStack stack, Player player, InteractionHand hand, EntityFilterItem filterItem) {
-        if (level.isClientSide()) return false;
-
-        if (entity instanceof LivingEntity && filterItem.addMobToStack(stack, entity.getType())) {
-            player.swing(hand, true);
-            player.displayClientMessage(Component.translatable("message.pantz_mod.entity.added", entity.getType().getDescription()), true);
-            return true;
-        }
-        return false;
     }
 
     // TODO: add unique projectile's base damage (eg., part of arrow's damage are determined by shooting weapon)
@@ -344,8 +330,8 @@ public class PMEvents {
         }
     }
 
-    public static boolean areBlocksBroken(Player player, ItemStack stack, InteractionHand hand, BlockPos pos,
-                                          BlockState state, LevelAccessor levelAccessor, int areaMultiplier) {
+    public static boolean shouldCancelBreak(Player player, ItemStack stack, InteractionHand hand, BlockPos pos,
+                                            BlockState state, LevelAccessor levelAccessor, int areaMultiplier) {
         if (!(levelAccessor instanceof ServerLevel level)) return false;
         if (!stack.isCorrectToolForDrops(state)) return true;
 
