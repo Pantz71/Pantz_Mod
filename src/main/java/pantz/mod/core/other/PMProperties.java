@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import pantz.mod.common.block.EnderporterBlock;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.registry.PMSoundEvents;
 import pantz.mod.core.registry.PMSoundEvents.PMSoundTypes;
@@ -62,7 +63,7 @@ public class PMProperties {
 
     public static final BlockBehaviour.Properties ITEM_STAND = BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instabreak().noOcclusion();
     public static final BlockBehaviour.Properties TRASH_CAN = BlockBehaviour.Properties.of().strength(4.5f, 6f).sound(PMSoundTypes.STEEL).instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.METAL);
-    public static final BlockBehaviour.Properties ENDERPORTER = BlockBehaviour.Properties.of().strength(2.0f, 6.0f).mapColor(MapColor.SAND).sound(SoundType.STONE);
+    public static final BlockBehaviour.Properties ENDERPORTER = BlockBehaviour.Properties.of().strength(2.0f, 6.0f).mapColor(MapColor.SAND).sound(SoundType.STONE).lightLevel(light -> EnderporterBlock.getScaledChargeLevel(light, 15));
 
     public static final BlockBehaviour.Properties CHORUS_GLASS = BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isValidSpawn(PMProperties::never).isRedstoneConductor(PMProperties::never).isSuffocating(PMProperties::never).isViewBlocking(PMProperties::never).strength(0.5f).mapColor(MapColor.QUARTZ).noCollission();
     public static final BlockBehaviour.Properties CHORUS_GLASS_PANE = BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion().strength(0.5f).mapColor(MapColor.COLOR_MAGENTA).noCollission();
