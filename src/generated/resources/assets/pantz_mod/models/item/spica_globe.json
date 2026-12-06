@@ -1,0 +1,11 @@
+{
+  "parent": "pantz_mod:block/giant_globe",
+  "textures": {
+    "down": "pantz_mod:block/globes/stars/spica_bottom",
+    "east": "pantz_mod:block/globes/stars/spica_east",
+    "north": "pantz_mod:block/globes/stars/spica_north",
+    "south": "pantz_mod:block/globes/stars/spica_south",
+    "up": "pantz_mod:block/globes/stars/spica_top",
+    "west": "pantz_mod:block/globes/stars/spica_west"
+  }
+}

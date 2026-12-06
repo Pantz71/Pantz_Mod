@@ -17,55 +17,53 @@ public class PMGlobeModelDataProvider extends GlobeModelDataProvider {
 
     @Override
     protected void generate(HolderLookup.Provider registries) {
-        this.normal(MERCURY_GLOBE.get());
-        this.normal(VENUS_GLOBE.get());
-        this.normal(EARTH_GLOBE.get());
-        this.normal(MARS_GLOBE.get());
+        this.unchanged(MERCURY_GLOBE.get());
+        this.unchanged(VENUS_GLOBE.get());
+        this.unchanged(EARTH_GLOBE.get());
+        this.unchanged(MARS_GLOBE.get());
 
-        this.large(JUPITER_GLOBE.get());
-        this.large(SATURN_GLOBE.get());
-        this.large(URANUS_GLOBE.get());
-        this.large(NEPTUNE_GLOBE.get());
+        this.higher(JUPITER_GLOBE.get());
+        this.higher(SATURN_GLOBE.get());
+        this.higher(URANUS_GLOBE.get());
+        this.higher(NEPTUNE_GLOBE.get());
 
-        this.small(MOON_GLOBE.get());
-        this.small(IO_GLOBE.get());
-        this.small(EUROPA_GLOBE.get());
-        this.small(CALLISTO_GLOBE.get());
-        this.small(GANYMEDE_GLOBE.get());
+        this.lower(MOON_GLOBE.get());
+        this.lower(IO_GLOBE.get());
+        this.lower(EUROPA_GLOBE.get());
+        this.lower(CALLISTO_GLOBE.get());
+        this.lower(GANYMEDE_GLOBE.get());
 
-        this.tiny(PLUTO_GLOBE.get());
-        this.tiny(CERES_GLOBE.get());
-        this.tiny(MAKEMAKE_GLOBE.get());
+        this.evenLower(PLUTO_GLOBE.get());
+        this.evenLower(CERES_GLOBE.get());
+        this.evenLower(MAKEMAKE_GLOBE.get());
 
-        this.giant(SUN_GLOBE.get());
-        this.giant(BELLATRIX_GLOBE.get());
-        this.giant(RIGEL_GLOBE.get());
-        this.giant(SIRIUS_GLOBE.get());
-        this.giant(POLARIS_GLOBE.get());
-        this.giant(ARCTURUS_GLOBE.get());
-        this.giant(BETELGEUSE_GLOBE.get());
+        this.unchanged(SUN_GLOBE.get());
+        this.unchanged(BELLATRIX_GLOBE.get());
+        this.unchanged(RIGEL_GLOBE.get());
+        this.unchanged(SIRIUS_GLOBE.get());
+        this.unchanged(POLARIS_GLOBE.get());
+        this.unchanged(ARCTURUS_GLOBE.get());
+        this.unchanged(BETELGEUSE_GLOBE.get());
+        this.unchanged(MIRA_GLOBE.get());
+        this.unchanged(SPICA_GLOBE.get());
 
-        this.large(IRIS_GLOBE.get());
+        this.higher(IRIS_GLOBE.get());
     }
 
-    public void tiny(Block block) {
-        this.add(block, PantzMod.location("block/" + name(block) + "_stand"), PantzMod.location("block/" + name(block)), -0.125f);
+    public void evenLower(Block block) {
+        this.add(block, PantzMod.location("block/" + name(block)), PantzMod.location("block/" + name(block) + "_stand"), -0.125f);
     }
 
-    public void small(Block block) {
-        this.add(block, PantzMod.location("block/" + name(block) + "_stand"), PantzMod.location("block/" + name(block)), -0.0625f);
+    public void lower(Block block) {
+        this.add(block, PantzMod.location("block/" + name(block)), PantzMod.location("block/" + name(block) + "_stand"), -0.0625f);
     }
 
-    public void normal(Block block) {
-        this.add(block, PantzMod.location("block/" + name(block) + "_stand"), PantzMod.location("block/" + name(block)));
+    public void unchanged(Block block) {
+        this.add(block, PantzMod.location("block/" + name(block)), PantzMod.location("block/" + name(block) + "_stand"));
     }
 
-    public void large(Block block) {
-        this.add(block, PantzMod.location("block/" + name(block) + "_stand"), PantzMod.location("block/" + name(block)), 0.0625f);
-    }
-
-    public void giant(Block block) {
-        this.add(block, PantzMod.location("block/" + name(block) + "_stand"), PantzMod.location("block/" + name(block)), 0.125f);
+    public void higher(Block block) {
+        this.add(block, PantzMod.location("block/" + name(block)), PantzMod.location("block/" + name(block) + "_stand"), 0.0625f);
     }
 
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "pantz_mod:block/mira_globe_stand",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "pantz_mod:block/mira_globe_stand"
+    },
+    "facing=south": {
+      "model": "pantz_mod:block/mira_globe_stand",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "pantz_mod:block/mira_globe_stand",
+      "y": 270
+    }
+  }
+}

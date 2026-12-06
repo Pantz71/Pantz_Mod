@@ -6,6 +6,8 @@
     "pantz_mod:sirius_globe",
     "pantz_mod:polaris_globe",
     "pantz_mod:arcturus_globe",
-    "pantz_mod:betelgeuse_globe"
+    "pantz_mod:betelgeuse_globe",
+    "pantz_mod:mira_globe",
+    "pantz_mod:spica_globe"
   ]
 }

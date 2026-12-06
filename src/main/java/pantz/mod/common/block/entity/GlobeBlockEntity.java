@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.Connection;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -17,22 +17,44 @@ import pantz.mod.core.registry.PMBlockEntityTypes;
 public class GlobeBlockEntity extends BlockEntity {
     private static final float FULL_TURN = 360f;
     private static final float ROTATE_SPEED = 1f;
-    private static final float ADDITIONAL_ROTATION = 22.5f;
+    private static final float STEP_ROTATION = 22.5f;
+    private static final float MAX_SPIN_SPEED = 150f;
     private static final int SPIN_TICKS = 24;
+    private static final int MAX_SPIN_TICKS = 72;
+    private static final int TICKS_PER_CHAIN = 4;
+    private static final int CLICKS_PER_EXTRA_TURN = 2;
+    private static final int STEP_TICKS = 6;
     private static final int MAX_POWER = 15;
+    private static final int BLOCK_UPDATE_NOTIFY = 3;
     private static final long NOT_SPINNING = -1L;
+    private static final float MAX_SPIN_DISTANCE = MAX_SPIN_SPEED * MAX_SPIN_TICKS / 3f;
 
-    private float rotation = 0;
+    private float rotation = 0f;
     private long spinTime = NOT_SPINNING;
     private float spinDistance = FULL_TURN;
+    private int spinDuration = SPIN_TICKS;
+    private int spinChain = 0;
     private ResourceLocation globeType = null;
 
     public GlobeBlockEntity(BlockPos pos, BlockState state) {
         super(PMBlockEntityTypes.GLOBE.get(), pos, state);
     }
 
+    // ---- getters, setters, checkers ----
+
+    public boolean hasLevel() {
+        return this.level != null;
+    }
+
+    public boolean isClientSide() {
+        return this.level != null && this.level.isClientSide();
+    }
+
     public ResourceLocation getGlobeType() {
-        return this.globeType != null ? this.globeType : BuiltInRegistries.BLOCK.getKey(getBlockState().getBlock());
+        if (this.globeType != null) {
+            return this.globeType;
+        }
+        return BuiltInRegistries.BLOCK.getKey(getBlockState().getBlock());
     }
 
     public void setGlobeType(ResourceLocation globeType) {
@@ -41,38 +63,107 @@ public class GlobeBlockEntity extends BlockEntity {
     }
 
     public ResourceLocation getGlobeModelData() {
-        ResourceLocation loc = getGlobeType();
-        return ResourceLocation.fromNamespaceAndPath(loc.getNamespace(), "globe_model_data/" + loc.getPath());
+        ResourceLocation type = getGlobeType();
+        return ResourceLocation.fromNamespaceAndPath(type.getNamespace(), "globe_model_data/" + type.getPath());
     }
 
+    public float getRotation() {
+        return this.rotation;
+    }
 
+    public void setRotation(float rotation) {
+        this.rotation = wrapAngle(rotation);
+    }
 
-    private boolean hasActiveSpin() {
+    public long getSpinTime() {
+        return this.spinTime;
+    }
+
+    public void setSpinTime(long spinTime) {
+        this.spinTime = spinTime;
+    }
+
+    public float getSpinDistance() {
+        return this.spinDistance;
+    }
+
+    public void setSpinDistance(float spinDistance) {
+        this.spinDistance = Math.max(0f, spinDistance);
+    }
+
+    public int getSpinDuration() {
+        return this.spinDuration;
+    }
+
+    public void setSpinDuration(int spinDuration) {
+        this.spinDuration = Math.max(1, spinDuration);
+    }
+
+    public int getSpinChain() {
+        return this.spinChain;
+    }
+
+    public void setSpinChain(int spinChain) {
+        this.spinChain = Math.max(0, spinChain);
+    }
+
+    public boolean hasActiveSpin() {
         return this.spinTime != NOT_SPINNING;
     }
 
-    private void extendSpin() {
-        float target = this.rotation + this.spinDistance + ADDITIONAL_ROTATION;
-        float current = getSpinAngle(0f);
-
-        this.rotation = current;
-        this.spinDistance = target - current;
+    public boolean isSpinning() {
+        if (!hasActiveSpin()) {
+            return false;
+        }
+        if (!hasLevel()) {
+            return true;
+        }
+        return this.level.getGameTime() - this.spinTime < this.spinDuration;
     }
 
-    private boolean hasSpinFinished(Level level) {
-        return hasActiveSpin() && level.getGameTime() - this.spinTime >= SPIN_TICKS;
+    public boolean hasSpinFinished(Level level) {
+        return level != null && hasActiveSpin() && level.getGameTime() - this.spinTime >= this.spinDuration;
     }
 
-    private void finishSpin() {
-        this.rotation = (this.rotation + this.spinDistance) % FULL_TURN;
-        this.spinDistance = FULL_TURN;
-        this.spinTime = NOT_SPINNING;
+    public boolean isPowered() {
+        return getBlockState().getValue(GlobeBlock.POWERED);
     }
 
-    private float getSpinAngle(float partialTicks) {
-        float elapsed = (this.level.getGameTime() - this.spinTime) + partialTicks;
-        float progress = Mth.clamp(elapsed / SPIN_TICKS, 0f, 1f);
-        return this.rotation + easeOutCubic(progress) * this.spinDistance;
+    public boolean isGlow() {
+        return getBlockState().getValue(GlobeBlock.GLOWING);
+    }
+
+    public void setGlow(boolean value) {
+        if (!hasLevel() || isClientSide()) {
+            return;
+        }
+
+        BlockState current = getBlockState();
+        if (current.getValue(GlobeBlock.GLOWING) == value) {
+            return;
+        }
+
+        this.level.setBlockAndUpdate(this.worldPosition, current.setValue(GlobeBlock.GLOWING, value));
+        setChanged();
+    }
+
+    public int getPower() {
+        return (isGlow() || isSpinning()) ? MAX_POWER : 0;
+    }
+
+    public boolean canSpin() {
+        return hasLevel() && !isPowered();
+    }
+
+    public boolean canRotateStep() {
+        return hasLevel() && !isClientSide() && !isSpinning() && !isPowered();
+    }
+
+    // ---- spin, rotation ----
+
+    private static float wrapAngle(float angle) {
+        float wrapped = angle % FULL_TURN;
+        return wrapped < 0f ? wrapped + FULL_TURN : wrapped;
     }
 
     private static float easeOutCubic(float t) {
@@ -80,26 +171,114 @@ public class GlobeBlockEntity extends BlockEntity {
         return 1f - inverse * inverse * inverse;
     }
 
-    public boolean isSpinning() {
-        return hasActiveSpin() && (this.level == null || this.level.getGameTime() - this.spinTime < SPIN_TICKS);
+    private float getSpinAngle(float partialTicks) {
+        if (!hasLevel() || !hasActiveSpin()) {
+            return this.rotation;
+        }
+        float elapsed = (this.level.getGameTime() - this.spinTime) + partialTicks;
+        float progress = Mth.clamp(elapsed / this.spinDuration, 0f, 1f);
+        return this.rotation + easeOutCubic(progress) * this.spinDistance;
+    }
+
+    private void resetSpinState() {
+        this.spinDistance = FULL_TURN;
+        this.spinDuration = SPIN_TICKS;
+        this.spinChain = 0;
+        this.spinTime = NOT_SPINNING;
+    }
+
+    private boolean extendSpin() {
+        float end = this.rotation + this.spinDistance;
+        float current = getSpinAngle(0f);
+        float remaining = Math.max(0f, end - current);
+
+        int nextChain = this.spinChain + 1;
+        int nextDuration = Math.min(SPIN_TICKS + nextChain * TICKS_PER_CHAIN, MAX_SPIN_TICKS);
+
+        float distanceCap = MAX_SPIN_SPEED * nextDuration / 3f;
+        int maxAdditionalTurns = (int) ((distanceCap - remaining) / FULL_TURN);
+        int turns = Math.min(1 + nextChain / CLICKS_PER_EXTRA_TURN, maxAdditionalTurns);
+        if (turns < 1) {
+            return false;
+        }
+
+        setRotation(current);
+        setSpinDistance(remaining + turns * FULL_TURN);
+        setSpinDuration(nextDuration);
+        setSpinChain(nextChain);
+        return true;
+    }
+
+    private void finishSpin() {
+        setRotation(this.rotation + this.spinDistance);
+        resetSpinState();
+    }
+
+    private void abortSpin() {
+        if (hasActiveSpin()) {
+            setRotation(getSpinAngle(0f));
+        }
+        resetSpinState();
+        if (hasLevel() && !isClientSide()) {
+            setChanged();
+        }
     }
 
     public void spin() {
-        if (this.level == null) return;
-
-        if (isSpinning()) {
-            extendSpin();
-        } else if (hasActiveSpin()) {
-            finishSpin();
+        if (!canSpin()) {
+            return;
         }
 
-        this.spinTime = this.level.getGameTime();
+        if (isSpinning()) {
+            if (!extendSpin()) {
+                return;
+            }
+        } else {
+            if (hasActiveSpin()) {
+                finishSpin();
+            }
+            setSpinDistance(FULL_TURN);
+            setSpinDuration(SPIN_TICKS);
+            setSpinChain(1);
+        }
+
+        setSpinTime(this.level.getGameTime());
         sync();
     }
 
+    public void rotateStep() {
+        if (!canRotateStep()) {
+            return;
+        }
+
+        if (hasActiveSpin()) {
+            finishSpin();
+        }
+        setSpinDistance(STEP_ROTATION);
+        setSpinDuration(STEP_TICKS);
+        setSpinTime(this.level.getGameTime());
+        sync();
+    }
+
+    public float getRotation(float partialTicks) {
+        if (!hasLevel()) {
+            return this.rotation;
+        }
+        if (isPowered()) {
+            return wrapAngle(this.rotation + ROTATE_SPEED * partialTicks);
+        }
+        if (!hasActiveSpin()) {
+            return this.rotation;
+        }
+        return wrapAngle(getSpinAngle(partialTicks));
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, GlobeBlockEntity be) {
-        if (state.getValue(GlobeBlock.POWERED)) {
-            be.rotation = (be.rotation + ROTATE_SPEED) % FULL_TURN;
+        if (be.isPowered()) {
+            if (be.hasActiveSpin()) {
+                be.abortSpin();
+            }
+            be.setRotation(be.getRotation() + ROTATE_SPEED);
             return;
         }
 
@@ -111,81 +290,48 @@ public class GlobeBlockEntity extends BlockEntity {
         }
     }
 
-    public float getRotation(float partialTicks) {
-        if (this.level == null) return this.rotation;
-
-        if (getBlockState().getValue(GlobeBlock.POWERED)) {
-            return (this.rotation + ROTATE_SPEED * partialTicks) % FULL_TURN;
-        }
-        if (!hasActiveSpin()) return this.rotation;
-
-        return getSpinAngle(partialTicks) % FULL_TURN;
-    }
-
-    public float getRotation() {
-        return this.rotation;
-    }
-
-    public long getSpinTime() {
-        return this.spinTime;
-    }
-
-
-
-    public int getPower() {
-        return isGlow() ? MAX_POWER : this.getSpinTime() != -1 ? MAX_POWER : 0;
-    }
-
-    public boolean isGlow() {
-        return getBlockState().getValue(GlobeBlock.GLOWING);
-    }
-
-    public void setGlow(boolean value) {
-        if (this.level == null || this.level.isClientSide()) return;
-
-        BlockState current = getBlockState();
-        if (current.getValue(GlobeBlock.GLOWING) == value) return;
-
-        this.level.setBlockAndUpdate(this.worldPosition, current.setValue(GlobeBlock.GLOWING, value));
-        setChanged();
-    }
-
-
-
     private void sync() {
-        this.setChanged();
-        if (this.level != null && !this.level.isClientSide()) {
-            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
+        setChanged();
+        if (hasLevel() && !isClientSide()) {
+            BlockState state = getBlockState();
+            this.level.sendBlockUpdated(this.worldPosition, state, state, BLOCK_UPDATE_NOTIFY);
         }
     }
+
+    // ---- networking ----
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.rotation = tag.getFloat("Rotation");
-        this.spinDistance = tag.contains("SpinDistance") ? tag.getFloat("SpinDistance") : 360f;
-        if (tag.contains("SpinTime")) {
-            this.spinTime = tag.getLong("SpinTime");
-        }
-        if (tag.contains("GlobeType")) {
-            this.globeType = ResourceLocation.parse(tag.getString("GlobeType"));
-        }
+        setRotation(tag.getFloat("Rotation"));
+        setSpinDistance(tag.contains("SpinDistance", Tag.TAG_FLOAT)
+                ? Mth.clamp(tag.getFloat("SpinDistance"), 0f, MAX_SPIN_DISTANCE)
+                : FULL_TURN);
+        setSpinDuration(tag.contains("SpinDuration", Tag.TAG_INT)
+                ? Mth.clamp(tag.getInt("SpinDuration"), 1, MAX_SPIN_TICKS)
+                : SPIN_TICKS);
+        setSpinChain(tag.contains("SpinChain", Tag.TAG_INT)
+                ? Math.max(0, tag.getInt("SpinChain"))
+                : 0);
+        setSpinTime(tag.contains("SpinTime", Tag.TAG_LONG)
+                ? tag.getLong("SpinTime")
+                : NOT_SPINNING);
+        this.globeType = tag.contains("GlobeType", Tag.TAG_STRING)
+                ? ResourceLocation.tryParse(tag.getString("GlobeType"))
+                : null;
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putFloat("Rotation", getRotation());
-        tag.putFloat("SpinDistance", this.spinDistance);
+        tag.putFloat("SpinDistance", getSpinDistance());
+        tag.putInt("SpinDuration", getSpinDuration());
+        tag.putInt("SpinChain", getSpinChain());
         tag.putLong("SpinTime", getSpinTime());
         if (this.globeType != null) {
             tag.putString("GlobeType", this.globeType.toString());
         }
-    }
-
-    @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider lookupProvider) {
-        loadAdditional(pkt.getTag(), lookupProvider);
     }
 
     @Override

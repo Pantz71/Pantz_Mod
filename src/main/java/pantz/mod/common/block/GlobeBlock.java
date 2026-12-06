@@ -18,6 +18,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,6 +29,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -52,6 +56,7 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty GLOWING = PMBlockStateProperties.GLOWING;
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private static final VoxelShape SHAPE_1 = Shapes.block();
     private static final VoxelShape SHAPE_2 = Shapes.or(Block.box(1, 0, 1, 15, 14, 15));
@@ -63,7 +68,7 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
 
     public GlobeBlock(Properties pProperties, @NotNull GlobeSize size) {
         super(pProperties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(POWERED, false).setValue(GLOWING, false));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false).setValue(POWERED, false).setValue(GLOWING, false));
         this.size = size;
     }
 
@@ -100,8 +105,14 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         BlockEntity be = level.getBlockEntity(pos);
         if (!(be instanceof GlobeBlockEntity globe)) return InteractionResult.PASS;
-
-        globe.spin();
+        if (!level.isClientSide()) {
+            if (player.isShiftKeyDown()) {
+                globe.rotateStep();
+            }
+            else {
+                globe.spin();
+            }
+        }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
@@ -126,15 +137,17 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        boolean powered = ctx.getLevel().hasNeighborSignal(ctx.getClickedPos());
-        return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite()).setValue(POWERED, powered);
+        BlockPos pos = ctx.getClickedPos();
+        Level level = ctx.getLevel();
+        boolean powered = level.hasNeighborSignal(pos);
+        FluidState fluidState = level.getFluidState(pos);
+        return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite()).setValue(POWERED, powered).setValue(WATERLOGGED, fluidState.getTags() == Fluids.WATER);
     }
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos belowPos = pos.below();
-        BlockState belowState = level.getBlockState(belowPos);
-        return belowState.isFaceSturdy(level, belowPos, Direction.UP, SupportType.FULL);
+        return Block.canSupportCenter(level, belowPos, Direction.UP);
     }
 
     @Override
@@ -146,8 +159,22 @@ public class GlobeBlock extends HorizontalDirectionalBlock implements EntityBloc
     }
 
     @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+
+        return !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+        return true;
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, POWERED, GLOWING);
+        builder.add(FACING, POWERED, GLOWING, WATERLOGGED);
     }
 
     @Override

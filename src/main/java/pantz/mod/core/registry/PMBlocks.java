@@ -125,6 +125,8 @@ public class PMBlocks {
     public static final DeferredBlock<Block> POLARIS_GLOBE = BLOCKS.createCustomRarityBlock("polaris_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
     public static final DeferredBlock<Block> ARCTURUS_GLOBE = BLOCKS.createCustomRarityBlock("arcturus_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
     public static final DeferredBlock<Block> BETELGEUSE_GLOBE = BLOCKS.createCustomRarityBlock("betelgeuse_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
+    public static final DeferredBlock<Block> MIRA_GLOBE = BLOCKS.createCustomRarityBlock("mira_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
+    public static final DeferredBlock<Block> SPICA_GLOBE = BLOCKS.createCustomRarityBlock("spica_globe", Rarity.RARE, () -> new GlobeBlock(PMProperties.AMETHYST_GLOBE, GlobeSize.GIANT));
 
     public static final DeferredBlock<Block> IRIS_GLOBE = BLOCKS.createCustomRarityBlock("iris_globe", Rarity.EPIC, () -> new GlobeBlock(PMProperties.GLOBE, GlobeSize.LARGE));
 
@@ -224,7 +226,9 @@ public class PMBlocks {
                 .addItemsBefore(of(Blocks.RESPAWN_ANCHOR), FEEDING_TROUGH)
                 .addItemsAfter(of(Blocks.CHAIN), STEEL_CHAIN)
                 .addItemsAfter(of(Blocks.DAMAGED_ANVIL), STONE_PEDESTAL, DEEPSLATE_PEDESTAL, BLACKSTONE_PEDESTAL, QUARTZ_PEDESTAL, PRISMARINE_PEDESTAL, PURPUR_PEDESTAL)
-                .addItemsAfter(of(Blocks.BELL), MERCURY_GLOBE, VENUS_GLOBE, EARTH_GLOBE, MARS_GLOBE, JUPITER_GLOBE, SATURN_GLOBE, URANUS_GLOBE, NEPTUNE_GLOBE, PLUTO_GLOBE, CERES_GLOBE, MAKEMAKE_GLOBE, MOON_GLOBE, IO_GLOBE, EUROPA_GLOBE, CALLISTO_GLOBE, GANYMEDE_GLOBE, SUN_GLOBE, BELLATRIX_GLOBE, IRIS_GLOBE)
+            .addItemsAfter(of(Blocks.BELL), MERCURY_GLOBE, VENUS_GLOBE, EARTH_GLOBE, MARS_GLOBE, JUPITER_GLOBE, SATURN_GLOBE, URANUS_GLOBE, NEPTUNE_GLOBE,
+                    PLUTO_GLOBE, CERES_GLOBE, MAKEMAKE_GLOBE, MOON_GLOBE, IO_GLOBE, EUROPA_GLOBE, CALLISTO_GLOBE, GANYMEDE_GLOBE,
+                    MIRA_GLOBE, BETELGEUSE_GLOBE, ARCTURUS_GLOBE, SUN_GLOBE, POLARIS_GLOBE, SIRIUS_GLOBE, RIGEL_GLOBE, BELLATRIX_GLOBE, SPICA_GLOBE, IRIS_GLOBE)
                 .addItemsAfter(of(Blocks.REDSTONE_LAMP), WHITE_REDSTONE_LAMP, ORANGE_REDSTONE_LAMP, MAGENTA_REDSTONE_LAMP,
                         LIGHT_BLUE_REDSTONE_LAMP, YELLOW_REDSTONE_LAMP, LIME_REDSTONE_LAMP, PINK_REDSTONE_LAMP, GRAY_REDSTONE_LAMP, LIGHT_GRAY_REDSTONE_LAMP,
                         CYAN_REDSTONE_LAMP, PURPLE_REDSTONE_LAMP, BLUE_REDSTONE_LAMP, BROWN_REDSTONE_LAMP, GREEN_REDSTONE_LAMP, RED_REDSTONE_LAMP, BLACK_REDSTONE_LAMP)

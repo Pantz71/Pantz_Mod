@@ -40,16 +40,17 @@ public abstract class GlobeModelDataProvider implements DataProvider {
         return this;
     }
 
-    protected GlobeModelDataProvider add(Block block, ResourceLocation standModel, ResourceLocation globeModel, float globeRenderingHeight, boolean useDynamicItemModel) {
+    protected GlobeModelDataProvider add(Block block, ResourceLocation globeModel, ResourceLocation standModel, float globeRenderingHeight, boolean useDynamicItemModel) {
         return add(block, new GlobeModelData(globeModel, standModel, globeRenderingHeight, useDynamicItemModel));
     }
 
-    protected GlobeModelDataProvider add(Block block, ResourceLocation standModel, ResourceLocation globeModel, float globeRenderingHeight) {
-        return add(block, standModel, globeModel, globeRenderingHeight, GlobeModelData.DEFAULT_USE_DYNAMIC_ITEM_MODEL);
+    protected GlobeModelDataProvider add(Block block, ResourceLocation globeModel, ResourceLocation standModel, float globeRenderingHeight) {
+        return add(block, globeModel, standModel, globeRenderingHeight, GlobeModelData.DEFAULT_USE_DYNAMIC_ITEM_MODEL);
     }
 
-    protected GlobeModelDataProvider add(Block block, ResourceLocation standModel, ResourceLocation globeModel) {
-        return add(block, standModel, globeModel, GlobeModelData.DEFAULT_RENDERING_HEIGHT);
+    protected GlobeModelDataProvider add(Block block, ResourceLocation globeModel, ResourceLocation standModel) {
+        return add(block, globeModel, standModel, GlobeModelData.DEFAULT_RENDERING_HEIGHT);
+
     }
 
     protected static String name(Block block) {
