@@ -6,17 +6,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -110,18 +106,15 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.isClientSide()) return;
+
         setColumnValue(level, pos, SPINNING, state.getValue(SPINNING));
         setColumnValue(level, pos, DECORATED, state.getValue(DECORATED));
-    }
 
-    @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
-        super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
-        if (!level.isClientSide() && (neighborPos.equals(pos.above()) || neighborPos.equals(pos.below()))) {
-            PedestalPart part = part(level, pos);
-            if (state.getValue(PART) != part) {
-                level.setBlock(pos, state.setValue(PART, part), Block.UPDATE_ALL);
-            }
+        if (part(level, pos) == PedestalPart.TOP
+                && level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal
+                && level.getBlockEntity(pos.below()) instanceof PedestalBlockEntity lower) {
+            pedestal.takeOver(lower);
         }
     }
 
@@ -156,93 +149,85 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal) {
+        if (!state.is(newState.getBlock())
+                && !level.isClientSide()
+                && level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal) {
+
+            BlockPos belowPos = pos.below();
+            switch (state.getValue(PART)) {
+                case TOP -> {
+                    if (level.getBlockEntity(belowPos) instanceof PedestalBlockEntity below) {
+                        below.takeOver(pedestal);
+                    }
+                }
+                case MIDDLE -> setColumnValue(level, belowPos, DECORATED, false);
+                default -> {}
+            }
             pedestal.drops();
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
-    public static void updateStateForColumn(Level level, BlockPos startPos, BooleanProperty property, boolean value) {
-        if (level.isClientSide()) return;
-
-        BlockPos currentPos = startPos.below();
-        while (isPedestal(level.getBlockState(currentPos))) {
-            applyStateIfChange(level, currentPos, property, value);
-            currentPos = currentPos.below();
-        }
-
-        currentPos = startPos.above();
-        while (isPedestal(level.getBlockState(currentPos))) {
-            applyStateIfChange(level, currentPos, property, value);
-            currentPos = currentPos.above();
-        }
-    }
-
-    private static void applyStateIfChange(Level level, BlockPos pos, BooleanProperty property, boolean value) {
-        BlockState state = level.getBlockState(pos);
-        if (state.getValue(property) != value) {
-            BlockState updated = state.setValue(property, value);
-            level.setBlock(pos, updated, 3);
-            level.sendBlockUpdated(pos, state, updated, Block.UPDATE_ALL);
-        }
-    }
-
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!(level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal)) return InteractionResult.PASS;
-        boolean isSneaking = player.isShiftKeyDown();
-
-        if (isSneaking) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal)) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide()) {
             pedestal.setSpinning(!pedestal.isSpinning());
-            level.playSound(null, pos, PMSoundEvents.PEDESTAL_SPIN.get(), SoundSource.BLOCKS, 0.3f, 0.5F);
-            level.sendBlockUpdated(pos, state, state, 3);
-            return InteractionResult.SUCCESS;
+            level.playSound(null, pos, PMSoundEvents.PEDESTAL_SPIN.get(), SoundSource.BLOCKS, 0.3f, 0.5f);
         }
-        return InteractionResult.PASS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        PedestalBlockEntity pedestal = topBlockEntity(level, pos);
+        if (pedestal == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
-        // shear off carpet
         if (pedestal.hasCarpet() && stack.canPerformAction(ItemAbilities.SHEARS_TRIM)) {
-            if (!level.isClientSide()) removeCarpet(level, pos, pedestal, player, hand, stack);
+            if (!level.isClientSide()) removeCarpet(level, pedestal, player, hand, stack);
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
         ItemStack onPedestal = pedestal.getItem();
-        if (stack.isEmpty() && onPedestal.isEmpty()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (stack.isEmpty()) {
+            if (onPedestal.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+            if (!level.isClientSide()) {
+                if (player.isShiftKeyDown()) {
+                    toggleSpin(level, pedestal);
+                } else {
+                    player.setItemInHand(hand, onPedestal);
+                    pedestal.setItem(ItemStack.EMPTY);
+                    playInteractSound(level, pedestal.getBlockPos());
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
         if (!level.isClientSide()) {
-            if (stack.isEmpty()) {
-                // take item off
-                player.setItemInHand(hand, onPedestal);
-                pedestal.setItem(ItemStack.EMPTY);
-            } else {
-                // swap item
-                if (!onPedestal.isEmpty() && !player.getInventory().add(onPedestal)) {
-                    player.drop(onPedestal, false);
-                }
-                pedestal.setItem(stack.copyWithCount(1));
-                stack.consume(1, player);
+            if (!onPedestal.isEmpty() && !player.getInventory().add(onPedestal)) {
+                player.drop(onPedestal, false);
             }
-            playInteractSound(level, pos);
-            level.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+            pedestal.setItem(stack.copyWithCount(1));
+            stack.consume(1, player);
+            playInteractSound(level, pedestal.getBlockPos());
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
+
     // helpers
-    private static void removeCarpet(Level level, BlockPos pos, PedestalBlockEntity pedestal, Player player, InteractionHand hand, ItemStack tool) {
+    private static void toggleSpin(Level level, PedestalBlockEntity pedestal) {
+        pedestal.setSpinning(!pedestal.isSpinning());
+        level.playSound(null, pedestal.getBlockPos(), PMSoundEvents.PEDESTAL_SPIN.get(), SoundSource.BLOCKS, 0.3f, 0.5f);
+    }
+
+    private static void removeCarpet(Level level, PedestalBlockEntity pedestal, Player player, InteractionHand hand, ItemStack tool) {
+        BlockPos pos = pedestal.getBlockPos();
         ItemStack carpet = pedestal.getCarpetItem();
         pedestal.removeCarpet();
-        Block.popResource(level, pos, carpet);
-        setColumnValue(level, pos, DECORATED, false);
+        Block.popResourceFromFace(level, pos, Direction.UP, carpet);
         level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
         tool.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
     }
@@ -281,6 +266,19 @@ public class PedestalBlock extends HorizontalDirectionalBlock implements EntityB
         if (below) return PedestalPart.TOP;
         if (above) return PedestalPart.BOTTOM;
         return PedestalPart.NONE;
+    }
+
+    public static BlockPos columnTop(BlockGetter level, BlockPos pos) {
+        BlockPos.MutableBlockPos cursor = pos.mutable();
+        do {
+            cursor.move(Direction.UP);
+        } while (isPedestal(level.getBlockState(cursor)));
+
+        return cursor.move(Direction.DOWN).immutable();
+    }
+
+    public static @Nullable PedestalBlockEntity topBlockEntity(BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(columnTop(level, pos)) instanceof PedestalBlockEntity be ? be : null;
     }
 
     // power

@@ -1,0 +1,6 @@
+{
+  "parent": "pantz_mod:block/template_pedestal_middle",
+  "textures": {
+    "side": "pantz_mod:block/purpur_pedestal_side"
+  }
+}

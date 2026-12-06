@@ -16,13 +16,16 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.PedestalBlock;
 import pantz.mod.common.block.entity.PedestalBlockEntity;
 import pantz.mod.common.utils.enums.PedestalPart;
@@ -31,9 +34,13 @@ import pantz.mod.core.other.tags.PMItemTags;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Function;
 
 public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity> {
     private static final float SPIN_SPEED = 2f;
+    private static final RandomSource RANDOM = RandomSource.create(42L);
+    public static final ModelResourceLocation CARPET_MODEL = ModelResourceLocation.standalone(PMConstant.DECORATE_CARPET);
+
     private final ItemRenderer itemRenderer;
 
     public PedestalRenderer(BlockEntityRendererProvider.Context ctx) {
@@ -85,56 +92,61 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
         stack.popPose();
     }
 
-    public void renderCarpet(PedestalBlockEntity be, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
-        if (!be.hasCarpet()) return;
-        ResourceLocation carpetTextureLoc = be.getCarpetTexture();
-        if (carpetTextureLoc == null) return;
-        TextureAtlasSprite carpetSprite = getCarpetSprite(carpetTextureLoc);
-        BakedModel carpetModel = Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(PMConstant.DECORATE_CARPET));
+    private static void renderCarpet(PedestalBlockEntity be, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay) {
+        ResourceLocation topId = be.getCarpetTop();
+        ResourceLocation sideId = be.getCarpetSide();
+        if (topId == null || sideId == null) return;
 
-        stack.pushPose();
+        Minecraft mc = Minecraft.getInstance();
+        BakedModel model = mc.getModelManager().getModel(CARPET_MODEL);
+        if (model == mc.getModelManager().getMissingModel()) return;
 
-        RenderType renderType = ItemBlockRenderTypes.getRenderType(be.getBlockState(), false);
-        VertexConsumer consumer = buffer.getBuffer(renderType);
-        RandomSource random = RandomSource.create();
+        Function<ResourceLocation, TextureAtlasSprite> atlas = mc.getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+        TextureAtlasSprite top = atlas.apply(topId);
+        TextureAtlasSprite side = atlas.apply(sideId);
 
-        List<BakedQuad> unculledQuads = carpetModel.getQuads(be.getBlockState(), null, random, ModelData.EMPTY, renderType);
-        renderRemappedQuads(stack, consumer, unculledQuads, carpetSprite, light, overlay);
+        BlockState state = be.getBlockState();
+        Level level = be.getLevel();
+        VertexConsumer consumer = buffer.getBuffer(RenderType.cutout());
+        PoseStack.Pose pose = poseStack.last();
 
-        for (Direction direction : Direction.values()) {
-            List<BakedQuad> dirQuads = carpetModel.getQuads(be.getBlockState(), direction, random, ModelData.EMPTY, renderType);
-            renderRemappedQuads(stack, consumer, dirQuads, carpetSprite, light, overlay);
+        for (Direction dir : Direction.values()) {
+            emit(model, state, dir, level, consumer, pose, top, side, light, overlay);
         }
-
-        stack.popPose();
+        emit(model, state, null, level, consumer, pose, top, side, light, overlay);
     }
 
-    public static TextureAtlasSprite getCarpetSprite(ResourceLocation textureLoc) {
-        return Minecraft.getInstance()
-                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                .apply(textureLoc);
-    }
-
-    private void renderRemappedQuads(PoseStack stack, VertexConsumer consumer, List<BakedQuad> quads, TextureAtlasSprite newSprite, int light, int overlay) {
-        for (BakedQuad quad : quads) {
-            consumer.putBulkData(stack.last(), remapQuadSprite(quad, newSprite), 1.0f, 1.0f, 1.0f, 1.0f, light, overlay);
+    private static void emit(BakedModel model, BlockState state, @Nullable Direction face, @Nullable Level level, VertexConsumer consumer, PoseStack.Pose pose, TextureAtlasSprite top, TextureAtlasSprite side, int light, int overlay) {
+        RANDOM.setSeed(42L);
+        for (BakedQuad quad : model.getQuads(state, face, RANDOM, ModelData.EMPTY, RenderType.cutout())) {
+            Direction dir = quad.getDirection();
+            TextureAtlasSprite target = dir.getAxis() == Direction.Axis.Y ? top : side;
+            float shade = level != null ? level.getShade(dir, quad.isShade()) : 1.0f;
+            putRemapped(consumer, pose, quad, target, shade, light, overlay);
         }
     }
 
-    private BakedQuad remapQuadSprite(BakedQuad quad, TextureAtlasSprite newSprite) {
-        int[] vertices = Arrays.copyOf(quad.getVertices(), quad.getVertices().length);
-        TextureAtlasSprite oldSprite = quad.getSprite();
+    private static void putRemapped(VertexConsumer consumer, PoseStack.Pose pose, BakedQuad quad, TextureAtlasSprite target, float shade, int light, int overlay) {
+        TextureAtlasSprite source = quad.getSprite();
+        float sourceU0 = source.getU0(),            sourceV0 = source.getV0();
+        float sourceU1 = source.getU1() - sourceU0, sourceV1 = source.getV1() - sourceV0;
+        float targetU0 = target.getU0(),            targetV0 = target.getV0();
+        float targetU1 = target.getU1() - targetU0, targetV1 = target.getV1() - targetV0;
+
+        int[] data = quad.getVertices();
+        Vec3i normal = quad.getDirection().getNormal();
 
         for (int i = 0; i < 4; i++) {
-            int offset = i * 8;
-            shift(vertices, offset + 4, oldSprite, newSprite);
+            int o = i * 8;
+            float u = targetU0 + (Float.intBitsToFloat(data[o + 4]) - sourceU0) / sourceU1 * targetU1;
+            float v = targetV0 + (Float.intBitsToFloat(data[o + 5]) - sourceV0) / sourceV1 * targetV1;
+
+            consumer.addVertex(pose, Float.intBitsToFloat(data[o]), Float.intBitsToFloat(data[o + 1]), Float.intBitsToFloat(data[o + 2]))
+                    .setColor(shade, shade, shade, 1.0f)
+                    .setUv(u, v)
+                    .setOverlay(overlay)
+                    .setLight(light)
+                    .setNormal(pose, normal.getX(), normal.getY(), normal.getZ());
         }
-
-        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), newSprite, quad.isShade());
-    }
-
-    private static void shift(int[] vertices, int index, TextureAtlasSprite oldSprite, TextureAtlasSprite newSprite) {
-        vertices[index] = Float.floatToRawIntBits(newSprite.getU(oldSprite.getUOffset(Float.intBitsToFloat(vertices[index]))));
-        vertices[index + 1] = Float.floatToRawIntBits(newSprite.getV(oldSprite.getVOffset(Float.intBitsToFloat(vertices[index + 1]))));
     }
 }

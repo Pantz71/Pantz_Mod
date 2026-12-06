@@ -23,6 +23,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import pantz.mod.common.block.*;
 import pantz.mod.common.utils.PMBlockStateProperties;
 import pantz.mod.common.utils.PMBlockStateProperties.RandomizerOutput;
+import pantz.mod.common.utils.enums.PedestalPart;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.PMBlockFamilies;
 
@@ -97,6 +98,8 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         this.globeBlock(POLARIS_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/polaris", "amethyst_stand_particle", false);
         this.globeBlock(ARCTURUS_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/arcturus", "amethyst_stand_particle", false);
         this.globeBlock(BETELGEUSE_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/betelgeuse", "amethyst_stand_particle", false);
+        this.globeBlock(MIRA_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/mira", "amethyst_stand_particle", false);
+        this.globeBlock(SPICA_GLOBE.get(), "giant_stand", "amethyst_stand", "giant_globe", "stars/spica", "amethyst_stand_particle", false);
 
         this.globeBlock(IRIS_GLOBE.get(), "large_stand", "diamond_stand", "large_globe", "giant_planets/iris", "diamond_stand_particle", false);
 
@@ -277,14 +280,44 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         getVariantBuilder(block.get()).forAllStatesExcept(state -> {
             Direction direction = state.getValue(PedestalBlock.FACING);
             boolean decorated = state.getValue(PedestalBlock.DECORATED);
+            PedestalPart part = state.getValue(PedestalBlock.PART);
+
+            ResourceLocation topTexture = suffix(texture, "_top");
+            ResourceLocation topDecoratedTexture = suffix(topTexture, "_decorated");
+            ResourceLocation baseTexture = suffix(texture, "_base");
+            ResourceLocation baseDecoratedTexture = suffix(baseTexture, "_decorated");
+            ResourceLocation sideTexture = suffix(texture, "_side");
+
 
             ModelFile model = models()
-                    .withExistingParent(name, modLoc("block/template_pedestal"))
-                    .texture("texture", texture);
+                    .withExistingParent(name, modLoc("block/template_pedestal")).texture("top", topTexture).texture("top_decorated", topTexture).texture("side", sideTexture).texture("base", baseTexture).texture("base_decorated", baseTexture);
             ModelFile decoratedModel = models()
-                    .withExistingParent(name + "_decorated", modLoc("block/template_pedestal"))
-                    .texture("texture", suffix(texture, "_decorated"));
-            ModelFile modelFile = decorated ? decoratedModel : model;
+                    .withExistingParent(name + "_decorated", modLoc("block/template_pedestal")).texture("top", topTexture).texture("top_decorated", topDecoratedTexture).texture("side", sideTexture).texture("base", baseTexture).texture("base_decorated", baseDecoratedTexture);
+            ModelFile bottomModel = models()
+                    .withExistingParent(name + "_bottom", modLoc("block/template_pedestal_bottom")).texture("top", topTexture).texture("side", sideTexture).texture("base", baseTexture);
+            ModelFile topModel = models()
+                    .withExistingParent(name + "_top", modLoc("block/template_pedestal_top")).texture("top", topTexture).texture("top_decorated", topTexture).texture("side", sideTexture).texture("base", baseTexture);
+            ModelFile topDecoratedModel = models()
+                    .withExistingParent(name + "_top_decorated", modLoc("block/template_pedestal_top")).texture("top", topTexture).texture("top_decorated", topDecoratedTexture).texture("side", sideTexture).texture("base", baseDecoratedTexture);
+            ModelFile middleModel = models()
+                    .withExistingParent(name + "_middle", modLoc("block/template_pedestal_middle")).texture("side", sideTexture)
+;
+            ModelFile modelFile;
+            if (decorated) {
+                modelFile = switch (part) {
+                    case TOP -> topDecoratedModel;
+                    case MIDDLE -> middleModel;
+                    case BOTTOM -> bottomModel;
+                    case NONE -> decoratedModel;
+                };
+            } else {
+                modelFile = switch (part) {
+                    case TOP -> topModel;
+                    case MIDDLE -> middleModel;
+                    case BOTTOM -> bottomModel;
+                    case NONE -> model;
+                };
+            }
 
             return ConfiguredModel.builder().modelFile(modelFile).rotationY((int) direction.toYRot()).build();
         }, PMBlockStateProperties.SPINNING, BlockStateProperties.WATERLOGGED);
@@ -457,7 +490,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
             ModelFile model = models().withExistingParent(name + "_stand", stand).texture("texture", standTexture).texture("particle", particle);
 
             return ConfiguredModel.builder().modelFile(model).rotationY(((int) direction.toYRot() + 180) % 360).build();
-        }, GlobeBlock.GLOWING, GlobeBlock.POWERED);
+        }, GlobeBlock.GLOWING, GlobeBlock.POWERED, GlobeBlock.WATERLOGGED);
         if (ring) {
             itemModels().withExistingParent(name, globe)
                     .texture("north", suffix(globeTexture, "_north"))
@@ -497,7 +530,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
                     .texture("side", texture);
 
             getVariantBuilder(block.get()).partialState()
-                    .with(EnderporterBlock.ENDERPORTER_CHARGE, charge)
+                    .with(EnderporterBlock.CHARGE, charge)
                     .modelForState().modelFile(model).addModel();
 
         }

@@ -2,67 +2,83 @@
   "values": {
     "minecraft:black_carpet": {
       "item": "minecraft:brown_carpet",
-      "texture": "pantz_mod:block/white_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/black_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/black_pedestal_carpet_top"
     },
     "minecraft:blue_carpet": {
       "item": "minecraft:blue_carpet",
-      "texture": "pantz_mod:block/blue_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/blue_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/blue_pedestal_carpet_top"
     },
     "minecraft:brown_carpet": {
       "item": "minecraft:brown_carpet",
-      "texture": "pantz_mod:block/brown_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/brown_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/brown_pedestal_carpet_top"
     },
     "minecraft:cyan_carpet": {
       "item": "minecraft:cyan_carpet",
-      "texture": "pantz_mod:block/cyan_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/cyan_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/cyan_pedestal_carpet_top"
     },
     "minecraft:gray_carpet": {
       "item": "minecraft:gray_carpet",
-      "texture": "pantz_mod:block/gray_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/gray_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/gray_pedestal_carpet_top"
     },
     "minecraft:green_carpet": {
       "item": "minecraft:green_carpet",
-      "texture": "pantz_mod:block/green_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/green_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/green_pedestal_carpet_top"
     },
     "minecraft:light_blue_carpet": {
       "item": "minecraft:light_blue_carpet",
-      "texture": "pantz_mod:block/light_blue_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/light_blue_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/light_blue_pedestal_carpet_top"
     },
     "minecraft:light_gray_carpet": {
       "item": "minecraft:light_gray_carpet",
-      "texture": "pantz_mod:block/light_gray_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/light_gray_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/light_gray_pedestal_carpet_top"
     },
     "minecraft:lime_carpet": {
       "item": "minecraft:lime_carpet",
-      "texture": "pantz_mod:block/lime_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/lime_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/lime_pedestal_carpet_top"
     },
     "minecraft:magenta_carpet": {
       "item": "minecraft:magenta_carpet",
-      "texture": "pantz_mod:block/magenta_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/magenta_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/magenta_pedestal_carpet_top"
     },
     "minecraft:orange_carpet": {
       "item": "minecraft:orange_carpet",
-      "texture": "pantz_mod:block/orange_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/orange_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/orange_pedestal_carpet_top"
     },
     "minecraft:pink_carpet": {
       "item": "minecraft:pink_carpet",
-      "texture": "pantz_mod:block/white_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/pink_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/pink_pedestal_carpet_top"
     },
     "minecraft:purple_carpet": {
       "item": "minecraft:purple_carpet",
-      "texture": "pantz_mod:block/white_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/purple_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/purple_pedestal_carpet_top"
     },
     "minecraft:red_carpet": {
       "item": "minecraft:red_carpet",
-      "texture": "pantz_mod:block/red_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/red_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/red_pedestal_carpet_top"
     },
     "minecraft:white_carpet": {
       "item": "minecraft:white_carpet",
-      "texture": "pantz_mod:block/white_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/white_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/white_pedestal_carpet_top"
     },
     "minecraft:yellow_carpet": {
       "item": "minecraft:yellow_carpet",
-      "texture": "pantz_mod:block/yellow_carpet_pedestal"
+      "side_texture": "pantz_mod:block/carpets/yellow_pedestal_carpet_side",
+      "top_texture": "pantz_mod:block/carpets/yellow_pedestal_carpet_top"
     }
   }
 }

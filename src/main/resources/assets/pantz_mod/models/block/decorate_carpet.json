@@ -1,9 +1,9 @@
 {
 	"parent": "minecraft:block/block",
-	"texture_size": [32, 32],
 	"textures": {
-		"particle": "#carpet",
-		"carpet": "block/stone"
+		"particle": "#top",
+		"top": "block/white_wool",
+		"side": "block/white_wool"
 	},
 	"elements": [
 		{
@@ -11,43 +11,43 @@
 			"from": [1, 16, 1],
 			"to": [15, 16, 15],
 			"faces": {
-				"up": {"uv": [0, 0, 7, 7], "texture": "#carpet"}
+				"up": {"uv": [1, 1, 15, 15], "texture": "#top"}
 			}
 		},
 		{
 			"name": "carpet_side",
-			"from": [1, 6, 1],
+			"from": [1, 0, 1],
 			"to": [1, 16, 15],
 			"faces": {
-				"east": {"uv": [0, 7, 7, 12], "texture": "#carpet"},
-				"west": {"uv": [0, 7, 7, 12], "texture": "#carpet"}
+				"east": {"uv": [1, 0, 15, 16], "texture": "#side"},
+				"west": {"uv": [1, 0, 15, 16], "texture": "#side"}
 			}
 		},
 		{
 			"name": "carpet_side",
-			"from": [15, 6, 1],
+			"from": [15, 0, 1],
 			"to": [15, 16, 15],
 			"faces": {
-				"east": {"uv": [0, 7, 7, 12], "texture": "#carpet"},
-				"west": {"uv": [0, 7, 7, 12], "texture": "#carpet"}
+				"east": {"uv": [1, 0, 15, 16], "texture": "#side"},
+				"west": {"uv": [1, 0, 15, 16], "texture": "#side"}
 			}
 		},
 		{
 			"name": "carpet_side",
-			"from": [1, 6, 1],
+			"from": [1, 0, 1],
 			"to": [15, 16, 1],
 			"faces": {
-				"north": {"uv": [0, 7, 7, 12], "texture": "#carpet"},
-				"south": {"uv": [0, 7, 7, 12], "texture": "#carpet"}
+				"north": {"uv": [1, 0, 15, 16], "texture": "#side"},
+				"south": {"uv": [1, 0, 15, 16], "texture": "#side"}
 			}
 		},
 		{
 			"name": "carpet_side",
-			"from": [1, 6, 15],
+			"from": [1, 0, 15],
 			"to": [15, 16, 15],
 			"faces": {
-				"north": {"uv": [7, 7, 0, 12], "texture": "#carpet"},
-				"south": {"uv": [0, 7, 7, 12], "texture": "#carpet"}
+				"north": {"uv": [15, 0, 1, 16], "texture": "#side"},
+				"south": {"uv": [1, 0, 15, 16], "texture": "#side"}
 			}
 		}
 	]

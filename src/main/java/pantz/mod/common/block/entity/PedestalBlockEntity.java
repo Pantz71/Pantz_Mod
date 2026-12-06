@@ -8,21 +8,33 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import pantz.mod.common.block.PedestalBlock;
+import pantz.mod.common.utils.PedestalItemHandler;
+import pantz.mod.common.utils.enums.PedestalPart;
+import pantz.mod.core.other.PMDataMaps;
 import pantz.mod.core.other.PMDataMaps.CarpetColor;
 import pantz.mod.core.registry.PMBlockEntityTypes;
 
 public class PedestalBlockEntity extends BlockEntity {
     private final ItemStackHandler itemHandler = new ItemStackHandler(1) {
+        @Override
+        public int getSlotLimit(int slot) {
+            return 1;
+        }
+
+        @Override
+        protected int getStackLimit(int slot, ItemStack stack) {
+            return 1;
+        }
+
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
@@ -32,16 +44,30 @@ public class PedestalBlockEntity extends BlockEntity {
             }
         }
     };
-    private @Nullable ResourceLocation carpetTexture;
+
+    private final PedestalItemHandler handler = new PedestalItemHandler(this);
+
+    private @Nullable ResourceLocation carpetTop;
+    private @Nullable ResourceLocation carpetSide;
     private ItemStack carpetItem = ItemStack.EMPTY;
+    private boolean legacyCarpet;
 
     public PedestalBlockEntity(BlockPos pos, BlockState state) {
         super(PMBlockEntityTypes.PEDESTAL.get(), pos, state);
     }
 
-    public @Nullable ResourceLocation getCarpetTexture() {
-        return this.carpetTexture;
+    public PedestalItemHandler getHandler() {
+        return this.handler;
     }
+
+    public @Nullable ResourceLocation getCarpetTop() {
+        return this.carpetTop;
+    }
+
+    public @Nullable ResourceLocation getCarpetSide() {
+        return this.carpetSide;
+    }
+
 
     public ItemStack getCarpetItem() {
         return this.carpetItem.copy();
@@ -53,7 +79,8 @@ public class PedestalBlockEntity extends BlockEntity {
 
     public void setCarpet(@Nullable CarpetColor carpet, ItemStack stack) {
         boolean decorated = carpet != null;
-        this.carpetTexture = decorated ? carpet.texture() : null;
+        this.carpetTop = decorated ? carpet.top() : null;
+        this.carpetSide = decorated ? carpet.side() : null;
         this.carpetItem = decorated ? stack.copyWithCount(1) : ItemStack.EMPTY;
         setChanged();
 
@@ -76,6 +103,27 @@ public class PedestalBlockEntity extends BlockEntity {
 
     public ItemStackHandler getItemHandler() {
         return this.itemHandler;
+    }
+
+    public void takeOver(PedestalBlockEntity lower) {
+        if (level == null || level.isClientSide()) return;
+
+        if (getItem().isEmpty() && !lower.getItem().isEmpty()) {
+            ItemStack moved = lower.getItem();
+            lower.setItem(ItemStack.EMPTY);
+            setItem(moved);
+        }
+        if (!hasCarpet() && lower.hasCarpet()) {
+            carpetTop = lower.carpetTop;
+            carpetSide = lower.carpetSide;
+            carpetItem = lower.carpetItem;
+            lower.carpetTop = lower.carpetSide = null;
+            lower.carpetItem = ItemStack.EMPTY;
+            setChanged();
+            lower.setChanged();
+            syncToClient();
+            lower.syncToClient();
+        }
     }
 
     public boolean isSpinning() {
@@ -136,10 +184,11 @@ public class PedestalBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.saveAdditional(tag, provider);
-        tag.put("Item", this.itemHandler.serializeNBT(provider));
-        if (this.carpetTexture != null && hasCarpet()) {
-            tag.putString("CarpetTexture", this.carpetTexture.toString());
-            tag.put("Carpet", this.carpetItem.save(provider));
+        tag.put("Item", itemHandler.serializeNBT(provider));
+        if (hasCarpet() && carpetTop != null && carpetSide != null) {
+            tag.putString("CarpetTopTexture", carpetTop.toString());
+            tag.putString("CarpetSideTexture", carpetSide.toString());
+            tag.put("Carpet", carpetItem.save(provider));
         }
     }
 
@@ -148,12 +197,21 @@ public class PedestalBlockEntity extends BlockEntity {
         super.loadAdditional(tag, provider);
         this.itemHandler.deserializeNBT(provider, tag.getCompound("Item"));
 
-        this.carpetTexture = null;
+        this.carpetTop = null;
+        this.carpetSide = null;
         this.carpetItem = ItemStack.EMPTY;
-        if (tag.contains("CarpetTexture", Tag.TAG_STRING)) {
-            this.carpetTexture = ResourceLocation.tryParse(tag.getString("CarpetTexture"));
-            this.carpetItem = ItemStack.parse(provider, tag.getCompound("Carpet")).orElse(ItemStack.EMPTY);
+
+        if (tag.contains("CarpetTopTexture", Tag.TAG_STRING) && tag.contains("CarpetSideTexture", Tag.TAG_STRING)) {
+            this.carpetTop = ResourceLocation.tryParse(tag.getString("CarpetTopTexture"));
+            this.carpetSide = ResourceLocation.tryParse(tag.getString("CarpetSideTexture"));
+        } else if (tag.contains("CarpetTexture", Tag.TAG_STRING)) {
+            this.carpetTop = this.carpetSide = ResourceLocation.tryParse(tag.getString("CarpetTexture"));
+            this.legacyCarpet = true;
+        } else {
+            return;
         }
+
+        this.carpetItem = ItemStack.parse(provider, tag.getCompound("Carpet")).orElse(ItemStack.EMPTY);
     }
 
     @Override
@@ -167,4 +225,62 @@ public class PedestalBlockEntity extends BlockEntity {
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
+
+    @Override
+    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider registries) {
+        super.onDataPacket(net, pkt, registries);
+        refreshColumnMeshes();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level instanceof ServerLevel server) {
+            server.getServer().execute(this::adjustAfterLoad);
+        }
+    }
+
+    private void adjustAfterLoad() {
+        if (this.level == null || isRemoved()) return;
+        BlockState state = this.getBlockState();
+        if (!PedestalBlock.isPedestal(state)) return;
+        resolveLegacyCarpet();
+
+        PedestalPart part = PedestalBlock.part(this.level, this.worldPosition);
+        if (state.getValue(PedestalBlock.PART) != part) {
+            level.setBlockAndUpdate(this.worldPosition, state.setValue(PedestalBlock.PART, part));
+        }
+
+        BlockPos above = this.worldPosition.above();
+        if (this.level.getBlockEntity(above) instanceof PedestalBlockEntity pedestal && PedestalBlock.isPedestal(this.level.getBlockState(above))) {
+            pedestal.takeOver(this);
+        }
+
+    }
+
+    private void resolveLegacyCarpet() {
+        if (!legacyCarpet) return;
+        legacyCarpet = false;
+        if (!hasCarpet()) return;
+
+        CarpetColor color = carpetItem.getItemHolder().getData(PMDataMaps.CARPET_COLOR);
+        if (color != null) {
+            carpetTop = color.top();
+            carpetSide = color.side();
+        }
+        setChanged();
+        syncToClient();
+    }
+
+    private void refreshColumnMeshes() {
+        if (level == null || !level.isClientSide()) return;
+
+        BlockPos.MutableBlockPos cursor = worldPosition.mutable();
+        BlockState state;
+        while (PedestalBlock.isPedestal(state = level.getBlockState(cursor))) {
+            level.sendBlockUpdated(cursor, state, state, Block.UPDATE_IMMEDIATE);
+            cursor.move(Direction.DOWN);
+        }
+    }
+
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "pantz_mod:block/template_pedestal_bottom",
+  "textures": {
+    "base": "pantz_mod:block/stone_pedestal_base",
+    "side": "pantz_mod:block/stone_pedestal_side",
+    "top": "pantz_mod:block/stone_pedestal_top"
+  }
+}

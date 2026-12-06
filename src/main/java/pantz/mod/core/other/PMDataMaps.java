@@ -17,26 +17,28 @@ import java.util.Optional;
 
 @EventBusSubscriber(modid = PantzMod.MOD_ID)
 public class PMDataMaps {
-    public static final DataMapType<Item, CarpetColor> CARPET_COLOR = DataMapType.builder(PantzMod.location("carpet_color"), Registries.ITEM, CarpetColor.CODEC).build();
+    public static final DataMapType<Item, CarpetColor> CARPET_COLOR = DataMapType.builder(PantzMod.location("carpet_color"), Registries.ITEM, CarpetColor.CODEC).synced(CarpetColor.CODEC, false).build();
+
 
     @SubscribeEvent
     public static void registerDataMaps(RegisterDataMapTypesEvent event) {
         event.register(CARPET_COLOR);
     }
 
-    public record CarpetColor(ResourceLocation texture, Optional<Item> item) {
+    public record CarpetColor(ResourceLocation top, ResourceLocation side, Optional<Item> item) {
 
-        public CarpetColor(ResourceLocation texture, Item item) {
-            this(texture, Optional.of(item));
+        public CarpetColor(ResourceLocation top, ResourceLocation side, Item item) {
+            this(top, side, Optional.of(item));
         }
 
-        public CarpetColor(ResourceLocation texture, Block block) {
-            this(texture, Optional.of(block.asItem()));
+        public CarpetColor(ResourceLocation top, ResourceLocation side, Block block) {
+            this(top, side, Optional.of(block.asItem()));
         }
 
         public static final Codec<CarpetColor> CODEC = RecordCodecBuilder.create(inst ->
                 inst.group(
-                        ResourceLocation.CODEC.fieldOf("texture").forGetter(CarpetColor::texture),
+                        ResourceLocation.CODEC.fieldOf("top_texture").forGetter(CarpetColor::top),
+                        ResourceLocation.CODEC.fieldOf("side_texture").forGetter(CarpetColor::side),
                         BuiltInRegistries.ITEM.byNameCodec().optionalFieldOf("item").forGetter(CarpetColor::item)
                 ).apply(inst, CarpetColor::new));
     }

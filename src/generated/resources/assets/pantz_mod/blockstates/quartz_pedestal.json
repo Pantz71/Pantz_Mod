@@ -1,33 +1,123 @@
 {
   "variants": {
-    "decorated=false,facing=east": {
+    "decorated=false,facing=east,part=bottom": {
+      "model": "pantz_mod:block/quartz_pedestal_bottom",
+      "y": 270
+    },
+    "decorated=false,facing=east,part=middle": {
+      "model": "pantz_mod:block/quartz_pedestal_middle",
+      "y": 270
+    },
+    "decorated=false,facing=east,part=none": {
       "model": "pantz_mod:block/quartz_pedestal",
       "y": 270
     },
-    "decorated=false,facing=north": {
+    "decorated=false,facing=east,part=top": {
+      "model": "pantz_mod:block/quartz_pedestal_top",
+      "y": 270
+    },
+    "decorated=false,facing=north,part=bottom": {
+      "model": "pantz_mod:block/quartz_pedestal_bottom",
+      "y": 180
+    },
+    "decorated=false,facing=north,part=middle": {
+      "model": "pantz_mod:block/quartz_pedestal_middle",
+      "y": 180
+    },
+    "decorated=false,facing=north,part=none": {
       "model": "pantz_mod:block/quartz_pedestal",
       "y": 180
     },
-    "decorated=false,facing=south": {
+    "decorated=false,facing=north,part=top": {
+      "model": "pantz_mod:block/quartz_pedestal_top",
+      "y": 180
+    },
+    "decorated=false,facing=south,part=bottom": {
+      "model": "pantz_mod:block/quartz_pedestal_bottom"
+    },
+    "decorated=false,facing=south,part=middle": {
+      "model": "pantz_mod:block/quartz_pedestal_middle"
+    },
+    "decorated=false,facing=south,part=none": {
       "model": "pantz_mod:block/quartz_pedestal"
     },
-    "decorated=false,facing=west": {
+    "decorated=false,facing=south,part=top": {
+      "model": "pantz_mod:block/quartz_pedestal_top"
+    },
+    "decorated=false,facing=west,part=bottom": {
+      "model": "pantz_mod:block/quartz_pedestal_bottom",
+      "y": 90
+    },
+    "decorated=false,facing=west,part=middle": {
+      "model": "pantz_mod:block/quartz_pedestal_middle",
+      "y": 90
+    },
+    "decorated=false,facing=west,part=none": {
       "model": "pantz_mod:block/quartz_pedestal",
       "y": 90
     },
-    "decorated=true,facing=east": {
+    "decorated=false,facing=west,part=top": {
+      "model": "pantz_mod:block/quartz_pedestal_top",
+      "y": 90
+    },
+    "decorated=true,facing=east,part=bottom": {
+      "model": "pantz_mod:block/quartz_pedestal_bottom",
+      "y": 270
+    },
+    "decorated=true,facing=east,part=middle": {
+      "model": "pantz_mod:block/quartz_pedestal_middle",
+      "y": 270
+    },
+    "decorated=true,facing=east,part=none": {
       "model": "pantz_mod:block/quartz_pedestal_decorated",
       "y": 270
     },
-    "decorated=true,facing=north": {
+    "decorated=true,facing=east,part=top": {
+      "model": "pantz_mod:block/quartz_pedestal_top_decorated",
+      "y": 270
+    },
+    "decorated=true,facing=north,part=bottom": {
+      "model": "pantz_mod:block/quartz_pedestal_bottom",
+      "y": 180
+    },
+    "decorated=true,facing=north,part=middle": {
+      "model": "pantz_mod:block/quartz_pedestal_middle",
+      "y": 180
+    },
+    "decorated=true,facing=north,part=none": {
       "model": "pantz_mod:block/quartz_pedestal_decorated",
       "y": 180
     },
-    "decorated=true,facing=south": {
+    "decorated=true,facing=north,part=top": {
+      "model": "pantz_mod:block/quartz_pedestal_top_decorated",
+      "y": 180
+    },
+    "decorated=true,facing=south,part=bottom": {
+      "model": "pantz_mod:block/quartz_pedestal_bottom"
+    },
+    "decorated=true,facing=south,part=middle": {
+      "model": "pantz_mod:block/quartz_pedestal_middle"
+    },
+    "decorated=true,facing=south,part=none": {
       "model": "pantz_mod:block/quartz_pedestal_decorated"
     },
-    "decorated=true,facing=west": {
+    "decorated=true,facing=south,part=top": {
+      "model": "pantz_mod:block/quartz_pedestal_top_decorated"
+    },
+    "decorated=true,facing=west,part=bottom": {
+      "model": "pantz_mod:block/quartz_pedestal_bottom",
+      "y": 90
+    },
+    "decorated=true,facing=west,part=middle": {
+      "model": "pantz_mod:block/quartz_pedestal_middle",
+      "y": 90
+    },
+    "decorated=true,facing=west,part=none": {
       "model": "pantz_mod:block/quartz_pedestal_decorated",
+      "y": 90
+    },
+    "decorated=true,facing=west,part=top": {
+      "model": "pantz_mod:block/quartz_pedestal_top_decorated",
       "y": 90
     }
   }
