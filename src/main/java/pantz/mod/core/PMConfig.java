@@ -90,7 +90,7 @@ public class PMConfig {
 
             thrownPotionAffectedTippingRange = builder.comment("The cubic area where Spike is affected by throwable potions (giving effect to Spike), expanded from the center.")
                     .comment("(value = n, area = (n + 2)^3")
-                    .defineInRange("Tipping area", 1, 0, Integer.MAX_VALUE);
+                    .defineInRange("Tipping area", 1, 0, 3);
 
             builder.pop();
 
