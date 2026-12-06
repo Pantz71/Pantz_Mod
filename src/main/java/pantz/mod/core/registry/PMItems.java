@@ -37,9 +37,6 @@ public class PMItems {
     public static final DeferredItem<Item> STEEL_BOOTS = ITEMS.createItem("steel_boots", () -> new ArmorItem(PMArmorMaterials.STEEL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(33))));
     public static final DeferredItem<Item> STEEL_HORSE_ARMOR = ITEMS.createItem("steel_horse_armor", () -> new AnimalArmorItem(PMArmorMaterials.STEEL, AnimalArmorItem.BodyType.EQUESTRIAN, false, PropertyUtil.stacksOnce()));
 
-    public static final DeferredItem<Item> SULFUR_DUST = ITEMS.createItem("sulfur_dust", basicItem());
-    public static final DeferredItem<Item> SULFUR_CRYSTAL = ITEMS.createItem("sulfur_crystal", basicItem());
-
     public static final DeferredItem<Item> TROWEL = ITEMS.createItem("trowel", () -> new TrowelItem(new Item.Properties().durability(256)));
     public static final DeferredItem<Item> HONEY_DESERIALIZER = ITEMS.createItem("honey_deserializer", () -> new Item(PropertyUtil.stacksOnce()));
     public static final DeferredItem<Item> ENTITY_FILTER = ITEMS.createItem("entity_filter", () -> new EntityFilterItem(PropertyUtil.stacksOnce()));
@@ -70,7 +67,6 @@ public class PMItems {
                 .tab(INGREDIENTS)
                 .addItemsAfter(of(Items.IRON_INGOT), STEEL_INGOT)
                 .addItemsAfter(of(Items.IRON_NUGGET), STEEL_NUGGET)
-                .addItemsBefore(of(Items.BLAZE_ROD), SULFUR_CRYSTAL, SULFUR_DUST)
 
                 .tab(COMBAT)
                 .addItemsBefore(of(Items.GOLDEN_SWORD), STEEL_SWORD)

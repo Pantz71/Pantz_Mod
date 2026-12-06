@@ -20,11 +20,9 @@ import java.util.Map;
 public class PMTrimMaterials {
     public static final ResourceKey<TrimMaterial> STEEL = createKey("steel");
     public static final ResourceKey<TrimMaterial> STEEL_DARKER = createKey("steel_darker");
-    public static final ResourceKey<TrimMaterial> SULFUR = createKey("sulfur");
 
     public static void bootstrap(BootstrapContext<TrimMaterial> context) {
         register(context, STEEL, PMItems.STEEL_INGOT.get(), Style.EMPTY.withColor(0x818181), Map.of(PMArmorMaterials.STEEL, PantzMod.MOD_ID + "_steel_darker"));
-        register(context, SULFUR, PMItems.SULFUR_CRYSTAL.get(), Style.EMPTY.withColor(0xf6e484), Map.of());
 
     }
 

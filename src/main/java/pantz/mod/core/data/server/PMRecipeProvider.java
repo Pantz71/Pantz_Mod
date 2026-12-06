@@ -45,7 +45,6 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
     private static final ConfigValueCondition ENTITY_FILTERING = config(COMMON.enableEntityFilter, "entity_filter");
     private static final ConfigValueCondition CRAFTABLE_SPONGE = config(COMMON.craftableSponge, "craftable_sponge");
 
-    public static final ImmutableList<ItemLike> SULFUR_SMELTABLES = ImmutableList.of(SULFUR.get(), SULFUR_ORE.get(), DEEPSLATE_SULFUR_ORE.get(), NETHER_SULFUR_ORE.get());
 
     public PMRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
         super(PantzMod.MOD_ID, output, provider);
@@ -134,26 +133,6 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
         SimpleCookingRecipeBuilder.blasting(Ingredient.of(STEEL_PICKAXE.get(), STEEL_SHOVEL.get(), STEEL_AXE.get(), STEEL_HOE.get(), STEEL_SWORD.get(), STEEL_HELMET.get(), STEEL_CHESTPLATE.get(), STEEL_LEGGINGS.get(), STEEL_BOOTS.get(), STEEL_HORSE_ARMOR.get()), MISC, STEEL_NUGGET.get(), 0.1F, 100).unlockedBy("has_steel_pickaxe", has(STEEL_PICKAXE.get())).unlockedBy("has_steel_shovel", has(STEEL_SHOVEL.get())).unlockedBy("has_steel_axe", has(STEEL_AXE.get())).unlockedBy("has_steel_hoe", has(STEEL_HOE.get())).unlockedBy("has_steel_sword", has(STEEL_SWORD.get())).unlockedBy("has_steel_helmet", has(STEEL_HELMET.get())).unlockedBy("has_steel_chestplate", has(STEEL_CHESTPLATE.get())).unlockedBy("has_steel_leggings", has(STEEL_LEGGINGS.get())).unlockedBy("has_steel_boots", has(STEEL_BOOTS.get())).unlockedBy("has_steel_horse_armor", has(STEEL_HORSE_ARMOR.get())).save(output, location(getBlastingRecipeName(STEEL_NUGGET.get())));
         // ----------------------
 
-        // --- Sulfur ---
-        polished(output, BUILDING_BLOCKS, POLISHED_SULFUR.get(), SULFUR.get());
-        polished(output, BUILDING_BLOCKS, SULFUR_BRICKS.get(), POLISHED_SULFUR.get());
-        storageRecipesWithCustomUnpacking(output, MISC, SULFUR_CRYSTAL.get(), BUILDING_BLOCKS, SULFUR_BLOCK.get(), "sulfur_shard_from_sulfur_block", "sulfur_crystal");
-
-        ShapelessRecipeBuilder.shapeless(MISC, Items.GUNPOWDER, 2)
-                .requires(Ingredient.of(PMItemTags.DUSTS_SULFUR), 2).requires(PMItemTags.COALS)
-                .unlockedBy(getHasName(SULFUR_CRYSTAL.get()), has(PMItemTags.DUSTS_SULFUR)).save(output);
-
-        lampRecipe(SULFUR_LAMP.get(), PMItemTags.GEMS_SULFUR).save(output.withConditions(CAVERNS_AND_CHASMS));
-        generateRecipes(output, PMBlockFamilies.POLISHED_SULFUR_FAMILY);
-        generateRecipes(output, PMBlockFamilies.SULFUR_BRICKS_FAMILY);
-
-        stonecutterRecipes(output, PMBlockFamilies.POLISHED_SULFUR_FAMILY, SULFUR.get(), POLISHED_SULFUR.get());
-        stonecutterRecipes(output, PMBlockFamilies.SULFUR_BRICKS_FAMILY, SULFUR.get(), POLISHED_SULFUR.get(), SULFUR_BRICKS.get());
-
-        conversionRecipe(output, SULFUR_DUST.get(), SULFUR_CRYSTAL.get(), null, 2);
-        oreRecipes(output, SULFUR_SMELTABLES, MISC, SULFUR_CRYSTAL.get(), 0.2f, 200, "sulfur");
-        // ----------------------
-
         // --- Tools & Utilities ---
         ShapedRecipeBuilder.shaped(TOOLS, TROWEL.get())
                 .define('#', PMItemTags.INGOTS_STEEL).define('/', Tags.Items.RODS_WOODEN)
@@ -192,7 +171,7 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
 
         ShapelessRecipeBuilder.shapeless(TOOLS, FIERY_DYNAMITE.get(), 3)
                 .requires(Items.PAPER).requires(Ingredient.of(Tags.Items.GUNPOWDERS), 3)
-                .requires(PMItemTags.DUSTS_SULFUR)
+                .requires(Items.FIRE_CHARGE)
                 .unlockedBy(getHasName(Items.GUNPOWDER), has(Tags.Items.GUNPOWDERS))
                 .save(output);
 

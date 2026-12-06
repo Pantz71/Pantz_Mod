@@ -98,7 +98,7 @@ public class PantzMod {
         gen.addProvider(server, blockTags);
         gen.addProvider(server, new PMItemTagsProvider(output, provider, blockTags.contentsGetter(), helper));
         gen.addProvider(server, new PMEntityTypeTagsProvider(output, provider, helper));
-        gen.addProvider(server, new PMBiomeTagsProvider(output, provider, helper));
+        //gen.addProvider(server, new PMBiomeTagsProvider(output, provider, helper));
         gen.addProvider(server, new PMTrimMaterialTagsProvider(output, provider, helper));
 
         gen.addProvider(server, PMAdvancementProvider.create(output, provider, helper));

@@ -92,33 +92,6 @@
 
   "trim_material.pantz_mod.steel": "Steel Material",
 
-  "_sulfur": "sulfur",
-  "block.pantz_mod.sulfur_ore": "Sulfur Ore",
-  "block.pantz_mod.deepslate_sulfur_ore": "Deepslate Sulfur Ore",
-  "block.pantz_mod.nether_sulfur_ore": "Nether Sulfur Ore",
-  "block.pantz_mod.sulfur": "Sulfur",
-  "block.pantz_mod.sulfur_block": "Block of Sulfur",
-  "block.pantz_mod.polished_sulfur": "Polished Sulfur",
-  "block.pantz_mod.polished_sulfur_stairs": "Polished Sulfur Stairs",
-  "block.pantz_mod.polished_sulfur_slab": "Polished Sulfur Slab",
-  "block.pantz_mod.polished_sulfur_wall": "Polished Sulfur Wall",
-  "block.pantz_mod.sulfur_bricks": "Sulfur Bricks",
-  "block.pantz_mod.sulfur_brick_stairs": "Sulfur Brick Stairs",
-  "block.pantz_mod.sulfur_brick_slab": "Sulfur Brick Slab",
-  "block.pantz_mod.sulfur_brick_wall": "Sulfur Brick Wall",
-  "block.pantz_mod.chiseled_sulfur_bricks": "Chiseled Sulfur Brick",
-
-  "block.pantz_mod.small_sulfur_bud": "Small Sulfur Bud",
-  "block.pantz_mod.medium_sulfur_bud": "Medium Sulfur Bud",
-  "block.pantz_mod.large_sulfur_bud": "Large Sulfur Bud",
-  "block.pantz_mod.sulfur_cluster": "Sulfur Cluster",
-  "block.pantz_mod.sulfur_lamp": "Sulfur Lamp",
-
-  "item.pantz_mod.sulfur_dust": "Sulfur Dust",
-  "item.pantz_mod.sulfur_crystal": "Sulfur Crystal",
-
-  "trim_material.pantz_mod.sulfur": "Sulfur Material",
-
   "_tools": "tools",
   "item.pantz_mod.trowel": "Trowel",
   "item.pantz_mod.honey_deserializer": "Honey Deserializer",
@@ -148,7 +121,7 @@
   "block.pantz_mod.redstone_configurator": "Redstone Configurator",
   "block.pantz_mod.weather_detector": "Weather Detector",
   "block.pantz_mod.entity_detector": "Entity Detector",
-  "block.pantz_mod.power_displayer": "Power Displayer",
+  "block.pantz_mod.power_display": "Power Display",
 
   "block.pantz_mod.not_gate": "NOT Gate",
   "block.pantz_mod.and_gate": "AND Gate",

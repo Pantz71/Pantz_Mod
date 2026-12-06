@@ -46,21 +46,6 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         this.block(CHISELED_STEEL_BRICKS);
         this.ingotBlock(STEEL_INGOT);
 
-        this.litableBlock(SULFUR, "");
-        this.block(SULFUR_BLOCK);
-        this.blockFamily(PMBlockFamilies.POLISHED_SULFUR_FAMILY);
-        this.blockFamily(PMBlockFamilies.SULFUR_BRICKS_FAMILY);
-        this.block(SULFUR_ORE);
-        this.block(DEEPSLATE_SULFUR_ORE);
-        this.block(NETHER_SULFUR_ORE);
-        this.block(CHISELED_SULFUR_BRICKS);
-        this.block(SULFUR_LAMP);
-
-        this.clusterBlock(SMALL_SULFUR_BUD);
-        this.clusterBlock(MEDIUM_SULFUR_BUD);
-        this.clusterBlock(LARGE_SULFUR_BUD);
-        this.clusterBlock(SULFUR_CLUSTER);
-
         this.enderScannerBlock(ENDER_SCANNER);
         this.redstoneConfiguratorBlock(REDSTONE_CONFIGURATOR);
         this.weatherDetectorBlock(WEATHER_DETECTOR);
@@ -322,28 +307,6 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
             return ConfiguredModel.builder().modelFile(modelFile).rotationY((int) direction.toYRot()).build();
         }, PMBlockStateProperties.SPINNING, BlockStateProperties.WATERLOGGED);
         blockItem(block);
-    }
-
-    public void clusterBlock(DeferredBlock<Block> block) {
-        String name = name(block.get());
-
-        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
-            Direction direction = state.getValue(BlockStateProperties.FACING);
-
-            ModelFile model = models().cross(name, blockTexture(block.get()));
-
-            int rotX = direction == Direction.DOWN ? 180 : direction == Direction.UP ? 0 : 90;
-            int rotY = switch (direction) {
-                case SOUTH -> 180;
-                case EAST -> 90;
-                case WEST -> 270;
-                default -> 0;
-            };
-
-            return ConfiguredModel.builder().modelFile(model).rotationX(rotX).rotationY(rotY).build();
-
-        }, BlockStateProperties.WATERLOGGED);
-        generatedItem(block.get(), blockTexture(block.get()));
     }
 
     private void powerDisplayerBlock(DeferredBlock<Block> block) {

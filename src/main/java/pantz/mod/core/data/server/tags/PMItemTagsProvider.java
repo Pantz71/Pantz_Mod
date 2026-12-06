@@ -62,7 +62,7 @@ public class PMItemTagsProvider extends ItemTagsProvider {
         this.tag(ItemTags.DYEABLE).add(POTION_SATCHEL.get());
 
         this.tag(PLACEABLE_ITEMS).add(STEEL_INGOT.get());
-        this.tag(ItemTags.TRIM_MATERIALS).add(STEEL_INGOT.get(), SULFUR_CRYSTAL.get());
+        this.tag(ItemTags.TRIM_MATERIALS).add(STEEL_INGOT.get());
         this.tag(ItemTags.BEACON_PAYMENT_ITEMS).add(STEEL_INGOT.get());
         this.tag(COALS).add(Items.COAL, Items.CHARCOAL);
 
@@ -71,10 +71,7 @@ public class PMItemTagsProvider extends ItemTagsProvider {
 
         this.tag(Tags.Items.INGOTS).addTag(INGOTS_STEEL);
         this.tag(Tags.Items.NUGGETS).addTag(NUGGETS_STEEL);
-        this.tag(Tags.Items.DUSTS).addTag(DUSTS_SULFUR);
 
-        this.tag(DUSTS_SULFUR).add(SULFUR_DUST.get());
-        this.tag(GEMS_SULFUR).add(SULFUR_CRYSTAL.get());
         this.tag(INGOTS_STEEL).add(STEEL_INGOT.get());
         this.tag(NUGGETS_STEEL).add(STEEL_NUGGET.get());
 
@@ -87,7 +84,6 @@ public class PMItemTagsProvider extends ItemTagsProvider {
 
         this.copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
         this.copy(PMBlockTags.STORAGE_BLOCKS_STEEL, STORAGE_BLOCKS_STEEL);
-        this.copy(PMBlockTags.STORAGE_BLOCKS_SULFUR, STORAGE_BLOCKS_SULFUR);
         this.copy(PMBlockTags.STORAGE_BLOCKS_LEATHER, STORAGE_BLOCKS_LEATHER);
         this.copy(PMBlockTags.STORAGE_BLOCKS_RABBIT_HIDE, STORAGE_BLOCKS_RABBIT_HIDE);
         this.copy(PMBlockTags.STORAGE_BLOCKS_PHANTOM_MEMBRANE, STORAGE_BLOCKS_PHANTOM_MEMBRANE);
@@ -95,11 +91,6 @@ public class PMItemTagsProvider extends ItemTagsProvider {
         this.copy(PMBlockTags.STORAGE_BLOCKS_SUGAR, STORAGE_BLOCKS_SUGAR);
         this.copy(PMBlockTags.STORAGE_BLOCKS_SUGAR_CANE, STORAGE_BLOCKS_SUGAR_CANE);
         this.copy(PMBlockTags.STORAGE_BLOCKS_BLAZE_POWDER, STORAGE_BLOCKS_BLAZE_POWDER);
-
-        this.copy(PMBlockTags.ORES_SULFUR, ORES_SULFUR);
-
-        this.copy(Tags.Blocks.ORE_RATES_SINGULAR, Tags.Items.ORE_RATES_SINGULAR);
-        this.copy(Tags.Blocks.ORES_IN_GROUND_NETHERRACK, Tags.Items.ORES_IN_GROUND_NETHERRACK);
 
         this.copy(BlockTags.SLABS, ItemTags.SLABS);
         this.copy(BlockTags.STAIRS, ItemTags.STAIRS);

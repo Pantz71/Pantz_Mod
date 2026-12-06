@@ -20,6 +20,6 @@ public class PMTrimMaterialTagsProvider extends TagsProvider<TrimMaterial> {
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
-        this.tag(BlueprintTrimMaterialTags.GENERATES_OVERRIDES).add(PMTrimMaterials.STEEL, PMTrimMaterials.SULFUR);
+        this.tag(BlueprintTrimMaterialTags.GENERATES_OVERRIDES).add(PMTrimMaterials.STEEL);
     }
 }

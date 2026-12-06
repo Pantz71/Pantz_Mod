@@ -5,8 +5,7 @@
       "palette_key": "minecraft:trims/color_palettes/trim_palette",
       "permutations": {
         "pantz_mod_steel": "pantz_mod:trims/color_palettes/steel",
-        "pantz_mod_steel_darker": "pantz_mod:trims/color_palettes/steel_darker",
-        "pantz_mod_sulfur": "pantz_mod:trims/color_palettes/sulfur"
+        "pantz_mod_steel_darker": "pantz_mod:trims/color_palettes/steel_darker"
       },
       "sources": [
         {

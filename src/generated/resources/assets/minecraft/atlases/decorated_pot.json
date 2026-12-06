@@ -4,8 +4,7 @@
       "type": "blueprint:paletted_permutations",
       "palette_key": "clayworks:entity/decorated_pot_trim_palettes/trim_palette",
       "permutations": {
-        "pantz_mod_steel": "pantz_mod:entity/decorated_pot_trim_palettes/steel",
-        "pantz_mod_sulfur": "pantz_mod:entity/decorated_pot_trim_palettes/sulfur"
+        "pantz_mod_steel": "pantz_mod:entity/decorated_pot_trim_palettes/steel"
       },
       "sources": [
         {

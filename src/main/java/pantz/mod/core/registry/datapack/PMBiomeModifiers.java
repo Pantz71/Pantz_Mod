@@ -22,10 +22,6 @@ import java.util.stream.Stream;
 
 public class PMBiomeModifiers {
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
-        addFeature(context, "ore_sulfur", BiomeTags.IS_OVERWORLD, Decoration.UNDERGROUND_ORES, PMPlacedFeatures.ORE_SULFUR);
-        addFeature(context, "ore_sulfur_nether", PMBiomeTags.HAS_SULFUR_NETHER, Decoration.UNDERGROUND_ORES, PMPlacedFeatures.ORE_SULFUR_NETHER);
-        addFeature(context, "ore_sulfur_delta", PMBiomeTags.IS_BASALT_DELTAS, Decoration.UNDERGROUND_ORES, PMPlacedFeatures.ORE_SULFUR_DELTAS);
-        addFeature(context, "ore_sulfur_block", PMBiomeTags.HAS_SULFUR_NETHER, Decoration.UNDERGROUND_ORES, PMPlacedFeatures.ORE_SULFUR_BLOCK);
     }
 
     @SafeVarargs

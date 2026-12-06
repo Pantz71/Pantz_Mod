@@ -21,21 +21,18 @@ public class PMSpriteSourceProvider extends SpriteSourceProvider {
         this.atlas(BlueprintTrims.ARMOR_TRIMS_ATLAS)
                 .addSource(BlueprintTrims.materialPatternPermutations(
                         PMTrimMaterials.STEEL,
-                        PMTrimMaterials.STEEL_DARKER,
-                        PMTrimMaterials.SULFUR
+                        PMTrimMaterials.STEEL_DARKER
                 ));
 
         this.atlas(SpriteSourceProvider.BLOCKS_ATLAS)
                 .addSource(BlueprintTrims.materialPermutationsForItemLayers(
                         PMTrimMaterials.STEEL,
-                        PMTrimMaterials.STEEL_DARKER,
-                        PMTrimMaterials.SULFUR
+                        PMTrimMaterials.STEEL_DARKER
                 ));
 
         this.atlas(ClayworksTrims.DECORATED_POT_ATLAS)
                 .addSource(ClayworksTrims.materialPatternPermutations(
-                        PMTrimMaterials.STEEL,
-                        PMTrimMaterials.SULFUR
+                        PMTrimMaterials.STEEL
                 ));
     }
 }

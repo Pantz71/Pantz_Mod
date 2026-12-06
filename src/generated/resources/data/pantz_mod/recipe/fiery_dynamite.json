@@ -15,7 +15,7 @@
       "tag": "c:gunpowders"
     },
     {
-      "tag": "c:dusts/sulfur"
+      "item": "minecraft:fire_charge"
     }
   ],
   "result": {

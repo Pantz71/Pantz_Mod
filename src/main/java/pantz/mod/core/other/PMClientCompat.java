@@ -34,7 +34,6 @@ public class PMClientCompat {
     private static void registerRenderLayers() {
         for (DeferredBlock<?> block : new DeferredBlock[]{
                 STEEL_BARS, STEEL_DOOR, STEEL_TRAPDOOR, STEEL_LANTERN, STEEL_CHAIN,
-                SMALL_SULFUR_BUD, MEDIUM_SULFUR_BUD, LARGE_SULFUR_BUD, SULFUR_CLUSTER,
                 STONE_PEDESTAL, DEEPSLATE_PEDESTAL, BLACKSTONE_PEDESTAL, QUARTZ_PEDESTAL, PURPUR_PEDESTAL, PRISMARINE_PEDESTAL,
                 RANDOMIZER, EQUALIZER,
                 NOT_GATE, AND_GATE, OR_GATE, NOR_GATE, NAND_GATE, XNOR_GATE, XOR_GATE,

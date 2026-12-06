@@ -1,7 +1,6 @@
 package pantz.mod.core.registry;
 
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -45,27 +44,6 @@ public class PMBlocks {
 
     public static final DeferredBlock<Block> STEEL_INGOT = BLOCKS.createPlacedItem("steel_ingot", PMCompatibility.block(List.of(PMConstant.CAVERNS_AND_CHASMS), PMCompatibility.STEEL_INGOT, () -> new Block(BlockBehaviour.Properties.ofFullCopy(STEEL_BLOCK.get()))));
 
-    public static final DeferredBlock<Block> SULFUR_ORE = BLOCKS.createBlock("sulfur_ore", () -> new DropExperienceBlock(UniformInt.of(2, 4), BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_ORE)));
-    public static final DeferredBlock<Block> DEEPSLATE_SULFUR_ORE = BLOCKS.createBlock("deepslate_sulfur_ore", () -> new DropExperienceBlock(UniformInt.of(2, 4), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_COAL_ORE)));
-    public static final DeferredBlock<Block> NETHER_SULFUR_ORE = BLOCKS.createBlock("nether_sulfur_ore", () -> new DropExperienceBlock(UniformInt.of(2, 4), BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE)));
-    public static final DeferredBlock<Block> SULFUR = BLOCKS.createBlock("sulfur", () -> new SulfurBlock(PMProperties.SULFUR));
-    public static final DeferredBlock<Block> SULFUR_BLOCK = BLOCKS.createBlock("sulfur_block", () -> new Block(PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> POLISHED_SULFUR = BLOCKS.createBlock("polished_sulfur", () -> new Block(PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> POLISHED_SULFUR_STAIRS = BLOCKS.createBlock("polished_sulfur_stairs", () -> new StairBlock(POLISHED_SULFUR.get().defaultBlockState(), PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> POLISHED_SULFUR_SLAB = BLOCKS.createBlock("polished_sulfur_slab", () -> new SlabBlock(PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> POLISHED_SULFUR_WALL = BLOCKS.createBlock("polished_sulfur_wall", () -> new WallBlock(PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> SULFUR_BRICKS = BLOCKS.createBlock("sulfur_bricks", () -> new Block(PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> SULFUR_BRICK_STAIRS = BLOCKS.createBlock("sulfur_brick_stairs", () -> new StairBlock(SULFUR_BRICKS.get().defaultBlockState(), PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> SULFUR_BRICK_SLAB = BLOCKS.createBlock("sulfur_brick_slab", () -> new SlabBlock(PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> SULFUR_BRICK_WALL = BLOCKS.createBlock("sulfur_brick_wall", () -> new WallBlock(PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> CHISELED_SULFUR_BRICKS = BLOCKS.createBlock("chiseled_sulfur_bricks", () -> new Block(PMProperties.SULFUR_BLOCK));
-    public static final DeferredBlock<Block> SULFUR_LAMP = BLOCKS.createBlock("sulfur_lamp", () -> new Block(PMProperties.SULFUR_LAMP));
-
-    public static final DeferredBlock<Block> SMALL_SULFUR_BUD = BLOCKS.createBlock("small_sulfur_bud", () -> new SulfurClusterBlock(3, 4, PMProperties.SMALL_SULFUR_BUD));
-    public static final DeferredBlock<Block> MEDIUM_SULFUR_BUD = BLOCKS.createBlock("medium_sulfur_bud", () -> new SulfurClusterBlock(4, 3, PMProperties.MEDIUM_SULFUR_BUD));
-    public static final DeferredBlock<Block> LARGE_SULFUR_BUD = BLOCKS.createBlock("large_sulfur_bud", () -> new SulfurClusterBlock(5, 3, PMProperties.LARGE_SULFUR_BUD));
-    public static final DeferredBlock<Block> SULFUR_CLUSTER = BLOCKS.createBlock("sulfur_cluster", () -> new SulfurClusterBlock(7, 5, PMProperties.SULFUR_CLUSTER));
-
     public static final DeferredBlock<Block> STONE_PEDESTAL = BLOCKS.createBlock("stone_pedestal", () -> new PedestalBlock(PMProperties.PEDESTAL));
     public static final DeferredBlock<Block> DEEPSLATE_PEDESTAL = BLOCKS.createBlock("deepslate_pedestal", () -> new PedestalBlock(PMProperties.DEEPSLATE_PEDESTAL));
     public static final DeferredBlock<Block> BLACKSTONE_PEDESTAL = BLOCKS.createBlock("blackstone_pedestal", () -> new PedestalBlock(PMProperties.BLACKSTONE_PEDESTAL));
@@ -77,7 +55,7 @@ public class PMBlocks {
     public static final DeferredBlock<Block> REDSTONE_CONFIGURATOR = BLOCKS.createBlock("redstone_configurator", () -> new RedstoneConfiguratorBlock(PMProperties.REDSTONE_CONFIGURATOR));
     public static final DeferredBlock<Block> WEATHER_DETECTOR = BLOCKS.createBlock("weather_detector", () -> new WeatherDetectorBlock(PMProperties.WEATHER_DETECTOR));
     public static final DeferredBlock<Block> ENTITY_DETECTOR = BLOCKS.createBlock("entity_detector", () -> new EntityDetectorBlock(PMProperties.ENTITY_DETECTOR));
-    public static final DeferredBlock<Block> POWER_DISPLAYER = BLOCKS.createBlock("power_displayer", () -> new PowerDisplayerBlock(PMProperties.POWER_DISPLAYER));
+    public static final DeferredBlock<Block> POWER_DISPLAY = BLOCKS.createBlock("power_display", () -> new PowerDisplayerBlock(PMProperties.POWER_DISPLAYER));
 
     public static final DeferredBlock<Block> NOT_GATE = BLOCKS.createBlock("not_gate", () -> new NotGateBlock(PMProperties.DIODE));
 
@@ -203,13 +181,8 @@ public class PMBlocks {
                 .addItemsBefore(of(Blocks.GOLD_BLOCK), STEEL_BLOCK)
                 .addItemsBefore(modLoaded(Blocks.GOLD_BLOCK, PMConstant.CAVERNS_AND_CHASMS), STEEL_BRICKS, STEEL_BRICK_STAIRS, STEEL_BRICK_SLAB, STEEL_BRICK_WALL, CHISELED_STEEL_BRICKS, STEEL_BARS)
                 .addItemsBefore(of(Blocks.GOLD_BLOCK), STEEL_CHAIN, STEEL_DOOR, STEEL_TRAPDOOR)
-                .addItemsBefore(of(Blocks.AMETHYST_BLOCK), SULFUR_BLOCK, POLISHED_SULFUR, POLISHED_SULFUR_STAIRS, POLISHED_SULFUR_SLAB, POLISHED_SULFUR_WALL,
-                        SULFUR_BRICKS, CHISELED_SULFUR_BRICKS, SULFUR_BRICK_STAIRS, SULFUR_BRICK_SLAB, SULFUR_BRICK_WALL, SULFUR_LAMP)
 
                 .tab(NATURAL_BLOCKS)
-                .addItemsBefore(of(Blocks.AMETHYST_BLOCK), SULFUR, SMALL_SULFUR_BUD, MEDIUM_SULFUR_BUD, LARGE_SULFUR_BUD, SULFUR_CLUSTER)
-                .addItemsAfter(of(Blocks.DEEPSLATE_DIAMOND_ORE), SULFUR_ORE, DEEPSLATE_SULFUR_ORE)
-                .addItemsAfter(of(Blocks.NETHER_QUARTZ_ORE), NETHER_SULFUR_ORE)
                 .addItemsAfter(of(Blocks.HONEY_BLOCK), SUGAR_CANE_BLOCK, SUGAR_BLOCK, FEATHER_BLOCK, LEATHER_BLOCK, RABBIT_HIDE_BLOCK, PHANTOM_MEMBRANE_BLOCK)
 
                 .tab(FUNCTIONAL_BLOCKS)
@@ -243,7 +216,7 @@ public class PMBlocks {
                 .addItemsBefore(modNotLoaded(Blocks.TARGET, PMConstant.CAVERNS_AND_CHASMS), RANDOMIZER)
                 .addItemsBefore(of(Blocks.TARGET), EQUALIZER, NOT_GATE, AND_GATE, OR_GATE, NAND_GATE, NOR_GATE, XOR_GATE, XNOR_GATE,
                         ADVANCED_AND_GATE, ADVANCED_OR_GATE, ADVANCED_NAND_GATE, ADVANCED_NOR_GATE, ADVANCED_XOR_GATE, ADVANCED_XNOR_GATE, MAJORITY_GATE, MINORITY_GATE)
-                .addItemsAfter(of(Blocks.REDSTONE_BLOCK), REDSTONE_CONFIGURATOR, POWER_DISPLAYER)
+                .addItemsAfter(of(Blocks.REDSTONE_BLOCK), REDSTONE_CONFIGURATOR, POWER_DISPLAY)
                 .addItemsAfter(of(Blocks.TARGET), LOCK, UNIVERSAL_LOCK)
                 .addItemsAfter(of(Blocks.DAYLIGHT_DETECTOR), WEATHER_DETECTOR, ENTITY_DETECTOR)
 

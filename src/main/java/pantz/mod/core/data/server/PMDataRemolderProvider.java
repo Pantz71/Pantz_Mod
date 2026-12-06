@@ -134,8 +134,6 @@ public class PMDataRemolderProvider extends RemolderProvider {
 
         this.lootRemolder(BuiltInLootTables.BASTION_TREASURE)
                 .remolder(sequence(
-                        addEntry(0, lootPool(SULFUR_CRYSTAL.get(), 25, 2, 10)),
-                        addEntry(0, lootPool(SULFUR_DUST.get(), 25, 4, 12)),
                         addEntry(0, lootPool(DYNAMITE.get(), 3, 2, 5)),
                         addEntry(0, damagedEnchantedPool(STEEL_CHESTPLATE.get(), 6, 0.8f, 1f, provider)),
                         addEntry(0, damagedEnchantedPool(STEEL_HELMET.get(), 6, 0.8f, 1f, provider)),
@@ -150,29 +148,21 @@ public class PMDataRemolderProvider extends RemolderProvider {
 
         this.lootRemolder(BuiltInLootTables.BASTION_OTHER)
                 .remolder(sequence(
-                        addEntry(2, lootPool(SULFUR_CRYSTAL.get(), 20, 1, 4)),
-                        addEntry(2, lootPool(SULFUR_DUST.get(), 25, 2, 7)),
                         addEntry(2, lootPool(DYNAMITE.get(), 3, 1, 4))
                 ));
 
         this.lootRemolder(BuiltInLootTables.BASTION_BRIDGE)
                 .remolder(sequence(
-                        addEntry(1, lootPool(SULFUR_CRYSTAL.get(), 15, 3, 7)),
-                        addEntry(1, lootPool(SULFUR_DUST.get(), 15, 3, 10)),
                         addEntry(1, lootPool(DYNAMITE.get(), 3, 1, 4))
                 ));
 
         this.lootRemolder(BuiltInLootTables.BASTION_HOGLIN_STABLE)
                 .remolder(sequence(
-                        addEntry(1, lootPool(SULFUR_CRYSTAL.get(), 15, 1, 4)),
-                        addEntry(1, lootPool(SULFUR_DUST.get(), 20, 2, 7)),
                         addEntry(1, lootPool(DYNAMITE.get(), 3, 1, 4))
                 ));
 
         this.lootRemolder(BuiltInLootTables.NETHER_BRIDGE)
                 .remolder(sequence(
-                        addEntry(0, lootPool(SULFUR_CRYSTAL.get(), 15, 2, 10)),
-                        addEntry(0, lootPool(SULFUR_DUST.get(), 15, 4, 12)),
                         addEntry(0, lootPool(DYNAMITE.get(), 3, 1, 2)),
                         addEntry(1, lootPool(JUPITER_GLOBE.get(), 8)),
                         addEntry(1, lootPool(SATURN_GLOBE.get(), 8)),

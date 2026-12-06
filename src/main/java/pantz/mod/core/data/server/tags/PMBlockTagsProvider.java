@@ -57,9 +57,6 @@ public class PMBlockTagsProvider extends BlockTagsProvider {
 
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(PEDESTALS).add(STEEL_BLOCK.get(), STEEL_BARS.get(), STEEL_DOOR.get(), STEEL_TRAPDOOR.get(), STEEL_LANTERN.get(), STEEL_CHAIN.get(),
                 STEEL_BRICKS.get(), STEEL_BRICK_STAIRS.get(), STEEL_BRICK_SLAB.get(), STEEL_BRICK_WALL.get(), STEEL_INGOT.get(),
-                SULFUR.get(), SULFUR_BLOCK.get(), POLISHED_SULFUR.get(), POLISHED_SULFUR_STAIRS.get(), POLISHED_SULFUR_SLAB.get(), POLISHED_SULFUR_WALL.get(),
-                SULFUR_BRICKS.get(), SULFUR_BRICK_STAIRS.get(), SULFUR_BRICK_SLAB.get(), CHISELED_SULFUR_BRICKS.get(), NETHER_SULFUR_ORE.get(), SULFUR_LAMP.get(),
-                SULFUR_CLUSTER.get(), SMALL_SULFUR_BUD.get(), MEDIUM_SULFUR_BUD.get(), LARGE_SULFUR_BUD.get(),
                 ENDER_SCANNER.get(), WEATHER_DETECTOR.get(), ENTITY_DETECTOR.get(), TRASH_CAN.get(), ENDERPORTER.get(), REDSTONE_CONFIGURATOR.get(),
                 SAFE.get(), SPIKE.get(), FIERY_LAMP.get());
 
@@ -69,26 +66,20 @@ public class PMBlockTagsProvider extends BlockTagsProvider {
 
         this.tag(BlockTags.NEEDS_STONE_TOOL).add(STEEL_BLOCK.get(), STEEL_BARS.get(), STEEL_DOOR.get(), STEEL_TRAPDOOR.get(), STEEL_LANTERN.get(),
                 STEEL_BRICKS.get(), STEEL_BRICK_STAIRS.get(), STEEL_BRICK_SLAB.get(), STEEL_BRICK_WALL.get(), STEEL_INGOT.get(),
-                SULFUR.get(), SULFUR_BLOCK.get(), POLISHED_SULFUR.get(), POLISHED_SULFUR_STAIRS.get(), POLISHED_SULFUR_SLAB.get(), POLISHED_SULFUR_WALL.get(),
-                SULFUR_BRICKS.get(), SULFUR_BRICK_STAIRS.get(), SULFUR_BRICK_SLAB.get(), CHISELED_SULFUR_BRICKS.get(), NETHER_SULFUR_ORE.get(), SULFUR_LAMP.get(),
-                SULFUR_CLUSTER.get(), SMALL_SULFUR_BUD.get(), MEDIUM_SULFUR_BUD.get(), LARGE_SULFUR_BUD.get(),
                 REDSTONE_CONFIGURATOR.get(), ENTITY_DETECTOR.get(), TRASH_CAN.get(), ENDERPORTER.get(), SAFE.get(), FIERY_LAMP.get());
 
         this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add(ENDER_SCANNER.get());
 
-        this.tag(BlockTags.INFINIBURN_OVERWORLD).add(SULFUR.get(), SULFUR_BLOCK.get(), SULFUR_BRICKS.get(), CHISELED_SULFUR_BRICKS.get());
-        this.tag(BlockTags.INSIDE_STEP_SOUND_BLOCKS).add(SMALL_SULFUR_BUD.get());
         this.tag(BlockTags.BEACON_BASE_BLOCKS).add(STEEL_BLOCK.get());
         this.tag(Tags.Blocks.CHAINS).add(STEEL_CHAIN.get());
         this.tag(EXCAVATION_TOOLS_UNDIGGABLE).addTag(Tags.Blocks.ORES).addTag(Tags.Blocks.VILLAGER_JOB_SITES);
         this.tag(GLOBES).addTag(GLOBES_PLANETS).addTag(GLOBES_GIANT_PLANETS).addTag(GLOBES_DWARF_PLANETS).addTag(GLOBES_STARS).addTag(GLOBES_MOONS);
 
-        this.tag(Tags.Blocks.STORAGE_BLOCKS).addTag(STORAGE_BLOCKS_STEEL).addTag(STORAGE_BLOCKS_SULFUR)
+        this.tag(Tags.Blocks.STORAGE_BLOCKS).addTag(STORAGE_BLOCKS_STEEL)
                 .addTag(STORAGE_BLOCKS_LEATHER).addTag(STORAGE_BLOCKS_RABBIT_HIDE).addTag(STORAGE_BLOCKS_PHANTOM_MEMBRANE)
                 .addTag(STORAGE_BLOCKS_FEATHER).addTag(STORAGE_BLOCKS_SUGAR).addTag(STORAGE_BLOCKS_SUGAR_CANE)
                 .addTag(STORAGE_BLOCKS_BLAZE_POWDER);
         this.tag(STORAGE_BLOCKS_STEEL).add(STEEL_BLOCK.get());
-        this.tag(STORAGE_BLOCKS_SULFUR).add(SULFUR_BLOCK.get());
         this.tag(STORAGE_BLOCKS_LEATHER).add(LEATHER_BLOCK.get());
         this.tag(STORAGE_BLOCKS_RABBIT_HIDE).add(RABBIT_HIDE_BLOCK.get());
         this.tag(STORAGE_BLOCKS_PHANTOM_MEMBRANE).add(PHANTOM_MEMBRANE_BLOCK.get());
@@ -96,15 +87,6 @@ public class PMBlockTagsProvider extends BlockTagsProvider {
         this.tag(STORAGE_BLOCKS_SUGAR).add(SUGAR_BLOCK.get());
         this.tag(STORAGE_BLOCKS_SUGAR_CANE).add(SUGAR_CANE_BLOCK.get());
         this.tag(STORAGE_BLOCKS_BLAZE_POWDER).add(FIERY_LAMP.get());
-
-        this.tag(Tags.Blocks.ORES).addTag(ORES_SULFUR);
-        this.tag(ORES_SULFUR).add(SULFUR_ORE.get(), DEEPSLATE_SULFUR_ORE.get(), NETHER_SULFUR_ORE.get());
-
-        this.tag(Tags.Blocks.ORE_RATES_DENSE).add(SULFUR_ORE.get(), DEEPSLATE_SULFUR_ORE.get());
-        this.tag(Tags.Blocks.ORE_RATES_SINGULAR).add(NETHER_SULFUR_ORE.get());
-        this.tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(SULFUR_ORE.get());
-        this.tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(DEEPSLATE_SULFUR_ORE.get());
-        this.tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(NETHER_SULFUR_ORE.get());
 
         this.tag(GLASS_BLOCKS_CHORUS).add(CHORUS_GLASS.get());
         this.tag(GLASS_BLOCKS_SOUL).add(SOUL_GLASS.get());
