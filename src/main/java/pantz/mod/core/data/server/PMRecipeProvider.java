@@ -101,7 +101,7 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
         ShapedRecipeBuilder.shaped(DECORATIONS, STEEL_BARS.get()).define('#', PMItemTags.INGOTS_STEEL)
                 .pattern("###")
                 .pattern("###")
-                .unlockedBy(getHasName(STEEL_NUGGET.get()), has(PMItemTags.NUGGETS_STEEL))
+                .unlockedBy(getHasName(PMItems.STEEL_INGOT.get()), has(PMItemTags.INGOTS_STEEL))
                 .save(output.withConditions(CAVERNS_AND_CHASMS));
 
         platedBricksRecipe(output, STEEL_BRICKS.get(), PMItemTags.INGOTS_STEEL, "steel");

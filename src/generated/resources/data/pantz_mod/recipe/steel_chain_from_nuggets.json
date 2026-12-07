@@ -8,13 +8,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:ingots/steel"
+    "n": {
+      "tag": "c:nuggets/steel"
     }
   },
   "pattern": [
-    "###",
-    "###"
+    "n",
+    "n",
+    "n"
   ],
   "result": {
     "count": 1,
