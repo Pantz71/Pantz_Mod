@@ -1,0 +1,7 @@
+{
+  "parent": "pantz_mod:block/template_power_display_emissive",
+  "textures": {
+    "display": "pantz_mod:block/power_display_1_emissive",
+    "front": "pantz_mod:block/power_display_0"
+  }
+}

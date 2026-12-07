@@ -50,7 +50,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         this.redstoneConfiguratorBlock(REDSTONE_CONFIGURATOR);
         this.weatherDetectorBlock(WEATHER_DETECTOR);
         this.entityDetectorBlock(ENTITY_DETECTOR);
-        this.powerDisplayerBlock(POWER_DISPLAYER);
+        this.powerDisplayBlock(POWER_DISPLAY);
 
         this.notGateBlock(NOT_GATE);
         this.randomizerBlock(RANDOMIZER);
@@ -309,19 +309,52 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         blockItem(block);
     }
 
-    private void powerDisplayerBlock(DeferredBlock<Block> block) {
+    private void powerDisplayBlock(DeferredBlock<Block> block) {
         String name = name(block.get());
         ResourceLocation texture = blockTexture(block.get());
         getVariantBuilder(block.get()).forAllStatesExcept(state -> {
-            Direction direction = state.getValue(PowerDisplayerBlock.FACING);
-            int power = state.getValue(PowerDisplayerBlock.POWER);
+            Direction direction = state.getValue(PowerDisplayBlock.FACING);
+            int power = state.getValue(PowerDisplayBlock.POWER);
+            boolean attached = state.getValue(PowerDisplayBlock.ATTACHED);
 
-            String modelName = power == 0 ? name : name + "_" + power;
-            ResourceLocation frontTexture = power == 0 ? texture : suffix(texture, "_" + power);
+            String modelName = name + (attached ? "_attached_" : "_") + power;
 
-            ModelFile model = models()
-                    .withExistingParent(modelName, modLoc("block/template_power_displayer"))
-                    .texture("front", frontTexture);
+            ResourceLocation frontTexture;
+            ResourceLocation emissiveTexture;
+
+            if (attached && power >= 10 && power <= 15) {
+                int index = power - 10;
+                frontTexture = suffix(texture, "_" + index);
+                emissiveTexture = power == 10 ? suffix(texture, "_10_emissive") : suffix(texture, "_" + index + "_emissive");
+            } else if (attached && power == 0) {
+                frontTexture = suffix(texture, "_0");
+                emissiveTexture = suffix(texture, "_1_emissive");
+            } else {
+                frontTexture = suffix(texture, "_" + power);
+                emissiveTexture = power == 0 ? null : suffix(texture, "_" + power + "_emissive");
+            }
+
+            ModelFile modelFile;
+            if (emissiveTexture != null) {
+                modelFile = models()
+                        .withExistingParent(modelName, modLoc("block/template_power_display_emissive"))
+                        .texture("front", frontTexture)
+                        .texture("display", emissiveTexture);
+            } else {
+                modelFile = models()
+                        .withExistingParent(modelName, modLoc("block/template_power_display"))
+                        .texture("front", frontTexture);
+            }
+
+            Direction horizontalFacing = state.getValue(PowerDisplayBlock.HORIZONTAL_FACING);
+            Direction yDirection = direction.getAxis().isVertical() ? horizontalFacing : direction;
+
+            int rotY = switch (yDirection) {
+                case NORTH -> 180;
+                case WEST -> 90;
+                case EAST -> 270;
+                default -> 0;
+            };
 
             int rotX = switch (direction) {
                 case UP -> 90;
@@ -329,16 +362,9 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
                 default -> 0;
             };
 
-            int rotY = switch (direction) {
-                case NORTH -> 180;
-                case WEST -> 90;
-                case EAST -> 270;
-                default -> 0;
-            };
-
-            return ConfiguredModel.builder().modelFile(model).rotationX(rotX).rotationY(rotY).build();
+            return ConfiguredModel.builder().modelFile(modelFile).rotationX(rotX).rotationY(rotY).build();
         }, BlockStateProperties.WATERLOGGED);
-        generatedItem(block.get(), texture);
+        generatedItem(block.get(), suffix(texture, "_0"));
     }
 
     private void notGateBlock(DeferredBlock<Block> block) {

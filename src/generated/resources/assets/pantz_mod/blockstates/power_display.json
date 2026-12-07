@@ -1,0 +1,3140 @@
+{
+  "variants": {
+    "attached=false,facing=down,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "x": 270,
+      "y": 270
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "x": 270,
+      "y": 180
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "x": 270
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=down,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "x": 270,
+      "y": 90
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 270
+    },
+    "attached=false,facing=east,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 270
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 180
+    },
+    "attached=false,facing=north,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 180
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_0"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_1"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_10"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_11"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_12"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_13"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_14"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_15"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_2"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_3"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_4"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_5"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_6"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_7"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_8"
+    },
+    "attached=false,facing=south,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_9"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_0"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_1"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_10"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_11"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_12"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_13"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_14"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_15"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_2"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_3"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_4"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_5"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_6"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_7"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_8"
+    },
+    "attached=false,facing=south,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_9"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_0"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_1"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_10"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_11"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_12"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_13"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_14"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_15"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_2"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_3"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_4"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_5"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_6"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_7"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_8"
+    },
+    "attached=false,facing=south,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_9"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_0"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_1"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_10"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_11"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_12"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_13"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_14"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_15"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_2"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_3"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_4"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_5"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_6"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_7"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_8"
+    },
+    "attached=false,facing=south,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_9"
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "x": 90,
+      "y": 270
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "x": 90,
+      "y": 180
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "x": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=up,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "x": 90,
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_0",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_1",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_10",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_11",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_12",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_13",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_14",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_15",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_2",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_3",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_4",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_5",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_6",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_7",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_8",
+      "y": 90
+    },
+    "attached=false,facing=west,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_9",
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "x": 270,
+      "y": 270
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "x": 270,
+      "y": 180
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "x": 270
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=down,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "x": 270,
+      "y": 90
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 270
+    },
+    "attached=true,facing=east,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 270
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 180
+    },
+    "attached=true,facing=north,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 180
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8"
+    },
+    "attached=true,facing=south,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8"
+    },
+    "attached=true,facing=south,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8"
+    },
+    "attached=true,facing=south,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8"
+    },
+    "attached=true,facing=south,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9"
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "x": 90,
+      "y": 270
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "x": 90,
+      "y": 180
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "x": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=up,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "x": 90,
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=east,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=north,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=south,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=0": {
+      "model": "pantz_mod:block/power_display_attached_0",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=1": {
+      "model": "pantz_mod:block/power_display_attached_1",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=10": {
+      "model": "pantz_mod:block/power_display_attached_10",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=11": {
+      "model": "pantz_mod:block/power_display_attached_11",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=12": {
+      "model": "pantz_mod:block/power_display_attached_12",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=13": {
+      "model": "pantz_mod:block/power_display_attached_13",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=14": {
+      "model": "pantz_mod:block/power_display_attached_14",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=15": {
+      "model": "pantz_mod:block/power_display_attached_15",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=2": {
+      "model": "pantz_mod:block/power_display_attached_2",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=3": {
+      "model": "pantz_mod:block/power_display_attached_3",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=4": {
+      "model": "pantz_mod:block/power_display_attached_4",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=5": {
+      "model": "pantz_mod:block/power_display_attached_5",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=6": {
+      "model": "pantz_mod:block/power_display_attached_6",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=7": {
+      "model": "pantz_mod:block/power_display_attached_7",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=8": {
+      "model": "pantz_mod:block/power_display_attached_8",
+      "y": 90
+    },
+    "attached=true,facing=west,horizontal_facing=west,power=9": {
+      "model": "pantz_mod:block/power_display_attached_9",
+      "y": 90
+    }
+  }
+}

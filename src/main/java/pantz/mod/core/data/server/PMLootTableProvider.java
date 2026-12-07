@@ -4,7 +4,6 @@ import com.google.common.collect.ImmutableList;
 import com.teamabnormals.caverns_and_chasms.common.block.IngotBlock;
 import com.teamabnormals.caverns_and_chasms.common.block.IngotLayer;
 import com.teamabnormals.caverns_and_chasms.core.registry.CCItems;
-import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -16,7 +15,6 @@ import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
@@ -41,7 +39,6 @@ import net.minecraft.world.level.storage.loot.functions.SetPotionFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -49,7 +46,6 @@ import pantz.mod.common.block.DoubleOrnamentBlock;
 import pantz.mod.core.PantzMod;
 import pantz.mod.core.other.PMLootContextParamSets;
 import pantz.mod.core.other.PMLootTables;
-import pantz.mod.core.registry.PMItems;
 import pantz.mod.core.registry.PMMobEffects;
 
 import java.util.List;
@@ -88,8 +84,9 @@ public class PMLootTableProvider extends LootTableProvider {
             // dropSelf
             for (DeferredBlock<?> block : new DeferredBlock[]{
                     STEEL_BLOCK, STEEL_BARS, STEEL_TRAPDOOR, STEEL_LANTERN, STEEL_BRICKS, STEEL_BRICK_STAIRS, STEEL_BRICK_WALL, CHISELED_STEEL_BRICKS, STEEL_CHAIN,
+
                     STONE_PEDESTAL, DEEPSLATE_PEDESTAL, BLACKSTONE_PEDESTAL, QUARTZ_PEDESTAL, PURPUR_PEDESTAL, PRISMARINE_PEDESTAL,
-                    ENDER_SCANNER, REDSTONE_CONFIGURATOR, WEATHER_DETECTOR, ENTITY_DETECTOR, POWER_DISPLAYER,
+                    ENDER_SCANNER, REDSTONE_CONFIGURATOR, WEATHER_DETECTOR, ENTITY_DETECTOR, POWER_DISPLAY,
                     RANDOMIZER, EQUALIZER,
                     NOT_GATE, AND_GATE, OR_GATE, NAND_GATE, NOR_GATE, XOR_GATE, XNOR_GATE,
                     ADVANCED_AND_GATE, ADVANCED_OR_GATE, ADVANCED_NAND_GATE, ADVANCED_NOR_GATE, ADVANCED_XOR_GATE, ADVANCED_XNOR_GATE, MAJORITY_GATE, MINORITY_GATE,
@@ -120,12 +117,13 @@ public class PMLootTableProvider extends LootTableProvider {
                 this.add(block.get(), this::createDoorTable);
             }
 
-            /* slab
+            // slab
             for (DeferredBlock<?> block : new DeferredBlock[]{
+                    STEEL_BRICK_SLAB
             }) {
                 this.add(block.get(), this::createSlabItemTable);
             }
-             */
+
 
             /* silk touch
             for (DeferredBlock<?> block : new DeferredBlock[]{

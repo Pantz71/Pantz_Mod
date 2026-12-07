@@ -1,6 +1,5 @@
 package pantz.mod.core.data.server;
 
-import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
 import com.teamabnormals.blueprint.core.api.conditions.ConfigValueCondition;
 import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
@@ -245,7 +244,7 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
                 .unlockedBy(getHasName(Items.LAPIS_LAZULI), has(Tags.Items.GEMS_LAPIS))
                 .save(output.withConditions(CAVERNS_AND_CHASMS), location("entity_detector_from_silver_ingots"));
 
-        ShapedRecipeBuilder.shaped(REDSTONE, POWER_DISPLAYER.get())
+        ShapedRecipeBuilder.shaped(REDSTONE, POWER_DISPLAY.get())
                 .define('T', Blocks.TUFF).define('/', Tags.Items.GEMS_AMETHYST)
                 .pattern("TTT")
                 .pattern("///")

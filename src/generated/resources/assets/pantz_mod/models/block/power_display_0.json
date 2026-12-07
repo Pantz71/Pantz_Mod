@@ -1,0 +1,6 @@
+{
+  "parent": "pantz_mod:block/template_power_display",
+  "textures": {
+    "front": "pantz_mod:block/power_display_0"
+  }
+}

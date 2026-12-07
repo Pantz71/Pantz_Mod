@@ -55,7 +55,7 @@ public class PMBlocks {
     public static final DeferredBlock<Block> REDSTONE_CONFIGURATOR = BLOCKS.createBlock("redstone_configurator", () -> new RedstoneConfiguratorBlock(PMProperties.REDSTONE_CONFIGURATOR));
     public static final DeferredBlock<Block> WEATHER_DETECTOR = BLOCKS.createBlock("weather_detector", () -> new WeatherDetectorBlock(PMProperties.WEATHER_DETECTOR));
     public static final DeferredBlock<Block> ENTITY_DETECTOR = BLOCKS.createBlock("entity_detector", () -> new EntityDetectorBlock(PMProperties.ENTITY_DETECTOR));
-    public static final DeferredBlock<Block> POWER_DISPLAY = BLOCKS.createBlock("power_display", () -> new PowerDisplayerBlock(PMProperties.POWER_DISPLAYER));
+    public static final DeferredBlock<Block> POWER_DISPLAY = BLOCKS.createBlock("power_display", () -> new PowerDisplayBlock(PMProperties.POWER_DISPLAYER));
 
     public static final DeferredBlock<Block> NOT_GATE = BLOCKS.createBlock("not_gate", () -> new NotGateBlock(PMProperties.DIODE));
 
