@@ -1,0 +1,20 @@
+{
+	"textures": {
+		"particle": "pantz_mod:block/or_gate_props",
+		"props": "pantz_mod:block/or_gate_props"
+	},
+	"elements": [
+		{
+			"from": [6, 2, 6],
+			"to": [10, 7, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 2, 7]},
+			"faces": {
+				"north": {"uv": [4, 4, 8, 9], "texture": "#props"},
+				"east": {"uv": [0, 4, 4, 9], "texture": "#props"},
+				"south": {"uv": [12, 4, 16, 9], "texture": "#props"},
+				"west": {"uv": [8, 4, 12, 9], "texture": "#props"},
+				"up": {"uv": [4, 4, 8, 0], "rotation": 90, "texture": "#props"}
+			}
+		}
+	]
+}

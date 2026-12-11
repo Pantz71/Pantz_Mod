@@ -58,23 +58,9 @@ public class PMBlocks {
     public static final DeferredBlock<Block> POWER_DISPLAY = BLOCKS.createBlock("power_display", () -> new PowerDisplayBlock(PMProperties.POWER_DISPLAYER));
 
     public static final DeferredBlock<Block> NOT_GATE = BLOCKS.createBlock("not_gate", () -> new NotGateBlock(PMProperties.DIODE));
-
     public static final DeferredBlock<Block> AND_GATE = BLOCKS.createBlock("and_gate", () -> new LogicGateBlock(PMProperties.DIODE, LogicGateRegistry.AND));
     public static final DeferredBlock<Block> OR_GATE = BLOCKS.createBlock("or_gate", () -> new LogicGateBlock(PMProperties.DIODE, LogicGateRegistry.OR));
-    public static final DeferredBlock<Block> NOR_GATE = BLOCKS.createBlock("nor_gate", () -> new LogicGateBlock(PMProperties.DIODE, LogicGateRegistry.NOR));
-    public static final DeferredBlock<Block> NAND_GATE = BLOCKS.createBlock("nand_gate", () -> new LogicGateBlock(PMProperties.DIODE, LogicGateRegistry.NAND));
-    public static final DeferredBlock<Block> XNOR_GATE = BLOCKS.createBlock("xnor_gate", () -> new LogicGateBlock(PMProperties.DIODE, LogicGateRegistry.XNOR));
     public static final DeferredBlock<Block> XOR_GATE = BLOCKS.createBlock("xor_gate", () -> new LogicGateBlock(PMProperties.DIODE, LogicGateRegistry.XOR));
-
-    public static final DeferredBlock<Block> ADVANCED_AND_GATE = BLOCKS.createBlock("advanced_and_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.ADVANCED_AND));
-    public static final DeferredBlock<Block> ADVANCED_OR_GATE = BLOCKS.createBlock("advanced_or_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.ADVANCED_OR));
-    public static final DeferredBlock<Block> ADVANCED_NOR_GATE = BLOCKS.createBlock("advanced_nor_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.ADVANCED_NOR));
-    public static final DeferredBlock<Block> ADVANCED_NAND_GATE = BLOCKS.createBlock("advanced_nand_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.ADVANCED_NAND));
-    public static final DeferredBlock<Block> ADVANCED_XNOR_GATE = BLOCKS.createBlock("advanced_xnor_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.ADVANCED_XNOR));
-    public static final DeferredBlock<Block> ADVANCED_XOR_GATE = BLOCKS.createBlock("advanced_xor_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.ADVANCED_XOR));
-
-    public static final DeferredBlock<Block> MAJORITY_GATE = BLOCKS.createBlock("majority_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.MAJORITY));
-    public static final DeferredBlock<Block> MINORITY_GATE = BLOCKS.createBlock("minority_gate", () -> new AdvancedLogicGateBlock(PMProperties.ADVANCED_DIODE, LogicGateRegistry.MINORITY));
 
     public static final DeferredBlock<Block> EARTH_GLOBE = BLOCKS.createCustomRarityBlock("earth_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, GlobeSize.NORMAL));
     public static final DeferredBlock<Block> MERCURY_GLOBE = BLOCKS.createCustomRarityBlock("mercury_globe", Rarity.UNCOMMON, () -> new GlobeBlock(PMProperties.METAL_GLOBE, GlobeSize.NORMAL));
@@ -214,8 +200,7 @@ public class PMBlocks {
                 .addItemsBefore(of(Blocks.JUKEBOX), TRASH_CAN)
                 .addItemsBefore(of(Blocks.TNT), SPIKE)
                 .addItemsBefore(modNotLoaded(Blocks.TARGET, PMConstant.CAVERNS_AND_CHASMS), RANDOMIZER)
-                .addItemsBefore(of(Blocks.TARGET), EQUALIZER, NOT_GATE, AND_GATE, OR_GATE, NAND_GATE, NOR_GATE, XOR_GATE, XNOR_GATE,
-                        ADVANCED_AND_GATE, ADVANCED_OR_GATE, ADVANCED_NAND_GATE, ADVANCED_NOR_GATE, ADVANCED_XOR_GATE, ADVANCED_XNOR_GATE, MAJORITY_GATE, MINORITY_GATE)
+                .addItemsBefore(of(Blocks.TARGET), EQUALIZER, NOT_GATE, AND_GATE, OR_GATE, XOR_GATE)
                 .addItemsAfter(of(Blocks.REDSTONE_BLOCK), REDSTONE_CONFIGURATOR, POWER_DISPLAY)
                 .addItemsAfter(of(Blocks.TARGET), LOCK, UNIVERSAL_LOCK)
                 .addItemsAfter(of(Blocks.DAYLIGHT_DETECTOR), WEATHER_DETECTOR, ENTITY_DETECTOR)

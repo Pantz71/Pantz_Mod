@@ -125,9 +125,6 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
             if (block instanceof LogicGateBlock) {
                 this.logicGateBlock(defBlock);
             }
-            if (block instanceof AdvancedLogicGateBlock) {
-                this.advancedLogicGateBlock(defBlock);
-            }
             if (block instanceof RedstoneLampBlock) {
                 this.redstoneLampBlock(defBlock);
             }
@@ -387,6 +384,7 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
         ResourceLocation name = modLoc("block/" + name(block.get()));
 
         ModelFile base = models().getExistingFile(modLoc("block/logic_gate"));
+        ModelFile props = models().getExistingFile(suffix(name, "_props"));
 
         ModelFile off = models().getExistingFile(name);
         ModelFile on = models().getExistingFile(suffix(name, "_on"));
@@ -399,50 +397,16 @@ public class PMBlockStateProvider extends BlueprintBlockStateProvider {
 
         MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get());
 
-
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             int rotY = (int) direction.toYRot();
             logicGatePart(builder, base, direction, rotY);
+            logicGatePart(builder, props, direction, rotY);
             logicGatePart(builder, off, direction, rotY).condition(LogicGateBlock.POWERED, false);
             logicGatePart(builder, on, direction, rotY).condition(LogicGateBlock.POWERED, true);
             logicGatePart(builder, left, direction, rotY).condition(LogicGateBlock.INPUT_LEFT, false);
             logicGatePart(builder, leftOn, direction, rotY).condition(LogicGateBlock.INPUT_LEFT, true);
             logicGatePart(builder, right, direction, rotY).condition(LogicGateBlock.INPUT_RIGHT, false);
             logicGatePart(builder, rightOn, direction, rotY).condition(LogicGateBlock.INPUT_RIGHT, true);
-        }
-        generatedItem(block.get(), BlueprintItemModelProvider.itemTexture(block));
-    }
-
-    private void advancedLogicGateBlock(DeferredBlock<Block> block) {
-        ResourceLocation name = modLoc("block/" + name(block.get()));
-
-        ModelFile base = models().getExistingFile(modLoc("block/advanced_logic_gate"));
-
-        ModelFile off = models().getExistingFile(name);
-        ModelFile on = models().getExistingFile(suffix(name, "_on"));
-
-        ModelFile left = models().getExistingFile(suffix(name, "_left"));
-        ModelFile leftOn = models().getExistingFile(suffix(name, "_left_on"));
-
-        ModelFile right = models().getExistingFile(suffix(name, "_right"));
-        ModelFile rightOn = models().getExistingFile(suffix(name, "_right_on"));
-
-        ModelFile back = models().getExistingFile(suffix(name, "_back"));
-        ModelFile backOn = models().getExistingFile(suffix(name, "_back_on"));
-
-        MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get());
-
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            int rotY = (int) direction.toYRot();
-            logicGatePart(builder, base, direction, rotY);
-            logicGatePart(builder, off, direction, rotY).condition(AdvancedLogicGateBlock.POWERED, false);
-            logicGatePart(builder, on, direction, rotY).condition(AdvancedLogicGateBlock.POWERED, true);
-            logicGatePart(builder, left, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_LEFT, false);
-            logicGatePart(builder, leftOn, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_LEFT, true);
-            logicGatePart(builder, right, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_RIGHT, false);
-            logicGatePart(builder, rightOn, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_RIGHT, true);
-            logicGatePart(builder, back, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_BACK, false);
-            logicGatePart(builder, backOn, direction, rotY).condition(AdvancedLogicGateBlock.INPUT_BACK, true);
         }
         generatedItem(block.get(), BlueprintItemModelProvider.itemTexture(block));
     }

@@ -11,6 +11,15 @@
     },
     {
       "apply": {
+        "model": "pantz_mod:block/and_gate_props",
+        "y": 180
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
         "model": "pantz_mod:block/and_gate",
         "y": 180
       },
@@ -72,6 +81,15 @@
     {
       "apply": {
         "model": "pantz_mod:block/logic_gate",
+        "y": 270
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/and_gate_props",
         "y": 270
       },
       "when": {
@@ -148,6 +166,14 @@
     },
     {
       "apply": {
+        "model": "pantz_mod:block/and_gate_props"
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
         "model": "pantz_mod:block/and_gate"
       },
       "when": {
@@ -203,6 +229,15 @@
     {
       "apply": {
         "model": "pantz_mod:block/logic_gate",
+        "y": 90
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "pantz_mod:block/and_gate_props",
         "y": 90
       },
       "when": {

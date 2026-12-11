@@ -432,17 +432,17 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
 
     private static void logicGates(RecipeOutput output) {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, NOT_GATE.get())
-                .define('S', Blocks.STONE).define('Q', Tags.Items.GEMS_QUARTZ)
-                .define('R', Tags.Items.DUSTS_REDSTONE).define('T', Items.REDSTONE_TORCH)
-                .pattern("QRT")
+                .define('S', Blocks.STONE).define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('i', Items.REDSTONE_TORCH).define('C', Tags.Items.GEMS_QUARTZ)
+                .pattern(" C ")
+                .pattern("RRi")
                 .pattern("SSS")
                 .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, AND_GATE.get())
-                .define('S', Blocks.STONE)
-                .define('R', Tags.Items.DUSTS_REDSTONE).define('i', Items.REDSTONE_TORCH)
-                .define('C', Tags.Items.INGOTS_COPPER)
+                .define('S', Blocks.STONE).define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('i', Items.REDSTONE_TORCH).define('C', Tags.Items.INGOTS_COPPER)
                 .pattern(" C ")
                 .pattern("iRi")
                 .pattern("SSS")
@@ -453,60 +453,19 @@ public class PMRecipeProvider extends BlueprintRecipeProvider {
                 .define('S', Blocks.STONE).define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('i', Items.REDSTONE_TORCH).define('C', Tags.Items.GEMS_AMETHYST)
                 .pattern(" C ")
-                .pattern("RiR")
+                .pattern("iRi")
                 .pattern("SSS")
                 .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH))
                 .save(output);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, NOR_GATE.get())
-                .requires(NOT_GATE.get()).requires(OR_GATE.get())
-                .requires(Ingredient.of(Tags.Items.GEMS_AMETHYST), 2)
-                .requires(Ingredient.of(Tags.Items.GEMS_QUARTZ), 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, XOR_GATE.get())
+                .define('S', Blocks.STONE).define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('i', Items.REDSTONE_TORCH).define('C', Tags.Items.INGOTS_GOLD)
+                .pattern(" C ")
+                .pattern("iRi")
+                .pattern("SSS")
                 .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH))
                 .save(output);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, NAND_GATE.get())
-                .requires(NOT_GATE.get()).requires(AND_GATE.get())
-                .requires(Ingredient.of(Tags.Items.INGOTS_COPPER), 2)
-                .requires(Ingredient.of(Tags.Items.GEMS_QUARTZ), 2)
-                .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH))
-                .save(output);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, XNOR_GATE.get())
-                .requires(NOR_GATE.get()).requires(Tags.Items.INGOTS_IRON)
-                .requires(Tags.Items.GEMS_AMETHYST)
-                .requires(Tags.Items.GEMS_QUARTZ)
-                .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH))
-                .save(output);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, XOR_GATE.get())
-                .requires(OR_GATE.get()).requires(Tags.Items.INGOTS_IRON)
-                .requires(Tags.Items.GEMS_AMETHYST)
-                .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH))
-                .save(output);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, MAJORITY_GATE.get())
-                .requires(OR_GATE.get()).requires(AND_GATE.get())
-                .requires(PMItemTags.INGOTS_STEEL)
-                .requires(Tags.Items.GEMS_AMETHYST)
-                .requires(Tags.Items.INGOTS_COPPER)
-                .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH))
-                .save(output);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, MINORITY_GATE.get())
-                .requires(NOT_GATE.get()).requires(AND_GATE.get())
-                .requires(PMItemTags.INGOTS_STEEL)
-                .requires(Tags.Items.GEMS_QUARTZ)
-                .requires(Tags.Items.INGOTS_COPPER)
-                .unlockedBy(getHasName(Items.REDSTONE_TORCH), has(Items.REDSTONE_TORCH))
-                .save(output);
-
-        advancedLogicGate(AND_GATE.get(), ADVANCED_AND_GATE.get()).save(output);
-        advancedLogicGate(NAND_GATE.get(), ADVANCED_NAND_GATE.get()).save(output);
-        advancedLogicGate(OR_GATE.get(), ADVANCED_OR_GATE.get()).save(output);
-        advancedLogicGate(NOR_GATE.get(), ADVANCED_NOR_GATE.get()).save(output);
-        advancedLogicGate(XOR_GATE.get(), ADVANCED_XOR_GATE.get()).save(output);
-        advancedLogicGate(XNOR_GATE.get(), ADVANCED_XNOR_GATE.get()).save(output);
 
     }
 

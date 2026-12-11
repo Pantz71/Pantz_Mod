@@ -1,9 +1,10 @@
 {
 	"textures": {
-		"unlit": "block/redstone_torch_off",
-		"particle": "pantz_mod:block/not_gate_on",
-		"top": "pantz_mod:block/not_gate_on",
-		"slab": "block/smooth_stone"
+		"particle": "pantz_mod:block/not_gate",
+		"top": "pantz_mod:block/not_gate",
+		"slab": "block/smooth_stone",
+		"lit": "block/redstone_torch",
+		"props": "pantz_mod:block/not_gate_props"
 	},
 	"elements": [
 		{
@@ -19,16 +20,64 @@
 			}
 		},
 		{
-			"from": [7, 2, 5],
-			"to": [9, 7, 7],
-			"rotation": {"angle": 0, "axis": "y", "origin": [7, 3, 5]},
+			"from": [7, 2, 4],
+			"to": [9, 8, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 5, 4]},
 			"faces": {
-				"north": {"uv": [7, 6, 9, 11], "texture": "#unlit"},
-				"east": {"uv": [7, 6, 9, 11], "texture": "#unlit"},
-				"south": {"uv": [7, 6, 9, 11], "texture": "#unlit"},
-				"west": {"uv": [7, 6, 9, 11], "texture": "#unlit"},
-				"up": {"uv": [7, 6, 9, 8], "texture": "#unlit"},
-				"down": {"uv": [7, 6, 9, 8], "texture": "#missing"}
+				"east": {"uv": [6, 5, 10, 11], "texture": "#lit"},
+				"west": {"uv": [6, 5, 10, 11], "texture": "#lit"}
+			}
+		},
+		{
+			"from": [6, 2, 5],
+			"to": [10, 8, 7],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 6, 5]},
+			"faces": {
+				"north": {"uv": [6, 5, 10, 11], "texture": "#lit"},
+				"south": {"uv": [6, 5, 10, 11], "texture": "#lit"}
+			}
+		},
+		{
+			"from": [7, 7, 5],
+			"to": [9, 7, 7],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 5, 5]},
+			"faces": {
+				"up": {"uv": [7, 6, 9, 8], "texture": "#lit"},
+				"down": {"uv": [7, 6, 9, 8], "texture": "#lit"}
+			}
+		},
+		{
+			"from": [6, 2, 8],
+			"to": [10, 5, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 2, 9]},
+			"faces": {
+				"north": {"uv": [4, 4, 8, 7], "texture": "#props"},
+				"east": {"uv": [0, 4, 4, 7], "texture": "#props"},
+				"south": {"uv": [12, 4, 16, 7], "texture": "#props"},
+				"west": {"uv": [8, 4, 12, 7], "texture": "#props"},
+				"up": {"uv": [4, 0, 8, 4], "rotation": 180, "texture": "#props"}
+			}
+		},
+		{
+			"from": [4, 2, 9],
+			"to": [6, 4, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [1, 2, 9]},
+			"faces": {
+				"north": {"uv": [4, 9, 2, 11], "texture": "#props"},
+				"south": {"uv": [8, 9, 6, 11], "texture": "#props"},
+				"west": {"uv": [4, 9, 6, 11], "texture": "#props"},
+				"up": {"uv": [2, 7, 4, 9], "rotation": 90, "texture": "#props"}
+			}
+		},
+		{
+			"from": [10, 2, 9],
+			"to": [12, 4, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 2, 9]},
+			"faces": {
+				"north": {"uv": [2, 9, 4, 11], "texture": "#props"},
+				"east": {"uv": [0, 9, 2, 11], "texture": "#props"},
+				"south": {"uv": [6, 9, 8, 11], "texture": "#props"},
+				"up": {"uv": [2, 7, 4, 9], "rotation": 180, "texture": "#props"}
 			}
 		}
 	]

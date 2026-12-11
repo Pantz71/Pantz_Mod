@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "Q": {
+    "C": {
       "tag": "c:gems/quartz"
     },
     "R": {
@@ -11,12 +11,13 @@
     "S": {
       "item": "minecraft:stone"
     },
-    "T": {
+    "i": {
       "item": "minecraft:redstone_torch"
     }
   },
   "pattern": [
-    "QRT",
+    " C ",
+    "RRi",
     "SSS"
   ],
   "result": {
